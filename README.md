@@ -18,7 +18,7 @@ Both points lie on the level-26 curve $x=t/(1+2t)$, $z=t$, at $t_0=1/9$ and $t_0
 | Status | Statement |
 |---|---|
 | **Proved** (Theorem A) | For $p\ge5$ and any $t$ with $1+2t$ a $p$-adic unit, the truncated combination $\mathcal I=(1-t)T_1-tT_0-\frac{t(1+t)}{1+2t}T_x$ satisfies $\mathcal I\equiv -p\,t\,(1+4t)^{(p-1)/2}\pmod{p^2}$. This yields the second character $((1+4t)/p)$. The only cited input is the period lemma for the two logarithmic solutions (Batyrev, Stienstra, Hosono–Lian–Yau). The power-series identities it is used for are verified to order $t^{150}$. |
-| **Conditional** (Theorem B) | Sun's two congruences, for $p\notin\{2,3,5,7,11,13\}$ and $p\notin\{2,3,5,7,13\}$ respectively. The only assumption is Hypothesis 5.1 on the crystalline Frobenius of the two-parameter family: (F1) Mazur divisibility in an integral Hodge-adapted frame, (F2) specialisation to the Frobenius of the fibres, (F3) polynomiality of the first row mod $p^2$. No normalisation at the MUM point is assumed: Proposition 5.3 shows $\Lambda=U^{-1}\Phi U^\sigma$ is constant and triangular with diagonal $(1,p,p,p^2)$, and Propositions 5.4–5.5 show its two remaining constants drop out mod $p^2$. Good reduction of the CM fibres is proved (Proposition 7.1). The CM character is determined unconditionally from exact sums at seven (resp. twelve) test primes. |
+| **Conditional** (Theorem B) | Sun's two congruences, for $p\notin\{2,3,5,7,11,13\}$ and $p\notin\{2,3,5,7,13\}$ respectively, assuming Hypothesis 5.1 on the crystalline Frobenius $\Phi$ of the two-parameter family. Apart from standard crystalline facts, this comes down to **two remaining inputs**; see below. Everything else is proved: good reduction of the CM fibres (Proposition 7.1); the CM character, determined from exact sums at seven (resp. twelve) test primes; the structure of $\Phi$ at the MUM point (Proposition 5.3); and the all-order Lucas congruences for $F$ and the mirror maps (Proposition 3.3, Theorem 3.6). |
 | **Proved** (Theorem C) | The congruence at $t=-1$ modulo $p^3$. |
 
 Theorem B reduces to Theorem A together with the CM congruences $7T_0+22\Theta\equiv7p(-39/p)$ and $13T_0+45\Theta\equiv13p(-2/p)$. The CM congruences come from a rational (1,1)-class on the K3 fibre at $\tau_0=i\sqrt{3/26}$ (resp. $i\sqrt{5/26}$) and from the Katz–Messing theorem.
@@ -27,7 +27,7 @@ Theorem B reduces to Theorem A together with the CM congruences $7T_0+22\Theta\e
 
 | Path | What it is |
 |---|---|
-| `manuscript/main.tex`, `manuscript/main.pdf` | **The manuscript** (18 pp.): complete arguments and references. |
+| `manuscript/main.tex`, `manuscript/main.pdf` | **The manuscript** (26 pp.): complete arguments and references. |
 | `paper/main.tex`, `paper/main.pdf` | Earlier working draft (24 pp.). It keeps experimental observations not in the manuscript: Frobenius-matrix fits, point counts, Atkin–Lehner signs, and further conjectural CM points. |
 | `verification/` | Python scripts. Most use only the standard library; the point counts use numpy. |
 | `verification/SCRIPTS.txt` | Which script checks which statement, and the run order. |
@@ -44,12 +44,24 @@ Theorem B reduces to Theorem A together with the CM congruences $7T_0+22\Theta\e
 cd manuscript && latexmk -pdf main.tex
 ```
 
-## Open points
+## The two remaining inputs
 
-- Hypothesis 5.1 itself. (F1) Mazur divisibility and (F2) specialisation are standard. For (F3) polynomiality, Proposition 5.5 together with the now-proved Theorem 3.6 shows: (F3) follows from (i) the analytic extension of the first Frobenius row across the MUM point and (ii) $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$.
-- **New theorems (Section 3.5):** all-order Lucas congruences for the mirror maps (Theorem 3.6), including $p$-integrality of $q_z=z e^{\mathcal A/F}$ and $q_x=x e^{\mathcal G/2F}$, proved via tails $T_{p^k}\mathfrak F$ of the three-variable series $\mathfrak F=\sum c(n,i,j)X^iY^jz^n$, an analytic Lucas factorisation $c(N_0+pN_1)=\Xi_{N_0}(N_1)c(N_1)$ with $\Xi_{N_0}$ a restricted power series (Lemma 3.7), and a joint induction (Theorem 3.9, tail continuity).
-- The constants $\Lambda_{01},\Lambda_{02}$: expected to vanish (Beukers–Vlasenko analogue, mixed Tate heuristic, mirror map = inverse Hauptmodul along the curve). Their complex counterpart vanishes: along the level-26 curve the mirror map is the inverse Hauptmodul, $t\,e^{\mathcal A/F}=X^{-1}(t)=t+4t^3+4t^4+42t^5+\dots$.
-- Structural: the family is Hilbert modular for $\mathbb Q(\sqrt{13})$ (Section 9.3; quadratic form $3\ell_z^2+7\ell_z\ell_x+3\ell_x^2$). An explicit identification with the Elkies–Kumar $D=13$ family would give geometric meaning to everything above.
+Hypothesis 5.1 has three parts: (F1) Mazur divisibility in an integral Hodge-adapted frame; (F2) specialisation of $\Phi$ to the crystalline Frobenius of the fibres; (F3) polynomiality of the first row of $\Phi$ mod $p^2$. Parts (F1) and (F2) are standard crystalline theory (Mazur; Berthelot–Ogus). By Proposition 5.5 and Theorem 3.6, (F3) follows from two statements. These are the only inputs to Theorem B that are not proved in the manuscript:
+
+1. **Analytic extension at the MUM point.** On the annulus $\rho<|x|,|z|<1$ around the point of maximal unipotent monodromy $x=z=0$, the first row of $\Phi$ has entries in $\mathbb Z_p[[x,z]]$ (no negative powers). The log-free $e_3$-periods also need to be $p$-integral. This is what one expects for unipotent local monodromy. On each Teichmüller line $x=\omega$ it is the exponent-$0$ case of the Kedlaya–Tuitman bound (arXiv:1111.0136, Thm. 2.1). What is missing is the two-variable version.
+
+2. **The MUM constants vanish mod $p^2$.** In the constant matrix $\Lambda=U^{-1}\Phi U^\sigma$ (Proposition 5.3: triangular with diagonal $(1,p,p,p^2)$), the two entries $\Lambda_{01},\Lambda_{02}\in p\mathbb Z_p$ satisfy $\Lambda_{01}\equiv\Lambda_{02}\equiv0 \pmod{p^2}$. These are the two-parameter analogues of the constant $\alpha_1$ of Beukers–Vlasenko, who prove $\alpha_1=0$ for completely symmetric one-parameter families when the vertex coefficients are $\pm1$. Here every vertex coefficient of $\Lambda_x$ is one of the monomials $1,x,x^2$. The complex counterpart is proved: along the level-26 curve the mirror map is exactly the inverse Hauptmodul, $t\,e^{\mathcal A/F}=X^{-1}(t)=t+4t^3+4t^4+42t^5+\dots$, with no additive constant (Remark 9.2).
+
+Given 1 and 2, Proposition 5.5 gives $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\pmod{p^2}$ exactly, so (F3) holds with the explicit polynomial row.
+
+## Other open points
+
+- A route to input 2: the family is Hilbert modular for $\mathbb Q(\sqrt{13})$ (Section 9.3; quadratic form $3\ell_z^2+7\ell_z\ell_x+3\ell_x^2$). An explicit identification with the Elkies–Kumar $D=13$ family would reduce input 2 to the Frobenius structure of the Mumford–Tate degeneration at the cusp.
+- The period lemma used in Theorem A (cited from the GKZ literature).
 - A Lean formalisation, starting with Theorem A.
 
-Hypothesis 7.1 of an earlier version (good reduction of the CM fibres) is now Proposition 7.1, and the MUM normalisation (old F1) has been removed.
+## Recently proved
+
+- Good reduction of the CM fibres (formerly Hypothesis 7.1), now Proposition 7.1.
+- The MUM normalisation (old F1) is no longer assumed (Propositions 5.3–5.5).
+- All-order Lucas congruences for the mirror maps, including $p$-integrality of $q_z=z e^{\mathcal A/F}$ and $q_x=x e^{\mathcal G/2F}$ (Theorem 3.6). The proof uses tails of the three-variable series $\mathfrak F=\sum c(n,i,j)X^iY^jz^n$, an analytic Lucas factorisation (Lemma 3.7) and tail continuity (Theorem 3.9).
