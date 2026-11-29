@@ -962,7 +962,7 @@ $N_zy_3=\beta y_1+\gamma y_2$, $N_xy_3=\gamma y_1+\delta y_2$, where $q=\beta\el
 (We let matrices act on columns: the $j$th column of $N$ lists the coordinates of $Ny_j$.)
 
 \begin{proposition}\label{prop:Lambda}
-Assume (F1)--(F2). Then $\Lambda=U^{-1}\Phi\,U^\sigma$ is a constant matrix of the form
+Assume (F2), for $\Phi$ in any algebraic frame with bounded $p$-denominators. Then $\Lambda=U^{-1}\Phi\,U^\sigma$ is a constant matrix of the form
 \[
 \Lambda=\begin{pmatrix}\Lambda_{00}&\Lambda_{01}&\Lambda_{02}&\Lambda_{03}\\0&p\Lambda_{00}&0&\Lambda_{13}\\
 0&0&p\Lambda_{00}&\Lambda_{23}\\0&0&0&p^2\Lambda_{00}\end{pmatrix},\qquad \Lambda_{00}^2=1 .
@@ -1012,7 +1012,7 @@ which are divisible by $p^2$.) Their vanishing, which we expect, would matter fo
 Remark~\ref{rem:constants}.
 
 \begin{proposition}[the two constants are equal]\label{prop:L01L02}
-Assume (F1)--(F2). Then $\Lambda_{01}=\Lambda_{02}$.
+Assume (F2). Then $\Lambda_{01}=\Lambda_{02}$.
 \end{proposition}
 
 \begin{proof}
@@ -1584,7 +1584,7 @@ its numerator is divisible by $p$, so $k\alpha\equiv R/p\pmod p$ is rational, an
 \end{proof}
 
 \begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
-Let $p\ge5$, $p\ne13$, and assume (F1)--(F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2$_C$), the
+Let $p\ge5$, $p\ne13$, and assume (F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2$_C$), the
 constant matrix $\Lambda_C$ of the Frobenius structure of $\mathcal V_3$ along $C$ is a scalar multiple of
 $\operatorname{diag}(1,p,p^2)$ in the cycle basis $(Z,ZL,ZL^2)$.
 \end{theorem}
@@ -1655,7 +1655,7 @@ on $p$.
 \end{proof}
 
 \begin{remark}
-The argument uses only standard facts beyond (F1)--(F2): the period relation $\Omega^4\propto E_4^{-1}$, Katz's
+The argument uses only standard facts beyond (F2): the period relation $\Omega^4\propto E_4^{-1}$, Katz's
 description of Frobenius on the Tate curve, and Dwork's theorem that a Frobenius structure on an irreducible
 differential equation is unique up to a constant. The exact vanishing of the complex constant in
 Remark~\ref{rem:hilbertF1}, i.e.\ $L=\log X^{-1}(t)$ with no additive term, is what makes the Tate parameter equal to
@@ -1892,11 +1892,10 @@ $y_3=\frac12F\,q(L)=q(y_1,y_2)/(2y_0)$ lies in $V$. In the basis $(y_0,y_1,y_2,y
 $2y_0y_3=q(y_1,y_2)$. Here $L_z,L_x$ are polynomials in independent logarithms with log-free coefficients, so comparing
 coefficients again shows that $J_0^{-1}$, and hence $J_0$, pairs $e_0$ only with $e_3$, and $(J_0)_{33}=0$.
 
-\emph{Step 2: $\Lambda$ is diagonal.} Proposition~\ref{prop:Lambda}, whose proof uses only constancy, horizontality and
-the duality of (F2$_4$), gives the triangular shape. With this $y_3$ we have $N_zy_3=3y_1+\frac72y_2$ and
+\emph{Step 2: $\Lambda$ is diagonal.} Proposition~\ref{prop:Lambda} gives the triangular shape. With this $y_3$ we have $N_zy_3=3y_1+\frac72y_2$ and
 $N_xy_3=\frac72y_1+3y_2$ exactly, and the column relations give $\Lambda_{12}=0$,
 $\Lambda_{13}=p(3\Lambda_{01}+\frac72\Lambda_{02})$ and $\Lambda_{23}=p(\frac72\Lambda_{01}+3\Lambda_{02})$. By
-Proposition~\ref{prop:L01L02} and Theorem~\ref{thm:L01zero}, whose proofs use only (F2), $\Lambda_{01}=\Lambda_{02}=\Lambda_C(0,1)=0$, so
+Proposition~\ref{prop:L01L02} and Theorem~\ref{thm:L01zero}, $\Lambda_{01}=\Lambda_{02}=\Lambda_C(0,1)=0$, so
 $\Lambda_{13}=\Lambda_{23}=0$. The $(3,3)$ entry of $\Lambda^{\mathsf T}J_0\Lambda=p^2J_0$ now reads
 $2p^2\Lambda_{03}(J_0)_{03}=0$, so $\Lambda_{03}=0$. Finally $\Lambda_{00}=\Lambda_C(0,0)=1$ by the sign argument in
 the proof of Proposition~\ref{prop:curveB}. So on $\mathcal A_\rho$ the first row of $\Phi$ is the unique row $\phi$ with

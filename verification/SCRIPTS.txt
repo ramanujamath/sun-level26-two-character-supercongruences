@@ -131,3 +131,6 @@ checkY.py  (Proposition prop:PF, small cases)
 row4.py  (Theorem thm:row4)  python3 row4.py p D
     Four-dimensional first row with Lambda = diag(1,p,p,p^2), y3 = F q(log q_z, log q_x)/2, theta-frame, lift
     (x,z)->(x^p,z^p): checks phi = (F_p, pA_p, pB_p, 0) mod p^2 on all x^i z^j with i,j <= D; includes a control.
+
+p3sun1.py, fit3sun1.py  (README, open points)  p^2-coefficient D(p) of Sun's first sum for 19 <= p < 140 (p3_19.pkl),
+    and an LLL search for D(p) in the span of twisted Fermat quotients (no small relation found).

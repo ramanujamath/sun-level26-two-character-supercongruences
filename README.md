@@ -75,7 +75,8 @@ So (F3) is a theorem, and Hypothesis 5.1 reduces to (F2). The proof has five ste
 ## Open points
 
 - **A Lean formalisation,** starting with Theorem A and the certificates of Proposition 2.2.
-- **Refinements modulo $p^3$.** With $\Lambda$ diagonal and the explicit correction term $\tfrac12y_0q(\Delta)\rho$, the first row is known exactly. This should give the next term of Sun's congruences.
+- **Refinements modulo $p^3$.** With $\Lambda$ diagonal and the explicit correction term $\tfrac12y_0q(\Delta)\rho$, the first row is known exactly, so the next term of Sun's congruences is accessible in principle. A proof would need Lucas congruences modulo $p^3$. The $p^2$-coefficient $D(p)=(\Sigma_1-\mathrm{RHS})/p^2\bmod p$ of Sun's first sum is tabulated for $19\le p<140$ (`verification/p3sun1.py`). An LLL search found no small relation with the Fermat quotients $q_p(2),q_p(3),q_p(11),q_p(13)$ twisted by $(\tfrac{-39}{p})$ and $(\tfrac{13}{p})$ (`fit3sun1.py`), so the next term is probably not elementary.
+- **Lean.** No Lean toolchain is available in this environment, so the formalisation has not been started.
 
 ## History of the hypotheses
 
