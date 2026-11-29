@@ -36,7 +36,7 @@
 \contentsline {subsection}{\tocsubsection {}{9.1}{Seven points}}{39}{subsection.9.1}%
 \contentsline {subsection}{\tocsubsection {}{9.2}{The K3 family}}{39}{subsection.9.2}%
 \contentsline {subsection}{\tocsubsection {}{9.3}{The two-parameter Picard--Fuchs system and $\mathbb {Q}(\sqrt {13})$}}{40}{subsection.9.3}%
-\contentsline {subsection}{\tocsubsection {}{9.4}{The CM character and $X_0(26)$}}{40}{subsection.9.4}%
+\contentsline {subsection}{\tocsubsection {}{9.4}{The CM character and $X_0(26)$}}{41}{subsection.9.4}%
 \contentsline {subsection}{\tocsubsection {}{9.5}{Fixed-$x$ Frobenius matrices}}{41}{subsection.9.5}%
 \contentsline {subsection}{\tocsubsection {}{}{Verification}}{41}{section*.3}%
 \contentsline {section}{\tocsection {}{}{References}}{41}{section*.4}%

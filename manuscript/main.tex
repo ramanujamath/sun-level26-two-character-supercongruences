@@ -1736,7 +1736,12 @@ $\iota,\iota^{-1}$ are regular outside $S$.
 Frobenius lift $\sigma'$ lifting $t\mapsto t^p$; it exists and is unique because $\pi$ is \'etale there. The crystalline
 Frobenius $F$ of $E_{\mathsf h}$ gives the Frobenius structure $\Phi_E=pF^{-1}$ on $H^1(E_{\mathsf h})$. It is overconvergent: $E_{\mathsf h}$ is an
 abelian scheme over the weakly complete ring, and its first relative crystalline cohomology is an overconvergent
-$F$-isocrystal~\cite{Etesse}; for elliptic curves this goes back to Dwork and Katz~\cite{Katz73}. Concretely, $E_{\mathsf h}$ is
+$F$-isocrystal by~\cite[Th\'eor\`eme~7]{Etesse}. That theorem applies to an abelian scheme $f:X\to S$ over a smooth
+separated scheme $S$ over a field of characteristic $p$, with coefficients in a complete discrete valuation ring $V$ of
+ramification index $e\le p-1$. Here $S$ is the special fibre of $\mathcal U'$, $X=E_{\mathsf h}$ and $V=\Z_p$, so $e=1$. It gives
+an overconvergent $F$-isocrystal structure on $R^1f_{\rm rig*}$, and for the smooth affine lift $\mathcal U'$ this is
+$H^1_{\rm dR}$ of $E_{\mathsf h}$ over the weakly complete ring with its Gauss--Manin connection. For elliptic curves this goes
+back to Dwork and Katz~\cite{Katz73}. Concretely, $E_{\mathsf h}$ is
 a Weierstrass family over a smooth weakly complete $\Z_p$-algebra with a Frobenius lift, and its $H^1$ is the relative
 Monsky--Washnitzer cohomology of the affine curve $E_{\mathsf h}\setminus\{O\}$. Put
 $\Phi'=\iota\,(\operatorname{Sym}^2\Phi_E)\,(\iota^{\sigma'})^{-1}$. Its constant matrix in the cycle basis does not depend
@@ -1934,7 +1939,9 @@ $\Phi'$ on $D_{\gamma\infty}$, in the same cycle basis $(Z,ZL,ZL^2)$ pulled back
 Lemma~\ref{lem:Eh}(3) identifies $E_{\mathsf h}$ with $\mathrm{Tate}(q^d)$, $\omega_E^2=(\mathsf h/d)\omega_{\rm can}^2$. The lift
 $q\mapsto q^p$ induces $q^d\mapsto(q^d)^p$, so Katz's computation applies to $\mathrm{Tate}(q^d)$. The cycles
 $(1,\log q^d)=(1,dL)$ differ from $(1,L)$ by a diagonal matrix, and the scalar $1/d$ cancels. So the constant matrix is again
-$\operatorname{diag}(1,p,p^2)$, and $\lambda_\gamma=1$. Hence $\Phi'=\pi^*\Phi^{\rm ell}$ for a matrix $\Phi^{\rm ell}$ over $\mathcal U^\times$.
+$\operatorname{diag}(1,p,p^2)$, and $\lambda_\gamma=1$. Hence $\Phi'=\pi^*\Phi^{\rm ell}$ for a matrix $\Phi^{\rm ell}$ over $\mathcal U^\times$. (Equivalently, the overconvergent $F$-isocrystal $\pi^*\mathcal V_3$ with this Frobenius descends along the finite
+\'etale cover $\mathcal U'\to\mathcal U^\times$, which is \cite[Th\'eor\`eme~1]{Etesse}; the computation of $\lambda_\gamma$ is
+the check that the descent datum is compatible with Frobenius.)
 Its entries are $G$-invariant integral overconvergent functions on $\mathcal U'$, hence lie in $R^\dagger$, since $\pi$ is
 finite \'etale Galois with group $G$. This proves (1), and (2) is Step~2.
 
