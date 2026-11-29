@@ -515,111 +515,191 @@ $H_n$, $n\ge p$. These disappear in the mirror coordinates
 \[
 q_z=z\exp(\cA/F)=\exp(y_1/y_0),\qquad q_x=x\exp\bigl(\cG/(2F)\bigr)=\exp(y_2/y_0).
 \]
-\begin{conjecture}[all-order Lucas congruences for the mirror maps]\label{conj:mirror}
-For every prime $p\ge5$, $q_z,q_x\in\Z_p[[x,z]]$, and, writing $\mathrm{L}(q)=\frac1p\log\bigl(q^p/q^\sigma\bigr)$, which then lies in
-$\Z_p[[x,z]]$, we have to all orders
+For $q\in q_0\bigl(1+(x,z)\Z_p[[x,z]]\bigr)$ with $q_0\in\{z,x\}$ we write
+$\mathrm{L}(q)=\frac1p\log\bigl(q^p/q^\sigma\bigr)$.
+
+\begin{theorem}[all-order Lucas congruences for the mirror maps]\label{thm:mirror}
+For every prime $p\ge5$ the mirror maps $q_z/z$ and $q_x/x$ lie in $1+(x,z)\Z_p[[x,z]]$, the series $\theta_z\log q$,
+$\theta_x\log q$ and $\mathrm L(q)$ lie in $\Z_p[[x,z]]$, and, to all orders,
 \[
 F_p\,\mathrm L(q)\equiv A_p\,(\theta_z\log q)^\sigma+B_p\,(\theta_x\log q)^\sigma\pmod p\qquad(q=q_z,\ q_x).
 \]
-\end{conjecture}
-We verified Conjecture~\ref{conj:mirror}, including the integrality of $q_z$, $q_x$, $\theta\log q$ and
-$\mathrm L(q)$, for $p=5$ and $p=7$ on all coefficients up to $z^{2p^2-1}$, twice the range of
-Proposition~\ref{prop:lucascols} (script \texttt{mirrorlucas.py}; altering one coefficient of $B_p$ produces over a
-thousand failures). Below $z^{p^2}$ it follows from Propositions~\ref{prop:lucas2} and~\ref{prop:lucascols}. The
-all-order version of Proposition~\ref{prop:lucas2} is also confirmed numerically to $z^{3p^2-1}$ for $p=5$ (script
-\texttt{lucas\_beyond.py}).
+\end{theorem}
 
-\subsection{Tails of $F$ and the mirror maps}
-Conjecture~\ref{conj:mirror} can be reduced to congruences between integer power series. For an integer $m\ge0$ put
+Below $z^{p^2}$ this follows from Propositions~\ref{prop:lucas2} and~\ref{prop:lucascols}. We also verified it for
+$p=5$ and $p=7$ on all coefficients up to $z^{2p^2-1}$ (script \texttt{mirrorlucas.py}). The proof occupies the
+rest of this section. It passes through the tails of $F$, which replace the logarithms by integer power series, and
+through a three-variable version of $F$, in which every weight that occurs is a differential operator.
+
+\subsection{Three variables and tails}
+Let
 \[
-T_mF=\sum_{n,i,j}c(n+m,i,j)\,x^{i+j}z^n=z^{-m}\bigl(F-F_{<m}\bigr),\qquad
-T^x_mF=\sum_{n,i,j}c(n,i+m,j+m)\,x^{i+j}z^n,
+\mathfrak F(X,Y,z)=\sum_{n,i,j}c(n,i,j)\,X^iY^jz^n,\qquad c(n,i,j)=\binom ni^2\binom nj^2\binom{i+j}i,
 \]
-where $F_{<m}$ is the truncation below $z^m$; $x^{2m}T^x_mF$ is the part of $F$ with $i,j\ge m$. The deformed coefficients
-$c(n+\varepsilon,i,j)=\binom{n+\varepsilon}i^2\binom{n+\varepsilon}j^2\binom{i+j}i$ and
-$c(n,i+\delta,j+\delta)$ are polynomials in $\varepsilon,\delta$ whose derivatives at $0$ are $c\,\alpha$ and $c\,\gamma$.
-Hence, coefficientwise in $\Q_p[[x,z]]$,
+so that $F(x,z)=\mathfrak F(x,x,z)$. Write $R=\Z_p[[X,Y,z]]$, $\vartheta=(\theta_z,\theta_X,\theta_Y)$, and let $\sigma$ raise
+$X,Y,z$ to the $p$th power. For a shift vector $e\in\{(1,0,0),(0,1,1)\}$ (in the order $(n,i,j)$) and an integer
+$m\ge0$ define the tail
+\[
+T^e_m\mathfrak F=\sum_{N}c(N+me)\,X^iY^jz^n .
+\]
+For $e=(1,0,0)$ this is $z^{-m}(\mathfrak F-\mathfrak F_{<m})$; for $e=(0,1,1)$ it is $(XY)^{-m}$ times the part of
+$\mathfrak F$ with $i,j\ge m$. The deformed coefficients $c(N+\varepsilon e)$ are polynomials in $\varepsilon$ whose
+derivative at $0$ is $c\,\alpha$, resp.\ $c\,\gamma$. Hence, coefficientwise in $\Q_p[[X,Y,z]]$,
 \begin{equation}\label{eq:taillimits}
-\cA=\lim_{k\to\infty}\frac{T_{p^k}F-F}{p^k},\qquad
-\frac{\cA}F=\lim_{k\to\infty}\frac1{p^k}\log\frac{T_{p^k}F}{F},\qquad
-\frac{\cG}{2F}=\lim_{k\to\infty}\frac1{2p^k}\log\frac{T^x_{p^k}F}{F}.
+\frac{\cA^{(3)}}{\mathfrak F}=\lim_{k\to\infty}\frac1{p^k}\log\frac{T^{(1,0,0)}_{p^k}\mathfrak F}{\mathfrak F},\qquad
+\frac{\cG^{(3)}}{\mathfrak F}=\lim_{k\to\infty}\frac1{p^k}\log\frac{T^{(0,1,1)}_{p^k}\mathfrak F}{\mathfrak F},
 \end{equation}
+where $\cA^{(3)}=\sum c\,\alpha\,X^iY^jz^n$ and $\cG^{(3)}=\sum c\,\gamma\,X^iY^jz^n$ specialise to $\cA$ and $\cG$
+at $X=Y=x$. Accordingly put $q^{(3)}_z=z\exp(\cA^{(3)}/\mathfrak F)$ and $q^{(3)}_{XY}=XY\exp(\cG^{(3)}/\mathfrak F)$;
+they specialise to $q_z$ and $q_x^2$.
 
-\begin{proposition}[shifted Lucas congruences]\label{prop:shift}
-For every integer $m\ge0$, to all orders,
-\begin{align*}
-T_{pm}F&\equiv F_p\,(T_mF)^\sigma+p\bigl[A_p\,(\theta_zT_mF+m\,T_mF)^\sigma+B_p\,(\theta_xT_mF)^\sigma\bigr],\\
-T^x_{pm}F&\equiv F_p\,(T^x_mF)^\sigma+p\bigl[A_p\,(\theta_zT^x_mF)^\sigma+B_p\,(\theta_xT^x_mF+2m\,T^x_mF)^\sigma\bigr]
-\pmod{p^2}.
-\end{align*}
+Write $N=N_0+pN_1$ with $N_0\in[0,p)^3$ and $N_1\in\Z_{\ge0}^3$ (now digits in each of $n,i,j$ separately). For
+$N_0=(n_0,i_0,j_0)$ put $\Lambda_{N_0}(n_1,i_1,j_1)=n_1\alpha(N_0)+i_1\beta(i_0,j_0)+j_1\beta(j_0,i_0)$, with $\beta$ as in
+the proof of Proposition~\ref{prop:lucas2}. The product $c(N_0)\bigl(1+p\Lambda_{N_0}\bigr)$ has $p$-integral
+coefficients, since a pole of $H_{s_0}$ ($s_0\ge p$) is cancelled by $p\mid c(N_0)$. Let $\Z_p\langle a,b,c\rangle$ denote
+the restricted power series: those with $\Z_p$-coefficients tending to $0$.
+
+\begin{lemma}[analytic Lucas factorisation]\label{lem:Xi}
+For every $N_0\in[0,p)^3$ there is $\Xi_{N_0}\in\Z_p\langle n_1,i_1,j_1\rangle$ with
+\[
+c(N_0+pN_1)=\Xi_{N_0}(N_1)\,c(N_1)\quad\text{for all }N_1\in\Z_{\ge0}^3,\qquad
+\Xi_{N_0}\equiv c(N_0)\bigl(1+p\Lambda_{N_0}\bigr)\pmod{p^2\Z_p\langle n_1,i_1,j_1\rangle}.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider one binomial $\binom{ap+b}{cp+d}$ with $0\le d\le p-1$, $0\le b\le 2p-2$, and integers $a\ge c\ge0$ (in our
+three binomials, $(a,c)$ is $(n_1,i_1)$, $(n_1,j_1)$ or $(s_1,i_1)$ with $s_1=i_1+j_1$, and $i_1\le s_1$ always; when
+$i_1>n_1$ both sides of the identity below vanish). First,
+\[
+u(a,c):=\frac{\binom{ap}{cp}}{\binom ac}=\prod_{k\le cp,\ p\nmid k}\Bigl(1+\frac{(a-c)p}k\Bigr),\qquad
+\log u=\sum_{r\ge1}\frac{(-1)^{r-1}\bigl((a-c)p\bigr)^r}{r}\,S_r(c),\quad S_r(c)=\sum_{t=1}^{p-1}\sum_{q=0}^{c-1}(qp+t)^{-r}.
+\]
+Expanding $(qp+t)^{-r}=t^{-r}\sum_{j\ge0}\binom{-r}j(qp/t)^j$ and using Faulhaber's formula
+$\sum_{q<c}q^j=(B_{j+1}(c)-B_{j+1})/(j+1)$, whose coefficients have $p$-adic valuation at least $-1-v_p(j+1)$, we see
+that $S_r\in\Z_p\langle c\rangle$. Moreover $S_1\in p\Z_p\langle c\rangle$: the term $j=0$ is $cH_{p-1}$ and the term
+$j=1$ is $-p\,H^{(2)}_{p-1}c(c-1)/2$, both divisible by $p^2$ by Wolstenholme's congruences for $p\ge5$, and the terms
+$j\ge2$ have valuation at least $j-1-v_p(j+1)\ge1$. Hence $\log u\in p^2\Z_p\langle a,c\rangle$, and
+$u=\exp(\log u)\in1+p^2\Z_p\langle a,c\rangle$, the identity holding at all integers $a\ge c\ge0$. Next, if $d\le b\le p-1$ and $e=b-d$, then
+\[
+\frac{\binom{ap+b}{cp+d}}{\binom{ap}{cp}}=\binom bd\frac{\prod_{k\le b}(1+ap/k)}{\prod_{k\le d}(1+cp/k)\prod_{k\le e}(1+(a-c)p/k)},
+\]
+and each factor $(1+yp/k)^{\pm1}$, with $p\nmid k$, lies in $\Z_p\langle y\rangle$. If $p\le b\le2p-2$ and $e=b-d\le p-1$,
+the numerator contains the factor $(a+1)p$ (Lemma~\ref{lem:lucas}(2)), and the same formula holds with an extra
+factor $(a+1)$ and $H'_b$ in place of $H_b$. If $b<d\le p-1$ (a carry), then
+$\binom{ap+b}{cp+d}=p(a-c)\binom ac\kappa(a,c)$ with $\kappa\in\Z_p\langle a,c\rangle$, by the same computation,
+because $((a-c)p)!/((a-c-1)p+p+b-d)!$ contains the factor $(a-c)p$. Multiplying over the three binomials gives
+$\Xi_{N_0}\in\Z_p\langle n_1,i_1,j_1\rangle$ with $c(N_0+pN_1)=\Xi_{N_0}(N_1)c(N_1)$.
+
+For the congruence, in the case without carries and $s_0\le p-1$, $\Xi_{N_0}=c(N_0)\exp(p\mathcal P)$ with
+$p\mathcal P=p\Lambda_{N_0}+p^2(\cdots)$, the linear term being computed exactly as in the proof of
+Proposition~\ref{prop:lucas2}; since $\exp(y)-1-y\in y^2\Z_p\langle\cdot\rangle$ for $y\in p\Z_p\langle\cdot\rangle$ and
+$p\ge5$, the claim follows. With a carry, $c(N_0)=0$ and $\Xi_{N_0}\in p^2\Z_p\langle\cdot\rangle$ (the factor $p(a-c)$
+occurs squared). If $s_0\ge p$, then $p\mid c(N_0)$, $\Xi_{N_0}=c(N_0)(1+s_1)\exp(p\mathcal P')$, and
+$p\Lambda_{N_0}\equiv s_1\pmod{p\Z_p\langle\cdot\rangle}$ because $pH_{s_0}\equiv1\pmod p$; so both sides are
+$\equiv c(N_0)(1+s_1)\pmod{p^2}$.
+\end{proof}
+
+Define the three-variable Lucas row with shift $m$ in the direction $e$ by
+\[
+\ell^{(m)}(H)=\sum_{N_0}X^{i_0}Y^{j_0}z^{n_0}\Bigl[c(N_0)\bigl(1+p\Lambda_{N_0}(\vartheta+me)\bigr)H\Bigr]^\sigma ,
+\]
+where $\Lambda_{N_0}(\vartheta)$ is the first-order operator obtained by substituting $\vartheta$ for $(n_1,i_1,j_1)$. At
+$X=Y=x$, for $H$ symmetric in $X,Y$, this becomes $F_pH^\sigma+p[A_p(\theta_zH+m e_nH)^\sigma+B_p(\theta_xH+2m e_iH)^\sigma]$,
+where $e=(e_n,e_i,e_i)$, because the two coefficients $\sum c(N_0)\beta(i_0,j_0)X^{i_0}Y^{j_0}z^{n_0}$ and
+$\sum c(N_0)\beta(j_0,i_0)X^{i_0}Y^{j_0}z^{n_0}$ both specialise to $B_p$.
+
+\begin{proposition}[exact recursion for the tails]\label{prop:shift}
+Put $W_{N_0}=p^{-2}\bigl(\Xi_{N_0}-c(N_0)(1+p\Lambda_{N_0})\bigr)\in\Z_p\langle n_1,i_1,j_1\rangle$. For every $m\ge0$,
+\[
+T^e_{pm}\mathfrak F=\ell^{(m)}\bigl(T^e_m\mathfrak F\bigr)+p^2\sum_{N_0}X^{i_0}Y^{j_0}z^{n_0}\bigl[W_{N_0}(\vartheta+me)\,T^e_m\mathfrak F\bigr]^\sigma .
+\]
+In particular $T^e_{pm}\mathfrak F\equiv\ell^{(m)}(T^e_m\mathfrak F)\pmod{p^2}$ to all orders, and, at $X=Y=x$ and
+$m=0$, Proposition~\ref{prop:lucas2} is recovered.
 \end{proposition}
 
 \begin{proof}
-Apply the coefficientwise identity of the proof of Proposition~\ref{prop:lucas2} to the index $N+pm(1,0,0)$, resp.\
-$N+pm(0,1,1)$, whose decomposition is $N_0+p(N_1+m(1,0,0))$, resp.\ $N_0+p(N_1+m(0,1,1))$. The factor
-$1+p\Lambda$ becomes $1+p\bigl((n_1+m)\alpha(N_0)+s_1\bar\beta(N_0)\bigr)$, resp.\
-$1+p\bigl(n_1\alpha(N_0)+(s_1+2m)\bar\beta(N_0)\bigr)$.
+The coefficient of $X^IY^Jz^n$ on the left is $c(N+pme)$ with $N=(n,I,J)=N_0+pN_1$, and
+$N+pme=N_0+p(N_1+me)$. By Lemma~\ref{lem:Xi} it equals $\Xi_{N_0}(N_1+me)c(N_1+me)$. On the right, the operator
+$\Phi(\vartheta+me)$, for $\Phi\in\Z_p\langle\cdot\rangle$, acts on $T^e_m\mathfrak F$ by multiplying the coefficient
+$c(N_1+me)$ of $X^{i_1}Y^{j_1}z^{n_1}$ by $\Phi(N_1+me)$, and $\sigma$ moves it to $X^{pi_1}Y^{pj_1}z^{pn_1}$. The
+decomposition $N\mapsto(N_0,N_1)$ is unique.
 \end{proof}
 
-For $k\ge1$ let $G_k=T_{p^k}F$, $G_0=T_1F$, and define the \emph{Lucas defects}
+For $k\ge1$ let $G_k=T^e_{p^k}\mathfrak F$, $G_0=T^e_1\mathfrak F$, and define the Lucas defects
+$D_0=\mathfrak F-\ell^{(0)}(\mathfrak F)$ and $D_k=G_k-\ell^{(p^{k-1})}(G_{k-1})$.
+
+\begin{theorem}[tail continuity]\label{thm:tail}
+For every prime $p\ge5$, each shift vector $e$, and every $k\ge0$,
 \[
-D_0=F-\ell_p^{(0)}(F),\qquad D_k=G_k-\ell_p^{(p^{k-1})}(G_{k-1})\quad(k\ge1),
+\vartheta_\bullet\log\frac{G_k}{\mathfrak F}\in p^kR\quad(\vartheta_\bullet\in\{\theta_z,\theta_X,\theta_Y\}),\qquad
+D_{k+1}\,\mathfrak F^\sigma\equiv D_0\,G_k^\sigma\pmod{p^{k+2}R}.
 \]
-where $\ell_p^{(m)}(H)=F_pH^\sigma+p\bigl[A_p(\theta_zH+mH)^\sigma+B_p(\theta_xH)^\sigma\bigr]$. By
-Propositions~\ref{prop:lucas2} and~\ref{prop:shift}, all $D_k$ lie in $p^2\Z_p[[x,z]]$. Define $D^x_k$ in the same way
-with $T^x$ and the shift $2m$ on $\theta_x$.
-
-\begin{conjecture}[tail continuity]\label{conj:tail}
-For every prime $p\ge5$ and every $k\ge1$,
-\[
-D_k\,F^\sigma\equiv D_0\,G_{k-1}^\sigma\quad\text{and}\quad D^x_k\,F^\sigma\equiv D_0\,(G^x_{k-1})^\sigma\pmod{p^{k+1}\Z_p[[x,z]]}.
-\]
-\end{conjecture}
-
-Equivalently, the normalised defect $D_k/(G_{k-1}^\sigma p^2)$ is congruent to $D_0/(F^\sigma p^2)$ modulo $p^{k-1}$: it is
-Lipschitz in the shift. We verified Conjecture~\ref{conj:tail} for $p=5$, $k\le3$ (and $k\le2$ in the $x$-direction) and
-for $p=7$, $k\le2$, on all coefficients up to $z^{59}$; in every case the valuation of the difference is exactly $k+1$
-(scripts \texttt{tails.py}, \texttt{tailsx.py}).
-
-\begin{theorem}\label{thm:tailmirror}
-Conjecture~\ref{conj:tail} implies Conjecture~\ref{conj:mirror}.
 \end{theorem}
 
 \begin{proof}
-Write $R=\Z_p[[x,z]]$ and treat $q_z$; the case of $q_x$ is identical, with $T^x$, the shift $2m$ and the factor $\frac12$
-of~\eqref{eq:taillimits}. Put $\mathcal L_k=\log(G_k/F)$ for $k\ge0$; since $G_k,F\in1+(x,z)R$, the series
-$\theta\mathcal L_k=\theta(G_k/F)/(G_k/F)$ lies in $R$ for $\theta\in\{\theta_z,\theta_x\}$. Let
-$\rho_k=G_kF^\sigma/(FG_{k-1}^\sigma)$. Writing $G_k=\ell_p^{(p^{k-1})}(G_{k-1})+D_k$ and $F=\ell_p^{(0)}(F)+D_0$, and
-dividing by $G_{k-1}^\sigma$ and $F^\sigma$, one finds
-\[
-\rho_k-1=\frac{F^\sigma}F\Bigl(Y_k+\frac{D_kF^\sigma-D_0G_{k-1}^\sigma}{F^\sigma G_{k-1}^\sigma}\Bigr),\qquad
-Y_k=p\bigl[A_p(\theta_z\mathcal L_{k-1}+p^{k-1})^\sigma+B_p(\theta_x\mathcal L_{k-1})^\sigma\bigr],
-\]
-because $\ell_p^{(m)}(H)/H^\sigma=F_p+p[A_p(\theta_z\log H+m)^\sigma+B_p(\theta_x\log H)^\sigma]$ and
-$\ell_p^{(0)}(F)+D_0=F$.
+Write $P(k)$ for the first statement and $C(k+1)$ for the second. $P(0)$ holds because
+$\vartheta\log(G_0/\mathfrak F)=\vartheta(G_0/\mathfrak F)/(G_0/\mathfrak F)$ and $G_0,\mathfrak F\in1+(X,Y,z)R$. We show
+$P(k)\Rightarrow C(k+1)$ and $P(k-1)\wedge C(k)\Rightarrow P(k)$.
 
-We show by induction that $\theta\mathcal L_k\in p^kR$. For $k=0$ this was noted above. If
-$\theta\mathcal L_{k-1}\in p^{k-1}R$, then $Y_k\in p^kR$, and by Conjecture~\ref{conj:tail} $\rho_k-1\in p^kR$. Hence
-$\log\rho_k\in p^kR$ (as $p$ is odd), so $\theta\log\rho_k\in p^kR$. Since
-$\log\rho_k=\mathcal L_k-\mathcal L_{k-1}^\sigma$ and $\theta(\mathcal L_{k-1}^\sigma)=p(\theta\mathcal L_{k-1})^\sigma$, we
-get $\theta\mathcal L_k\in p^kR$.
+\emph{$P(k)\Rightarrow C(k+1)$.} Let $m=p^k$ and $u=G_k/\mathfrak F$. By Proposition~\ref{prop:shift},
+\[
+D_{k+1}\mathfrak F^\sigma-D_0G_k^\sigma=p^2\sum_{N_0}X^{i_0}Y^{j_0}z^{n_0}\Bigl[\bigl(W_{N_0}(\vartheta+me)G_k\bigr)\mathfrak F
+-\bigl(W_{N_0}(\vartheta)\mathfrak F\bigr)G_k\Bigr]^\sigma .
+\]
+Since $W=W_{N_0}$ is a restricted power series with $\Z_p$-coefficients, $W(\vartheta+me)=W(\vartheta)+m\widetilde W(\vartheta)$
+with $\widetilde W$ again restricted with $\Z_p$-coefficients. For each monomial $\vartheta^\alpha$, Leibniz's rule and
+$\vartheta^\beta u=u\,B_\beta(\vartheta^\gamma\log u:0\ne\gamma\le\beta)$, with $B_\beta$ a multivariate Bell polynomial
+with integer coefficients and no constant term for $\beta\ne0$, give
+\[
+\vartheta^\alpha(\mathfrak Fu)\,\mathfrak F-(\vartheta^\alpha\mathfrak F)\,\mathfrak Fu
+=\mathfrak Fu\sum_{0\ne\beta\le\alpha}\binom\alpha\beta(\vartheta^{\alpha-\beta}\mathfrak F)\,B_\beta .
+\]
+By $P(k)$ every $\vartheta^\gamma\log u$ with $\gamma\ne0$ lies in $mR$, so the right side lies in $mR$. Summing over
+$\alpha$ (the coefficients of $W$ tend to $0$), the bracket lies in $mR$, and $C(k+1)$ follows.
 
-Now $\log\rho_k\equiv\rho_k-1\equiv\frac{F^\sigma}FY_k\pmod{p^{k+1}}$, using Conjecture~\ref{conj:tail} again and
-$(\rho_k-1)^2\in p^{2k}R$. Dividing by $p^{k-1}$,
+\emph{$P(k-1)\wedge C(k)\Rightarrow P(k)$, for $k\ge1$.} Let $\mathcal L_j=\log(G_j/\mathfrak F)$ and
+$\rho_k=G_k\mathfrak F^\sigma/(\mathfrak FG_{k-1}^\sigma)$. Since
+$\ell^{(m)}(H)/H^\sigma=\mathcal F_p+p\,\Lambda^{\mathrm{row}}(\vartheta\log H+me)^\sigma$, where $\mathcal F_p$ and
+$\Lambda^{\mathrm{row}}$ collect the coefficients $c(N_0)$ and $c(N_0)\Lambda_{N_0}$, and $\ell^{(0)}(\mathfrak F)+D_0=\mathfrak F$,
 \[
-\frac{\log\rho_k}{p^{k-1}}\equiv p\,\frac{F^\sigma}F\Bigl[A_p\Bigl(1+\frac{\theta_z\mathcal L_{k-1}}{p^{k-1}}\Bigr)^\sigma
-+B_p\Bigl(\frac{\theta_x\mathcal L_{k-1}}{p^{k-1}}\Bigr)^\sigma\Bigr]\pmod{p^2R}.
+\rho_k-1=\frac{\mathfrak F^\sigma}{\mathfrak F}\Bigl(Y_k+\frac{D_k\mathfrak F^\sigma-D_0G_{k-1}^\sigma}{\mathfrak F^\sigma G_{k-1}^\sigma}\Bigr),\qquad
+Y_k=p\,\Lambda^{\mathrm{row}}\bigl(\vartheta\mathcal L_{k-1}+p^{k-1}e\bigr)^\sigma .
 \]
-As $k\to\infty$, $p^{1-k}\mathcal L_{k-1}\to\cA/F$ and $p^{1-k}\log\rho_k=p\cdot p^{-k}\mathcal L_k-(p^{1-k}\mathcal
-L_{k-1})^\sigma\to p\cA/F-(\cA/F)^\sigma=\log(q_z^p/q_z^\sigma)$, coefficientwise, by~\eqref{eq:taillimits}. Since
-$p^2R$ is closed, the congruence passes to the limit, and $\theta\log q_z=\lim(1+p^{1-k}\theta_z\mathcal L_{k-1})$ etc.\
-lie in $R$. So $\log(q_z^p/q_z^\sigma)\in pR$, which by the Dieudonn\'e--Dwork lemma gives $q_z\in zR$, and
-\[
-\mathrm L(q_z)\equiv\frac{F^\sigma}F\bigl[A_p(\theta_z\log q_z)^\sigma+B_p(\theta_x\log q_z)^\sigma\bigr]\pmod p .
-\]
-Multiplying by $F_p$ and using $F_pF^\sigma\equiv F\pmod p$ (Corollary~\ref{cor:lucas1}) gives
-Conjecture~\ref{conj:mirror}.
+By $P(k-1)$, $Y_k\in p^kR$; by $C(k)$ the second term lies in $p^{k+1}R$. So $\rho_k-1\in p^kR$, hence
+$\log\rho_k\in p^kR$ ($p$ odd), and $\vartheta\log\rho_k\in p^kR$. Since $\log\rho_k=\mathcal L_k-\mathcal L_{k-1}^\sigma$ and
+$\vartheta(\mathcal L_{k-1}^\sigma)=p(\vartheta\mathcal L_{k-1})^\sigma\in p^kR$, we get $P(k)$.
+
+Induction on $k$ now gives $P(k)$ and $C(k+1)$ for all $k\ge0$.
 \end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mirror}]
+Fix $e$ and keep the notation of the last proof. By Theorem~\ref{thm:tail}, for $k\ge1$,
+$\log\rho_k\equiv\rho_k-1\equiv\frac{\mathfrak F^\sigma}{\mathfrak F}Y_k\pmod{p^{k+1}R}$, since $(\rho_k-1)^2\in p^{2k}R$.
+Dividing by $p^{k-1}$,
+\[
+\frac{\log\rho_k}{p^{k-1}}\equiv p\,\frac{\mathfrak F^\sigma}{\mathfrak F}\,\Lambda^{\mathrm{row}}\Bigl(\frac{\vartheta\mathcal L_{k-1}}{p^{k-1}}+e\Bigr)^\sigma\pmod{p^2R}.
+\]
+As $k\to\infty$, $p^{1-k}\mathcal L_{k-1}\to\log(q/q_0)$ coefficientwise by~\eqref{eq:taillimits}, where
+$(q,q_0)=(q^{(3)}_z,z)$ for $e=(1,0,0)$ and $(q^{(3)}_{XY},XY)$ for $e=(0,1,1)$; hence
+$p^{1-k}\vartheta\mathcal L_{k-1}+e\to\vartheta\log q$, which therefore lies in $R$ by $P(k-1)$. Also
+$p^{1-k}\log\rho_k=p\cdot p^{-k}\mathcal L_k-(p^{1-k}\mathcal L_{k-1})^\sigma\to\log(q^p/q^\sigma)$. Since $p^2R$ is
+closed,
+\[
+\log(q^p/q^\sigma)\equiv p\,\frac{\mathfrak F^\sigma}{\mathfrak F}\,\Lambda^{\mathrm{row}}(\vartheta\log q)^\sigma\pmod{p^2R}.
+\]
+In particular $\log(q^p/q^\sigma)\in pR$, so $q/q_0\in1+(X,Y,z)R$ by the Dieudonn\'e--Dwork lemma, and
+$\mathrm L(q)\equiv\frac{\mathfrak F^\sigma}{\mathfrak F}\Lambda^{\mathrm{row}}(\vartheta\log q)^\sigma\pmod p$. Now set $X=Y=x$.
+The series $q$ is symmetric in $X,Y$, so $\theta_X\log q=\theta_Y\log q=\frac12\theta_x\log q$ on the diagonal, and
+$\Lambda^{\mathrm{row}}(\vartheta\log q)$ becomes $A_p\theta_z\log q+B_p\theta_x\log q$. Multiplying by $F_p$ and using
+$F_pF^\sigma\equiv F\pmod p$ gives the theorem for $q_z$ and for $q_x^2$, and the statement for $q_x^2$ is twice that
+for $q_x$.
+\end{proof}
+
+We also checked Theorem~\ref{thm:tail} numerically, as a test of the bookkeeping: for $p=5$, $k\le3$, and $p=7$,
+$k\le2$, on all coefficients up to $z^{59}$, the valuations in Theorem~\ref{thm:tail} are attained exactly (scripts
+\texttt{tails.py}, \texttt{tailsx.py}, \texttt{dlogcheck.py}, \texttt{xicheck.py}).
+
 
 %======================================================================
 \section{Proof of Theorem A}\label{sec:proofA}
@@ -887,11 +967,11 @@ r_0=u_0,\qquad r_1=u_1-\tfrac{y_1}{y_0}u_0,\qquad r_2=u_2-\tfrac{y_2}{y_0}u_0 .
 \]
 They are free of logarithms. Their first three entries are $(F,\theta_zF,\theta_xF)$, $(0,F\theta_z\log q_z,F\theta_x\log
 q_z)$ and $(0,F\theta_z\log q_x,F\theta_x\log q_x)$. So the $3\times3$ matrix $\mathcal R$ formed by these entries has
-determinant $F^3\det(\theta_a\log q_b)$. Under Conjecture~\ref{conj:mirror} this is a unit of $\Z_p[[x,z]]$, since the
+determinant $F^3\det(\theta_a\log q_b)$. By Theorem~\ref{thm:mirror} this is a unit of $\Z_p[[x,z]]$, since the
 Jacobian is the identity at the origin.
 
 \begin{proposition}\label{prop:F3}
-Assume (F1), (F2), Conjecture~\ref{conj:mirror}, and the following weak form of (F3): on $\mathcal A_\rho$ the first row
+Assume (F1), (F2), and the following weak form of (F3): on $\mathcal A_\rho$ the first row
 $\phi$ of $\Phi$ has entries in $\Z_p[[x,z]]$, and the log-free parts of the $e_3$-entries of the columns $r_j^\sigma$ are
 $p$-integral. Then, to all orders,
 \[
@@ -911,7 +991,7 @@ do not use polynomiality beyond the statement that $\phi_0-F_p$ is a rational fu
 \]
 and similarly for $r_2$. On the other side, $\ell_p\,r_0^\sigma\equiv F$ by Proposition~\ref{prop:lucas2} (all orders), and
 $\ell_p\,r_1^\sigma=pA_pF^\sigma(\theta_z\log q_z)^\sigma+pB_pF^\sigma(\theta_x\log q_z)^\sigma\equiv F\log(q_z^p/q_z^\sigma)
-\pmod{p^2}$ by Conjecture~\ref{conj:mirror} and $F\equiv F_pF^\sigma\pmod p$; similarly for $r_2$. The fourth entry of
+\pmod{p^2}$ by Theorem~\ref{thm:mirror} and $F\equiv F_pF^\sigma\pmod p$; similarly for $r_2$. The fourth entry of
 $\phi-\ell_p$ is $\phi_3\equiv0\pmod{p^2}$ by~(F1). Subtracting gives the displayed formula, since $\mathcal R^\sigma$ is
 invertible over $\Z_p[[x,z]]$. If the constants vanish modulo $p^2$, then $\phi\equiv\ell_p$ in $\Z_p[[x,z]]/p^2$. Now
 $\phi$ is an integral element of $R^\dagger$, and $R^\dagger/p^2R^\dagger=A/p^2A$ for the finitely generated algebra $A$
@@ -919,8 +999,7 @@ whose weak completion is $R^\dagger$. The expansion map from $A/p^2A$ to Laurent
 injective, so $\phi\equiv\ell_p$ in $R^\dagger/p^2R^\dagger$.
 \end{proof}
 
-So, granting Conjecture~\ref{conj:mirror} (which by Theorem~\ref{thm:tailmirror} follows from the tail
-continuity congruences of Conjecture~\ref{conj:tail}, statements about the integers $c(n,i,j)$ alone), Hypothesis~(F3) is implied by two statements of a more standard kind: the
+So, by Theorem~\ref{thm:mirror}, Hypothesis~(F3) is implied by two statements of a more standard kind: the
 analytic extension of the first row of Frobenius across the point of maximal unipotent monodromy, which is what one
 expects for unipotent local monodromy (on each Teichm\"uller line $x=\omega$ this is the case $\lambda_i=0$ of the
 bound of Kedlaya and Tuitman~\cite[Thm.~2.1]{KT}), and the normalisation $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$

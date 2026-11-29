@@ -29,6 +29,7 @@ Fp%=MOD;Ap%=MOD;Bp%=MOD
 def ell(Hs,shz,shx):
     return (mul(Fp,sig(Hs))+p*(mul(Ap,sig((thz(Hs)+shz*Hs)%MOD))+mul(Bp,sig((thx(Hs)+shx*Hs)%MOD))))%MOD
 def val(a):
+    global E
     v=E
     for x in a.flat:
         if x%MOD:
