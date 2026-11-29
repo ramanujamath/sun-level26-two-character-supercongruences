@@ -91,3 +91,7 @@ tails.py p NZ K, tailsx.py p NZ K  (Conjecture 3.8, tail continuity; uses tails_
 dlogcheck.py p NZ K, xicheck.py   (Theorem 3.9 and Lemma 3.7, numerical cross-checks)
     dlogcheck: valuation of theta log(T_{p^k}F/F) is exactly k (z- and x-tails).
     xicheck: Xi_{N0}(N1) = c(N0+pN1)/c(N1) is p-integral and Lipschitz in N1 (shifts p, p^2 in each direction).
+
+delta.py  (Proposition 5.6; needs pfexact.pkl from pfops2.py and upoly.py)
+    Symbol determinant delta of P1, P2 in (theta_z theta_x, theta_x^2): delta(0,0)=3; values at the CM points
+    (extra primes 2953 for t0=1/9 and 37 for t0=1/16).

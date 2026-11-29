@@ -27,7 +27,7 @@ Theorem B reduces to Theorem A together with the CM congruences $7T_0+22\Theta\e
 
 | Path | What it is |
 |---|---|
-| `manuscript/main.tex`, `manuscript/main.pdf` | **The manuscript** (26 pp.): complete arguments and references. |
+| `manuscript/main.tex`, `manuscript/main.pdf` | **The manuscript** (27 pp.): complete arguments and references. |
 | `paper/main.tex`, `paper/main.pdf` | Earlier working draft (24 pp.). It keeps experimental observations not in the manuscript: Frobenius-matrix fits, point counts, Atkin–Lehner signs, and further conjectural CM points. |
 | `verification/` | Python scripts. Most use only the standard library; the point counts use numpy. |
 | `verification/SCRIPTS.txt` | Which script checks which statement, and the run order. |
@@ -48,11 +48,11 @@ cd manuscript && latexmk -pdf main.tex
 
 Hypothesis 5.1 has three parts: (F1) Mazur divisibility in an integral Hodge-adapted frame; (F2) specialisation of $\Phi$ to the crystalline Frobenius of the fibres; (F3) polynomiality of the first row of $\Phi$ mod $p^2$. Parts (F1) and (F2) are standard crystalline theory (Mazur; Berthelot–Ogus). By Proposition 5.5 and Theorem 3.6, (F3) follows from two statements. These are the only inputs to Theorem B that are not proved in the manuscript:
 
-1. **Analytic extension at the MUM point.** On the annulus $\rho<|x|,|z|<1$ around the point of maximal unipotent monodromy $x=z=0$, the first row of $\Phi$ has entries in $\mathbb Z_p[[x,z]]$ (no negative powers). The log-free $e_3$-periods also need to be $p$-integral. This is what one expects for unipotent local monodromy. On each Teichmüller line $x=\omega$ it is the exponent-$0$ case of the Kedlaya–Tuitman bound (arXiv:1111.0136, Thm. 2.1). What is missing is the two-variable version.
+1. **Integral θ-frame at the MUM point.** Near the point of maximal unipotent monodromy $x=z=0$ (on a strict neighbourhood of the annulus $\rho<|x|,|z|<1$), the frame $(\omega,\theta_z\omega,\theta_x\omega,\theta_z^2\omega)$ is an integral basis of the crystal. This is an integrality statement for the canonical log-extension. Given it, Proposition 5.6 proves that the first Frobenius row extends analytically with $\mathbb Z_p$-coefficients. The reason: $\Phi=\widetilde U\Lambda(\widetilde U^\sigma)^{-1}$ with $\det\widetilde U$ a unit on the open polydisc, because the symbol determinant $\delta$ has $\delta(0,0)=3$. The $e_3$-periods are integral by Theorem 3.6. The first row mod $p^2$ does not depend on the choice of $e_3$, so any integral adapted frame can be used near the CM points.
 
 2. **The MUM constants vanish mod $p^2$.** In the constant matrix $\Lambda=U^{-1}\Phi U^\sigma$ (Proposition 5.3: triangular with diagonal $(1,p,p,p^2)$), the two entries $\Lambda_{01},\Lambda_{02}\in p\mathbb Z_p$ satisfy $\Lambda_{01}\equiv\Lambda_{02}\equiv0 \pmod{p^2}$. These are the two-parameter analogues of the constant $\alpha_1$ of Beukers–Vlasenko, who prove $\alpha_1=0$ for completely symmetric one-parameter families when the vertex coefficients are $\pm1$. Here every vertex coefficient of $\Lambda_x$ is one of the monomials $1,x,x^2$. The complex counterpart is proved: along the level-26 curve the mirror map is exactly the inverse Hauptmodul, $t\,e^{\mathcal A/F}=X^{-1}(t)=t+4t^3+4t^4+42t^5+\dots$, with no additive constant (Remark 9.2).
 
-Given 1 and 2, Proposition 5.5 gives $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\pmod{p^2}$ exactly, so (F3) holds with the explicit polynomial row.
+Given 1 and 2, Propositions 5.5–5.6 give $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\pmod{p^2}$ exactly, so (F3) holds with the explicit polynomial row.
 
 ## Other open points
 
