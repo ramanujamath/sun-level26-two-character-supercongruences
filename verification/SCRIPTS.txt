@@ -121,3 +121,9 @@ curve_r0.py, curvechain.py  (Theorem thm:curveC; need curvecong.py and lam01b.py
     python3 curvechain.py p N : the mod-p identities (i) A_p = (1+2t^p)(B_p - u T_0), (ii) A_p = T_0 (Delta/p)/(theta L)^sigma,
                                 and (*) y = T_0 (y^sigma + Delta (theta y)^sigma/(theta L)^sigma) mod p^2.
     curvechain_out.txt : output for 5 <= p <= 43.
+
+verify_cert.py  (Proposition prop:PF)  python3 verify_cert.py pfexact.pkl
+    Verifies the creative-telescoping identities E_i = G_i(i+1) - G_i(i), G_i = R_i t, for P1 and P2 as identities of
+    rational functions in (n,s,i). Certificates in P1_R.pkl, P2_R.pkl; human-readable form in certificates.txt.
+checkY.py  (Proposition prop:PF, small cases)
+    P_i F = P_i Y_1 = P_i Y_x = 0 for i = 1,2, on all coefficients with z-degree <= 14.

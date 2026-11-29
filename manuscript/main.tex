@@ -47,10 +47,10 @@
 
 \begin{abstract}
 Let $S_n(x)=\sum_{i,j=0}^{n}\binom{n}{i}^2\binom{n}{j}^2\binom{i+j}{i}x^{i+j}$. Z.-W.~Sun conjectured that
-\[
-\sum_{k=0}^{p-1}(7k+1)\frac{S_k(1/11)}{9^k}\equiv\frac p{26}\Bigl(35\Bigl(\frac{-39}{p}\Bigr)-9\Bigl(\frac{13}{p}\Bigr)\Bigr),\qquad
+\begin{gather*}
+\sum_{k=0}^{p-1}(7k+1)\frac{S_k(1/11)}{9^k}\equiv\frac p{26}\Bigl(35\Bigl(\frac{-39}{p}\Bigr)-9\Bigl(\frac{13}{p}\Bigr)\Bigr),\\
 \sum_{k=0}^{p-1}(1365k+181)\frac{S_k(1/18)}{16^k}\equiv p\Bigl(221\Bigl(\frac{-2}{p}\Bigr)-40\Bigl(\frac{5}{p}\Bigr)\Bigr)
-\]
+\end{gather*}
 modulo $p^2$. These are $p$-adic companions of two of his series for $1/\pi$. Unlike classical Ramanujan-type
 supercongruences, the right-hand sides involve two quadratic characters. Both points lie on the curve
 $x=t/(1+2t)$, $z=t$, along which $\sum_nS_n(x)z^n$ is a modular form of level $26$. We show that every such
@@ -140,10 +140,10 @@ Let $p\ge5$ be prime and $t\in\Z_p$ with $1+2t\in\Z_p^\times$. Then
 \]
 \end{theoremA}
 
-The proof (Section~\ref{sec:proofA}) is elementary apart from one input, Lemma~\ref{lem:periods}: the two
-logarithmic Frobenius solutions of the two-parameter Picard--Fuchs system are periods. This is a standard consequence
-of the theory of GKZ systems~\cite{Bat93,HLY97,Sti98}. The identities it is used for are also verified directly to
-order $t^{150}$.
+The proof (Section~\ref{sec:proofA}) is elementary. It uses Lemma~\ref{lem:periods}: the two logarithmic Frobenius
+solutions of the two-parameter Picard--Fuchs system are periods. We prove this from explicit creative-telescoping
+certificates for two Picard--Fuchs operators (Proposition~\ref{prop:PF}) and a monodromy argument along the curve. This
+is in the spirit of the GKZ theory of~\cite{Bat93,HLY97,Sti98}, but does not depend on it.
 
 Since $(1+4t)^{(p-1)/2}\equiv\leg{1+4t}p\pmod p$, Lemma~\ref{lem:split} and Theorem~A give, for every weight $Ak+B$
 and every admissible $t$,
@@ -160,28 +160,27 @@ because at these points $c_1/\kappa=7/22$ and $13/45$, and $c_1=35/26$ and $221$
 \begin{theoremB}
 Let $t_0\in\{1/9,1/16\}$ and let $S_{t_0}$ be the set of primes $\{2,3,5,7,11,13\}$ for $t_0=1/9$ and
 $\{2,3,5,7,13\}$ for $t_0=1/16$. Let $S'_{t_0}=S_{t_0}$ for $t_0=1/9$ and $S'_{t_0}=S_{t_0}\cup\{11,17\}$ for
-$t_0=1/16$. Assume Hypothesis~\ref{hyp:F} (on the crystalline Frobenius of the two-parameter family) at every prime
-$p\notin S'_{t_0}$. Then~\eqref{eq:II} holds for every prime $p\notin S_{t_0}$. Consequently Sun's
+$t_0=1/16$. Assume the specialisation property (F2$_C$) of crystalline Frobenius along the level-$26$ curve
+(Section~\ref{sec:frob}) at every prime $p\notin S'_{t_0}$. Then~\eqref{eq:II} holds for every prime $p\notin S_{t_0}$. Consequently Sun's
 congruences~\eqref{eq:sun1} and~\eqref{eq:sun2} hold for all primes $p\notin S_{t_0}$.
 \end{theoremB}
 
-Hypothesis~\ref{hyp:F} collects properties that crystalline Frobenius is expected to have in this situation:
-\begin{itemize}
-\item Mazur's divisibility in an integral frame adapted to the Hodge filtration;
-\item compatibility with the Frobenius of the fibres;
-\item polynomiality of the first row modulo $p^2$.
-\end{itemize}
-No normalisation at the point of maximal unipotent monodromy is assumed. Proposition~\ref{prop:Lambda} shows that
-the Frobenius matrix there is triangular with diagonal $(1,p,p,p^2)$. Its two remaining constants are equal by
-Proposition~\ref{prop:L01L02}, and Theorem~\ref{thm:L01zero} shows that they vanish for $p\ge5$, $p\ne13$. The proof
-identifies the restriction to the level-$26$ curve with a twisted symmetric square of an elliptic family over
-$X_0(26)$ and uses Katz's Frobenius on the Tate curve and Dwork's uniqueness theorem. Consequently the third property
-is reduced to an integrality statement at the point of maximal unipotent monodromy (Section~\ref{sec:frob}): the
-$\theta$-frame is an integral basis of the crystal there. The first two properties are standard crystalline theory.
-Proposition~\ref{prop:curveB} gives a second reduction that works only along the curve: Theorem~B follows from the
-specialisation property alone, together with one explicit congruence of power series (C). Theorem~\ref{thm:curveC}
-proves (C) from the all-order Lucas congruences of Section~\ref{sec:lucas}. Hence Theorem~B holds assuming only the
-second property (Corollary~\ref{cor:Bonly}). The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
+Property (F2$_C$) is standard crystalline theory: base change and overconvergence of the Frobenius structure. The
+proof (Corollary~\ref{cor:Bonly}) works along the level-$26$ curve, in three steps.
+\begin{enumerate}
+\item The Frobenius constants at the point of maximal unipotent monodromy vanish (Theorem~\ref{thm:L01zero}). The
+proof identifies the rank-$3$ crystal along the curve with a twisted symmetric square of an elliptic family over
+$X_0(26)$. It then uses Katz's description of Frobenius on the Tate curve and Dwork's uniqueness theorem.
+\item The first row of Frobenius along the curve is then an explicit power series. Restricting the all-order Lucas
+congruences of Section~\ref{sec:lucas} to the curve shows that it is congruent modulo $p^2$ to the truncated sum
+(Theorem~\ref{thm:curveC}).
+\item An identity principle for overconvergent functions carries this congruence to the CM point
+(Proposition~\ref{prop:curveB}).
+\end{enumerate}
+We also give a first proof through the four-dimensional Frobenius matrix. It assumes Hypothesis~\ref{hyp:F}: Mazur's
+divisibility in an integral frame adapted to the Hodge filtration, compatibility with the Frobenius of the fibres, and
+polynomiality of the first row modulo $p^2$. No normalisation at the point of maximal unipotent monodromy is assumed
+there either (Propositions~\ref{prop:Lambda} and~\ref{prop:L01L02}). The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
 Katz--Messing compatibility of cycle classes, Borel density, and the modularity and the evaluation of $\theta Z$ at
 the CM points proved in~\cite{Jha26}. Good reduction of the CM fibres outside $S'_{t_0}$ is proved in
 Proposition~\ref{prop:goodred}, from an explicit Weierstrass model. The CM character is not assumed: it is forced by
@@ -202,13 +201,15 @@ those of~\eqref{eq:c1kappa}, and Theorem~A accounts for the second character.
 \subsection{Organisation}
 \begin{itemize}
 \item Section~\ref{sec:prelim} collects the constant-term representations and the curve identities of~\cite{Jha26},
-and the period lemma.
+and proves the period lemma from two certified Picard--Fuchs operators.
 \item Section~\ref{sec:lucas} proves second-order Lucas congruences for $F(x,z)=\sum S_n(x)z^n$ and for its two
 logarithmic solutions.
 \item Section~\ref{sec:proofA} proves Theorem~A.
-\item Section~\ref{sec:frob} sets up the Frobenius structure and proves that its first row is explicit modulo $p^2$.
+\item Section~\ref{sec:frob} sets up the four-dimensional Frobenius structure and its constant matrix at the point of
+maximal unipotent monodromy.
 \item Section~\ref{sec:cm} constructs the CM divisor.
-\item Section~\ref{sec:proofB} proves Theorem~B.
+\item Section~\ref{sec:proofB} proves Theorem~B: good reduction, a first proof under Hypothesis~\ref{hyp:F}, the vanishing
+of the Frobenius constants, and the second proof along the curve.
 \item Section~\ref{sec:tm1} proves Theorem~C.
 \item Section~\ref{sec:numerics} collects the numerical evidence.
 \end{itemize}
@@ -264,26 +265,123 @@ which vanish at $\varepsilon=\delta=0$, enter through a squared factor $1/\Gamma
 contribute at first order. These are the first-order Frobenius solutions of the GKZ system attached to $\Lambda_x$ at
 the point of maximal unipotent monodromy $x=z=0$.
 
+\subsection{Two Picard--Fuchs operators}
+Let $P_1,P_2$ be the operators $\sum_{a+b\le2}p_{ab}(x,z)\,\theta_z^a\theta_x^b$ with the coefficients
+$p_{ab}\in\Z[x,z]$ listed in \texttt{verification/certificates.txt} (normalised as $8P_1$ and $104P_2$). They were found by
+linear algebra on the coefficients of $F$ (script \texttt{pfops2.py}). Both have the form
+\begin{equation}\label{eq:PIz}
+P_i=I_i(\theta_z,\theta_x)+z\,Q_i(x,z,\theta_z,\theta_x),
+\end{equation}
+where $I_1,I_2$ are quadratic forms with constant coefficients, $8I_1=-(\theta_x^2-6\theta_z\theta_x+6\theta_z^2)$, and
+$I_1,I_2$ span the same space as $\theta_x^2-6\theta_z\theta_x+6\theta_z^2$ and $\theta_z(6\theta_x-7\theta_z)$.
+
+\begin{proposition}\label{prop:PF}
+$P_iF=P_iY_1=P_iY_x=0$ for $i=1,2$.
+\end{proposition}
+
+\begin{proof}
+Write $F=\sum_{s,n}a(s,n)x^sz^n$ with $a(s,n)=\sum_it(n,s,i)$ and $t(n,s,i)=\binom ni^2\binom n{s-i}^2\binom si$. The
+coefficient of $x^Nz^M$ in $P_iF$ is $\sum_iE_i(M,N,i)$, where
+$E_i(n,s,i)=\sum c_{abkl}(n-l)^a(s-k)^bt(n-l,s-k,i)$ and $p_{ab}=\sum_{k,l}c_{abkl}x^kz^l$. We exhibit rational functions
+$R_1,R_2$ with
+\begin{equation}\label{eq:WZ}
+E_i(n,s,i)=G_i(n,s,i+1)-G_i(n,s,i),\qquad G_i=R_i\,t .
+\end{equation}
+The certificate for $P_1$ is
+\[
+R_1=\frac{i^3}{24n^4s}\Bigl(12n^4+12ns^3-54n^2s^2+i(81n^2s+18ns^2-9s^3)+i^2(18s^2-54ns-36n^2)+i^3(24n-9s)\Bigr).
+\]
+The certificate $R_2$ has the form $i^3r_2(n,s,i)/\bigl(2^{10}\cdot9\cdot13\cdot s\,n^4(n-1)^4\bigr)$ with $r_2\in\Z[n,s,i]$
+of degree $7$ in $i$; it is listed in \texttt{certificates.txt}. Dividing~\eqref{eq:WZ} by $t(n,s,i)$ turns it into an
+identity of rational functions in $(n,s,i)$, because $t(n-l,s-k,i)/t$ and $t(n,s,i+1)/t$ are rational. This identity is
+verified exactly by the script \texttt{verify\_cert.py}.
+
+\emph{From the identity to $P_iF=0$.} Use the Gamma form of $t$. For real $n,s$ near integers $M\ge2$, $N\ge1$ and
+integer $i$, every term of~\eqref{eq:WZ} is a continuous function, $R_i$ is finite, and the identity of rational
+functions gives~\eqref{eq:WZ} for generic $(n,s)$, hence at $(M,N)$ by continuity. At integer points the Gamma form of
+$t(n',s',i)$ with $n',s'\ge0$ agrees with the convention that $t=0$ outside $0\le i\le s'$, $s'-i\le n'$, $i\le n'$: each
+such vanishing comes from a reciprocal Gamma factor. Summing over $i$ telescopes. Here $G_i(M,N,0)=0$ because of
+the factor $i^3$, and $G_i(M,N,i)=0$ for $i>N$. So the coefficients of $x^Nz^M$ in $P_iF$ vanish for $M\ge2$, $N\ge1$.
+The coefficients with $M\le1$ are polynomials in $x$ of degree at most $4$, and are checked directly
+(\texttt{checkY.py}). The coefficient of $x^0$ is $P_i^{(0)}$ applied to $[x^0]F=1/(1-z)$, where $P_i^{(0)}$ is the
+$x^0$ part of $P_i$ with $\theta_x=0$. For instance $8P_1^{(0)}=6z+12z\theta_z-6(1-z)\theta_z^2$ and
+$104P_2^{(0)}=104(1-z)\bigl(-z-2z\theta_z+(1-z)\theta_z^2\bigr)$; both annihilate $1/(1-z)$, as a direct computation
+shows.
+
+\emph{Logarithmic solutions.} Differentiate~\eqref{eq:WZ}, in its Gamma form, with respect to $n$ for $Y_1$, and along
+$(s,i)\mapsto(s+2\delta,i+\delta)$ for $Y_x$. This is legitimate near $(M,N)$ with $M\ge2$, $N\ge1$. The logarithmic
+derivative of $t$ is $\partial_n\log t=\alpha$ and $(2\partial_s+\partial_i)\log t=\gamma$, with $\alpha,\gamma$ as
+in~\eqref{eq:alphagamma}. At points where $t$ vanishes, the $n$-dependent reciprocal Gamma factors occur squared,
+and the others do not depend on $n$; likewise for the second direction. So the derivatives of the vanishing terms
+vanish. For $\delta\ne0$ the sum over $i$ runs over all of $\Z$, but the terms outside the support are $O(\delta^2)$,
+uniformly and summably. Summing over $i$ gives, for each such $(M,N)$, the coefficient of $x^Nz^M$ in
+$P_i\mathcal A+P_i'F$, resp.\ $P_i\mathcal G+P_i''F$. Here $P_i'$ and $P_i''$ are the formal derivatives
+$\partial_{\theta_z}P_i$ and $2\partial_{\theta_x}P_i$, which come from the logarithms. These are exactly the
+coefficients of $P_iY_1$ and $P_iY_x$. The cases $M\le1$ are again checked directly. For $N=0$ and $Y_1$ one checks
+$P_i^{(0)}\bigl(\log z/(1-z)\bigr)=0$, using $[x^0]\mathcal A=0$. For $Y_x$ the case $N=0$ is covered, because $s+2\delta\ne0$.
+\end{proof}
+
 \begin{lemma}[periods]\label{lem:periods}
 Let $V$ be the local system of periods of $\omega$ near $(x,z)=(0,0)$, that is, the $\C$-span of the analytic
 continuations of $F$. Then $Y_1,Y_x\in V$.
 \end{lemma}
 
-\begin{proof}[Discussion and references]
-For the GKZ system attached to a reflexive polytope, Batyrev~\cite{Bat93} showed that the periods of the generic
-family of torus hypersurfaces satisfy the GKZ system. Stienstra~\cite{Sti98} showed that, with the resonant parameter
-relevant here, the relative cohomology is isomorphic to the GKZ system outside its singular locus. Its solutions near
-a point of maximal unipotent monodromy are given by the adapted $\Gamma$-series, whose first-order parts are the
-logarithmic Frobenius solutions; see also~\cite{HLY97}. Our family is a two-parameter specialisation of the generic
-family, obtained by specialising the coefficients of the monomials of $\Lambda_x$. Periods restrict to periods, and
-the first-order $\Gamma$-series restrict to $Y_1$ and $Y_x$ up to adding constant multiples of $F$. Such multiples
-come from logarithms of the numerical coefficients and do not affect $V$, since $F\in V$.
+\begin{proof}
+\emph{Step 1: $V$ is contained in a solution space of dimension at most $4$.} By Proposition~\ref{prop:PF},
+$P_iF=0$. The $P_i$ have polynomial coefficients, so every analytic continuation of $F$ is a solution, and $V\subseteq
+\mathrm{Sol}$, the space of solutions of $P_1,P_2$ on a small simply connected open set $U$ near the origin, off the
+axes. At the origin the symbols are $I_1,I_2$. These express $\theta_z\theta_x=\frac76\theta_z^2$ and
+$\theta_x^2=\theta_z^2$ modulo lower order. Comparing the two expressions for $\theta_z\theta_x^2$ gives
+$(1-\frac{49}{36})\theta_z^3\equiv0$, again modulo lower order. By continuity the same holds on $U$ if $U$ is close
+enough to the origin. So every derivative of a solution is determined by $f,\theta_zf,\theta_xf,\theta_z^2f$ at one
+point, and $\dim\mathrm{Sol}\le4$.
+
+\emph{Step 2: single-valued solutions.} Let $g$ be a solution, single-valued on a punctured polydisc around the origin
+and of moderate growth, hence meromorphic. If its lowest $z$-order $m_0$ is negative, then by~\eqref{eq:PIz} its
+leading coefficient $g_{m_0}(x)$ satisfies $I_i(m_0,\theta_x)g_{m_0}=0$ for $i=1,2$. At the lowest $x$-order $k_0$ this gives
+$I_1(m_0,k_0)=I_2(m_0,k_0)=0$. But the only common zero of $I_1,I_2$ is $(0,0)$: if $m\ne0$ then $I_2=0$ forces $k=7m/6$,
+and then $I_1(m,7m/6)=\frac{13}{36}m^2\ne0$. The same argument at $z$-order $0$ excludes negative $x$-orders. So $g$ is
+holomorphic. The coefficient recursion of $P_1,P_2$ determines $g$ from $g(0,0)$, because at every $(m,k)\ne(0,0)$ one of
+$I_1(m,k),I_2(m,k)$ is nonzero. Hence $g\in\C F$. The same lowest-order argument, applied to a common eigenvector of the
+commuting local monodromies $T_z,T_x$ on $V$, shows that their eigenvalues are $1$. For a period, $z^{-\rho}x^{-\rho'}w$
+is single-valued of moderate growth (Griffiths), and its exponents must be a common zero of $I_1,I_2$ modulo $\Z^2$. So
+$T_z,T_x$ are unipotent on $V$.
+
+\emph{Step 3: an element of $V$ with a squared logarithm.} By Proposition~\ref{prop:hodge}(2), whose proof does not use
+this lemma, the restrictions of $V$ to the curve span $\Phi(1,\tau,\tau^2)$. So there is $v\in V$ whose restriction
+contains $\log^2t$. Put $S=\C F+\C Y_1+\C Y_x\subseteq\mathrm{Sol}$, using Proposition~\ref{prop:PF}. Restrictions of
+elements of $S$ contain no $\log^2t$, so $v\notin S$ and $\mathrm{Sol}=S\oplus\C v$ by Step~1. Let
+$N_z=\frac1{2\pi i}\log T_z$ and $N_x=\frac1{2\pi i}\log T_x$ on $\mathrm{Sol}=V+S$; they are nilpotent and preserve
+$V$. On $S$, $N_zY_1=F$, $N_xY_x=2F$ and $N_zY_x=N_xY_1=N_zF=N_xF=0$. Since $\mathrm{Sol}/S$ is one-dimensional,
+$N_zv,N_xv\in S$. Write $N_zv=a_1Y_1+b_1Y_x/2+c_1F$ and $N_xv=b_1'Y_1+b_2Y_x/2+c_2F$. Commutativity gives $b_1'=b_1$.
+
+\emph{Step 4: apolarity.} Put $\widehat Y=\frac12Q(\ell)F+\ell_z(a_1\mathcal A+\frac{b_1}2\mathcal G)+\ell_x(b_1\mathcal A+
+\frac{b_2}2\mathcal G)$, with $Q=a_1\ell_z^2+2b_1\ell_z\ell_x+b_2\ell_x^2$, $\ell_z=\log z$ and $\ell_x=\log x$. Then
+$g=v-\widehat Y-c_1\ell_zF-c_2\ell_xF$ is single-valued. On log-polynomials,
+$P(\pi(\ell)G)=\sum_\gamma\frac1{\gamma!}(\partial_\ell^\gamma\pi)(\partial_\theta^\gamma P)G$. Using
+$P_iF=P_iY_1=P_iY_x=0$, the terms linear in $\ell$ cancel in $P_iv=0$, and the $\ell$-free part reads
+\[
+\tfrac12\textstyle\sum_{|\gamma|=2}\frac1{\gamma!}(\partial^\gamma_\ell Q)(\partial^\gamma_\theta P_i)F
++(\partial_{\theta_z}P_i)\bigl(a_1\mathcal A+\tfrac{b_1}2\mathcal G+c_1F\bigr)
++(\partial_{\theta_x}P_i)\bigl(b_1\mathcal A+\tfrac{b_2}2\mathcal G+c_2F\bigr)+P_ig=0 .
+\]
+Every term other than $P_ig$ is holomorphic, so $P_ig$ is too. The argument of Step~2 then shows that $g$ is
+holomorphic. Evaluate at the origin. By~\eqref{eq:PIz}, $\mathcal A(0)=\mathcal G(0)=0$ and $F(0)=1$, the middle terms
+vanish, and $P_ig(0)=I_i(0,0)g(0)=0$. The first term becomes $\frac12I_i(\partial_\ell)Q$. Hence $I_1(\partial)Q=
+I_2(\partial)Q=0$, that is $b_2-6b_1+6a_1=0$ and $6b_1-7a_1=0$. So $b_1=\frac76a_1$, $b_2=a_1$ and
+$a_1b_2-b_1^2=-\frac{13}{36}a_1^2$. If $a_1=0$ then $Q=0$, and $v-\widehat Y\in S$ would have no squared logarithm, which
+is a contradiction. So the vectors $(a_1,b_1)$ and $(b_1,b_2)$ are independent.
+
+\emph{Conclusion.} $N_zv$ and $N_xv$ lie in $V$, and modulo $\C F\subseteq V$ they span $\C Y_1+\C Y_x$. Hence
+$Y_1,Y_x\in V$.
 \end{proof}
 
 \begin{remark}
-Lemma~\ref{lem:periods} is used only through Proposition~\ref{prop:exactlog}, whose two identities are statements about
-explicit power series. We have verified them as identities in $\Q[[t]]$ modulo $t^{151}$ (script
-\texttt{exactid2.py}), so every use of Lemma~\ref{lem:periods} in the proof of Theorem~A can be checked to that order.
+The quadratic form $Q\propto3\ell_z^2+7\ell_z\ell_x+3\ell_x^2$ found in Step~4 is the one of Section~\ref{sec:hilbert}. The
+proof uses only Proposition~\ref{prop:PF}, the moderate growth of periods, and the curve computation of
+Proposition~\ref{prop:hodge}(2). In particular it uses no comparison theorem between GKZ systems and periods. The two
+identities of Proposition~\ref{prop:exactlog} were also verified as identities in $\Q[[t]]$ modulo $t^{151}$ (script
+\texttt{exactid2.py}).
 \end{remark}
 
 \subsection{The curve identities}
@@ -424,11 +522,11 @@ F(x,z)\equiv F_p(x,z)\,F^\sigma+p\bigl[A_p(x,z)\,(\theta_zF)^\sigma+B_p(x,z)\,(\
 
 \begin{proof}
 The right side equals $\sum_{N_0,N_1}c(N_0)c(N_1)\bigl(1+p\Lambda(N_0,N_1)\bigr)x^{s_0+ps_1}z^{n_0+pn_1}$, where
-\[
-\Lambda=n_1\alpha(N_0)+s_1\bar\beta(N_0),\qquad
+\begin{gather*}
+\Lambda=n_1\alpha(N_0)+s_1\bar\beta(N_0),\\
 \bar\beta(N_0)=\tfrac12\gamma(N_0)=\tfrac12\bigl(\beta(i_0,j_0)+\beta(j_0,i_0)\bigr),\qquad
 \beta(i_0,j_0)=-3H_{i_0}+2H_{n_0-i_0}+H_{s_0}.
-\]
+\end{gather*}
 Here $c(N_0)=0$ unless $i_0,j_0\le n_0$. The decomposition $N\leftrightarrow(N_0,N_1)$, with $N_1$ the vector of
 quotients, is a bijection onto all triples, and both sides carry the monomial $x^sz^n$. (Lemma~\ref{lem:lucas} holds for
 all $a\ge c\ge0$, so no bound on $N_1$ is needed.) So it suffices to compare, for each $(s,n)$, the sums of
@@ -573,20 +671,20 @@ the restricted power series: those with $\Z_p$-coefficients tending to $0$.
 
 \begin{lemma}[analytic Lucas factorisation]\label{lem:Xi}
 For every $N_0\in[0,p)^3$ there is $\Xi_{N_0}\in\Z_p\langle n_1,i_1,j_1\rangle$ with
-\[
-c(N_0+pN_1)=\Xi_{N_0}(N_1)\,c(N_1)\quad\text{for all }N_1\in\Z_{\ge0}^3,\qquad
+\begin{gather*}
+c(N_0+pN_1)=\Xi_{N_0}(N_1)\,c(N_1)\quad\text{for all }N_1\in\Z_{\ge0}^3,\\
 \Xi_{N_0}\equiv c(N_0)\bigl(1+p\Lambda_{N_0}\bigr)\pmod{p^2\Z_p\langle n_1,i_1,j_1\rangle}.
-\]
+\end{gather*}
 \end{lemma}
 
 \begin{proof}
 Consider one binomial $\binom{ap+b}{cp+d}$ with $0\le d\le p-1$, $0\le b\le 2p-2$, and integers $a\ge c\ge0$ (in our
 three binomials, $(a,c)$ is $(n_1,i_1)$, $(n_1,j_1)$ or $(s_1,i_1)$ with $s_1=i_1+j_1$, and $i_1\le s_1$ always; when
 $i_1>n_1$ both sides of the identity below vanish). First,
-\[
-u(a,c):=\frac{\binom{ap}{cp}}{\binom ac}=\prod_{k\le cp,\ p\nmid k}\Bigl(1+\frac{(a-c)p}k\Bigr),\qquad
+\begin{gather*}
+u(a,c):=\frac{\binom{ap}{cp}}{\binom ac}=\prod_{k\le cp,\ p\nmid k}\Bigl(1+\frac{(a-c)p}k\Bigr),\\
 \log u=\sum_{r\ge1}\frac{(-1)^{r-1}\bigl((a-c)p\bigr)^r}{r}\,S_r(c),\quad S_r(c)=\sum_{t=1}^{p-1}\sum_{q=0}^{c-1}(qp+t)^{-r}.
-\]
+\end{gather*}
 Expanding $(qp+t)^{-r}=t^{-r}\sum_{j\ge0}\binom{-r}j(qp/t)^j$ and using Faulhaber's formula
 $\sum_{q<c}q^j=(B_{j+1}(c)-B_{j+1})/(j+1)$, whose coefficients have $p$-adic valuation at least $-1-v_p(j+1)$, we see
 that $S_r\in\Z_p\langle c\rangle$. Moreover $S_1\in p\Z_p\langle c\rangle$: the term $j=0$ is $cH_{p-1}$ and the term
@@ -737,10 +835,11 @@ Put $Q=\beta A_p-(1-3x)F_p$ and $P=\beta B_p+(1-x)F_p$ (restricted to the curve)
 \]
 By Corollary~\ref{cor:lucas1} and Proposition~\ref{prop:companion}(2), every term is divisible by $p$ on the curve.
 Dividing by $p$ and using~\eqref{eq:QP} gives, modulo $p$ and below $t^{p^2}$,
-\begin{equation}\label{eq:threecong}
-\mathfrak D\,F^\sigma\equiv0,\qquad
-A'\cA^\sigma+Q(\theta_z\cA+F)^\sigma+P(\theta_x\cA)^\sigma\equiv-\frac1{\sqrt{1+4t}},\qquad
+\begin{equation}\label{eq:threecong}\begin{gathered}
+\mathfrak D\,F^\sigma\equiv0,\\
+A'\cA^\sigma+Q(\theta_z\cA+F)^\sigma+P(\theta_x\cA)^\sigma\equiv-\frac1{\sqrt{1+4t}},\\
 A'(\tfrac12\cG)^\sigma+Q(\tfrac12\theta_z\cG)^\sigma+P(\tfrac12\theta_x\cG+F)^\sigma\equiv\frac1{\sqrt{1+4t}}.
+\end{gathered}
 \end{equation}
 For the second: $\beta(p\cA)$ on the curve is $p\beta\cA=p\bigl(\beta Y_1+(1-3x)F\bigr)=p\bigl(-(1+4t)^{-1/2}+(1-3x)F\bigr)$.
 On the right, the term $p\,\beta(A_pF^\sigma)\equiv p(\beta A_p)F^\sigma$ combines with $(1-3x)F\equiv(1-3x)F_pF^\sigma$ into
@@ -844,7 +943,8 @@ scaled inverse, has the stated form. Polynomiality~(F3) is what one expects from
 of~\cite{BV3}; Proposition~\ref{prop:row} shows that the row is then explicit modulo $p^2$.
 
 In Section~\ref{sec:numerics} we report fixed-$x$ computations of $\Phi$ at ten primes for $x=1/11$ and eight for
-$x=1/18$. These are consistent with (F1)--(F3) in detail.
+$x=1/18$. These are consistent with (F1)--(F3) in detail. The second proof of Theorem~B (Section~\ref{sec:proofB}) uses only the
+restriction (F2$_C$) of (F2) to the level-$26$ curve; (F1) and (F3) are not needed there.
 \end{remark}
 
 \subsection{The constant matrix}
@@ -1380,9 +1480,9 @@ for the other point; this is why the point-count formula of Section~\ref{sec:num
 decide whether $X_{P_0}$ has good reduction at these primes, because Theorem~B treats them by direct computation.
 \end{remark}
 
-\subsection{The proof}
+\subsection{First proof, through the four-dimensional Frobenius matrix}
 
-\begin{proof}[Proof of Theorem~B]
+\begin{proof}[First proof of Theorem~B, assuming Hypothesis~\ref{hyp:F}]
 Fix $t_0$ and a prime $p\notin S'_{t_0}$; then $p\nmid 2c_1$ (indeed $c_1=35/26$, resp.\ $221=13\cdot17$), and
 $X_{P_0}$ has good reduction at $p$ by Proposition~\ref{prop:goodred}. By Proposition~\ref{prop:alg}(2) the row $\lambda$ of
 Proposition~\ref{prop:point} is the coordinate row of a multiple of the cycle class $v$. By Hypothesis~\ref{hyp:F}(F2)
@@ -1403,8 +1503,9 @@ and~\ref{prop:goodred}. If $\psi\ne\chiCM$, then $\xi=\psi\chiCM$ is a nontrivia
 outside $S'_{t_0}$, so $\xi=\leg{d}{\cdot}$ with $d\mid\prod_{q\in S'_{t_0}}q$ up to sign. Every such $d\ne1$ satisfies
 $\leg dp=-1$ for some $p$ in the test set
 \[
-\mathcal T_{1/9}=\{17,19,23,29,31,37,41\},\qquad\mathcal T_{1/16}=\{19,23,29,\dots,67\}\ (\text{the twelve primes from $19$ to $67$}).
+\mathcal T_{1/9}=\{17,19,23,29,31,37,41\},\qquad\mathcal T_{1/16}=\{19,23,29,\dots,67\},
 \]
+the latter being the twelve primes from $19$ to $67$.
 This is a finite check over the $2^{|S'_{t_0}|+1}-1$ candidates, $127$ and $255$ of them (scripts \texttt{testset2.py}
 and \texttt{goodred.py}). The test primes lie outside $S'_{t_0}$, so Hypothesis~\ref{hyp:F} and good reduction apply
 there. On
@@ -1418,6 +1519,13 @@ For $t_0=1/16$ the two primes $p=11$ and $p=17$ of $S'_{t_0}\setminus S_{t_0}$ r
 checked directly (\texttt{IItest.py}). Finally, by~\eqref{eq:reduce} and Lemma~\ref{lem:split},
 \eqref{eq:II} is equivalent to~\eqref{eq:sun1}, resp.~\eqref{eq:sun2}, given Theorem~A.
 \end{proof}
+
+\begin{remark}
+The first proof never uses the second character $\leg{1+4t_0}{\cdot}$ or the $I_2$ class. The second character enters
+only through Theorem~A, which holds at every point of the curve.
+\end{remark}
+
+\subsection{The Frobenius constants along the curve}
 
 \begin{remark}[the constants $\Lambda_{01},\Lambda_{02}$]\label{rem:constants}
 By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant, and by
@@ -1433,8 +1541,48 @@ unipotent monodromy should be a mixed Tate motive over $\Z$, and $\operatorname{
 there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop:F3}.
 \end{remark}
 
+\begin{proposition}[a criterion for $\Lambda_{01}$ along the curve]\label{prop:L01red}
+Assume (F1)--(F2) and let $C$ be the level-$26$ curve with the lift $t\mapsto t^p$. Let $Z=y_0|_C/(1+2t)$,
+$h=\log(X^{-1}(t)/t)$ and $w=(Z,Zh,Zh^2)$. Let $W$ be the matrix with rows $r_0=w$, $r_{i+1}=\theta_tr_i+r_iN$, where
+$N=\begin{psmallmatrix}0&1&0\\0&0&2\\0&0&0\end{psmallmatrix}$. For $a\in\Q_p$ put
+\[
+\varphi_a=\bigl(w_0,\;aw_0+pw_1,\;a^2w_0+2apw_1+p^2w_2\bigr)\,(W^\sigma)^{-1}=\varphi_0+a\alpha+a^2\beta .
+\]
+Suppose that $\alpha$ and $\beta$ have $p$-integral coefficients, and that
+\begin{enumerate}
+\item[(i)] $\varphi_0$ is congruent modulo $p^2$ to a rational function with poles only at the zeros of $g(t)(1+2t)$;
+\item[(ii)] some entry of $\alpha$ is not congruent modulo $p$ to a rational function with poles only there.
+\end{enumerate}
+Then $\Lambda_{01}\equiv0\pmod{p^2}$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:hodge}(2) and Remark~\ref{rem:hilbertF1}, the solutions of $\mathcal V_3$ along $C$ are $Z$,
+$ZL$, $ZL^2$ with $L=\log t+h$. Write $U=W\,T(\log t)$ with $T(\ell)=\exp(\ell N)$; then $W$ is free of logarithms,
+because $\theta_t(YT)=(\theta_tY+YN)T$. As in the proof of Proposition~\ref{prop:L01L02}, the Frobenius matrix $\Phi_C$
+of $\mathcal V_3$ in the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ satisfies
+$\Phi_CU^\sigma=U\Lambda_C$, where $\Lambda_C$ is the action of $\Lambda$ on $H/H_1$ in the basis $(e_0,\bar e_1,e_3)$.
+Its first row is $(1,a,b)$ with $a=\Lambda_{01}$. The relation $N\Lambda_C=p\Lambda_CN$, which is $T(\ell)\Lambda_C=
+\Lambda_CT(p\ell)$, gives $(\Lambda_C)_{12}=2pa$. The duality of (F2) restricted to $H/H_1$ gives $\Lambda_C^TQ\Lambda_C=
+p^2Q$ for the induced form $Q$. This form is proportional to $\begin{psmallmatrix}0&0&2\\0&-1&0\\2&0&0\end{psmallmatrix}$,
+because the period vector satisfies $Z\cdot ZL^2=(ZL)^2$. The $(2,2)$ entry then gives $b=a^2$. So $\Lambda_C=
+\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$, and $T(\ell)\Lambda_C=\Lambda_CT(p\ell)$ gives
+$\Phi_CW^\sigma=W\Lambda_C$. The first row of $\Phi_C$ is therefore $\varphi_a$ with $a=\Lambda_{01}$.
+
+The frame is algebraic, and its Wronskian is a unit multiple of a power of $g$, so $\Phi_C$ has entries in the
+overconvergent ring of $C$ minus the residue discs of the zeros of $tg(t)(1+2t)$ and of $\infty$. Modulo $p^2$ such
+an element is a rational function with poles only there. The entries are power series at $t=0$, so there is no pole at
+$t=0$. At $t=0$ we have $w(0)=(1,0,0)$ and $W(0)=\operatorname{diag}(1,1,2)$, so $\varphi_a(0)=(1,a,a^2/2)$. The frame
+is adapted to the Hodge filtration ($\nabla_{\theta_t}\omega\in\mathrm{Fil}^1$), so by~(F1) the second entry of the
+first row is divisible by $p$; evaluating at $t=0$ gives $a\in p\Z_p$, without using (F3). Hence $a^2\beta\equiv0$
+and $\varphi_a\equiv\varphi_0+a\alpha\pmod{p^2}$.
+Write $a=pk$. If $k\not\equiv0\pmod p$, then $pk\alpha\equiv\varphi_a-\varphi_0$ is congruent modulo $p^2$ to a
+rational function $R$ of the stated kind, by (i) and the previous paragraph. As $R\equiv0\pmod p$ as a power series,
+its numerator is divisible by $p$, so $k\alpha\equiv R/p\pmod p$ is rational, and so is $\alpha$; this contradicts (ii). So $k\equiv0$, i.e.\ $\Lambda_{01}\equiv0\pmod{p^2}$.
+\end{proof}
+
 \begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
-Let $p\ge5$, $p\ne13$, and assume (F1)--(F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2), the
+Let $p\ge5$, $p\ne13$, and assume (F1)--(F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2$_C$), the
 constant matrix $\Lambda_C$ of the Frobenius structure of $\mathcal V_3$ along $C$ is a scalar multiple of
 $\operatorname{diag}(1,p,p^2)$ in the cycle basis $(Z,ZL,ZL^2)$.
 \end{theorem}
@@ -1513,7 +1661,23 @@ $q$. Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} give an independe
 $5\le p<200$.
 \end{remark}
 
-\subsection{A route to Theorem~B along the curve}
+\begin{remark}[the conditions of Proposition~\ref{prop:L01red} for $p<200$]\label{rem:L01num}
+The scripts \texttt{lam01b.py}, \texttt{polyrow.py} and \texttt{ab.py} compute $\varphi_0$, $\alpha$ and $\beta$ modulo
+$p^2$ to $5p+70$ terms. They use exact recurrences for $Z$ and $Zh$ from the Frobenius method on $L$; this is
+independent of the series reversion of $X$ in \texttt{lam01.py}, which gives the same results. For every prime
+$5\le p<200$, $p\ne13$, the output is as follows (\texttt{polyrow\_out.txt}).
+\begin{itemize}
+\item $\alpha$ and $\beta$ are $p$-integral.
+\item $\varphi_0$ is a polynomial modulo $p^2$, of degree exactly $2p-2$ in the second entry. The third entry vanishes
+modulo $p^2$.
+\item The second entry of $\alpha$ modulo $p$ has Berlekamp--Massey linear complexity equal to half the number of terms
+used, plus one. This is the generic value, and it keeps growing with the number of terms: for $p=5,7,11,37$ it is
+$562,744,742,729$ with $1500$ terms.
+\end{itemize}
+These are finite checks of (i) and (ii), and they agree with Theorem~\ref{thm:L01zero}.
+\end{remark}
+
+\subsection{Second proof of Theorem~B, along the curve}
 Theorem~\ref{thm:L01zero} also gives a route to Theorem~B that avoids (F1), (F3) and the four-dimensional
 $\theta$-frame.
 Along $C$ use the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ of $\mathcal V_3$ and the lift
@@ -1521,8 +1685,18 @@ $t\mapsto t^p$. Let $y=y_0|_C=(1+2t)Z$, $h=\log(X^{-1}(t)/t)$, and let $W_y$ be 
 Proposition~\ref{prop:L01red}. Let $\mathcal U$ be the complement in the $t$-line of the residue discs of $\infty$ and
 of the zeros of $g(t)(1+2t)$; it contains the disc $|t|<1$.
 
+We use the following form of the specialisation property, restricted to the curve.
+\begin{enumerate}
+\item[(F2$_C$)] The rank-$3$ crystal $\mathcal V_3$ along $C$, with the lift $t\mapsto t^p$, carries an overconvergent
+Frobenius structure $\Phi_C$ on $\mathcal U$ minus the disc of the cusp. At every point $P$ of good reduction over some
+$W(\F_q)$, $\Phi_C(P)$ followed by Taylor transport is $p^2$ times the inverse of the crystalline Frobenius of the
+fibre. $\Phi_C$ is compatible with the cup product.
+\end{enumerate}
+This is the restriction to $C$ of (F2) of Hypothesis~\ref{hyp:F}, without any integrality requirement on the frame. It
+is standard crystalline theory: base change~\cite{BO} and Dwork's overconvergence of Frobenius structures.
+
 \begin{proposition}[Theorem~B along the curve]\label{prop:curveB}
-Let $t_0\in\{1/9,1/16\}$ and $p\notin S'_{t_0}$. Assume (F2) at $p$ and:
+Let $t_0\in\{1/9,1/16\}$ and $p\notin S'_{t_0}$. Assume (F2$_C$) at $p$ and:
 \begin{enumerate}
 \item[(C)] the power series row $(\varphi_0,\varphi_1,\varphi_2)=\bigl(y,\;pyh,\;p^2yh^2\bigr)(W_y^\sigma)^{-1}$ satisfies, in
 $\Z_p[[t]]$,
@@ -1537,7 +1711,7 @@ Then~\eqref{eq:II} holds at $p$.
 \begin{proof}
 Let $R^\dagger$ be the ring of integral overconvergent functions on $\mathcal U$.
 
-\emph{The first row is overconvergent with bounded denominators.} By (F2), $\mathcal V_3$ along $C$ is an
+\emph{The first row is overconvergent with bounded denominators.} By (F2$_C$), $\mathcal V_3$ along $C$ is an
 overconvergent $F$-isocrystal on $\mathcal U$ minus the disc of the cusp, with a Frobenius structure for the lift
 $t\mapsto t^p$. Its Frobenius matrix in an integral basis has entries in $R^\dagger$. If the family has further bad fibres at
 points of $\mathcal U$ where $L$ is regular, the Frobenius structure extends across their residue discs by Dwork's
@@ -1679,82 +1853,18 @@ $T_0$ modulo $p^2$ if and only if~\eqref{eq:star} holds. This proves the first p
 \end{proof}
 
 \begin{corollary}\label{cor:Bonly}
-Theorem~B holds assuming only (F2) of Hypothesis~\ref{hyp:F} at the primes $p\notin S'_{t_0}$.
+Theorem~B holds assuming only (F2$_C$) at the primes $p\notin S'_{t_0}$.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}[Second proof of Theorem~B]
 Combine Proposition~\ref{prop:curveB} with Theorem~\ref{thm:curveC}. For $t_0=1/16$ the primes $11,17$ are checked
-directly, as in the proof of Theorem~B.
+directly, as in the first proof. The reduction of~\eqref{eq:II} to Sun's congruences is Lemma~\ref{lem:split} and
+Theorem~A.
 \end{proof}
 
 
-\begin{proposition}[reduction of input~2 to the curve]\label{prop:L01red}
-Assume (F1)--(F2) and let $C$ be the level-$26$ curve with the lift $t\mapsto t^p$. Let $Z=y_0|_C/(1+2t)$,
-$h=\log(X^{-1}(t)/t)$ and $w=(Z,Zh,Zh^2)$. Let $W$ be the matrix with rows $r_0=w$, $r_{i+1}=\theta_tr_i+r_iN$, where
-$N=\begin{psmallmatrix}0&1&0\\0&0&2\\0&0&0\end{psmallmatrix}$. For $a\in\Q_p$ put
-\[
-\varphi_a=\bigl(w_0,\;aw_0+pw_1,\;a^2w_0+2apw_1+p^2w_2\bigr)\,(W^\sigma)^{-1}=\varphi_0+a\alpha+a^2\beta .
-\]
-Suppose that $\alpha$ and $\beta$ have $p$-integral coefficients, and that
-\begin{enumerate}
-\item[(i)] $\varphi_0$ is congruent modulo $p^2$ to a rational function with poles only at the zeros of $g(t)(1+2t)$;
-\item[(ii)] some entry of $\alpha$ is not congruent modulo $p$ to a rational function with poles only there.
-\end{enumerate}
-Then $\Lambda_{01}\equiv0\pmod{p^2}$.
-\end{proposition}
 
-\begin{proof}
-By Proposition~\ref{prop:hodge}(2) and Remark~\ref{rem:hilbertF1}, the solutions of $\mathcal V_3$ along $C$ are $Z$,
-$ZL$, $ZL^2$ with $L=\log t+h$. Write $U=W\,T(\log t)$ with $T(\ell)=\exp(\ell N)$; then $W$ is free of logarithms,
-because $\theta_t(YT)=(\theta_tY+YN)T$. As in the proof of Proposition~\ref{prop:L01L02}, the Frobenius matrix $\Phi_C$
-of $\mathcal V_3$ in the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ satisfies
-$\Phi_CU^\sigma=U\Lambda_C$, where $\Lambda_C$ is the action of $\Lambda$ on $H/H_1$ in the basis $(e_0,\bar e_1,e_3)$.
-Its first row is $(1,a,b)$ with $a=\Lambda_{01}$. The relation $N\Lambda_C=p\Lambda_CN$, which is $T(\ell)\Lambda_C=
-\Lambda_CT(p\ell)$, gives $(\Lambda_C)_{12}=2pa$. The duality of (F2) restricted to $H/H_1$ gives $\Lambda_C^TQ\Lambda_C=
-p^2Q$ for the induced form $Q$. This form is proportional to $\begin{psmallmatrix}0&0&2\\0&-1&0\\2&0&0\end{psmallmatrix}$,
-because the period vector satisfies $Z\cdot ZL^2=(ZL)^2$. The $(2,2)$ entry then gives $b=a^2$. So $\Lambda_C=
-\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$, and $T(\ell)\Lambda_C=\Lambda_CT(p\ell)$ gives
-$\Phi_CW^\sigma=W\Lambda_C$. The first row of $\Phi_C$ is therefore $\varphi_a$ with $a=\Lambda_{01}$.
 
-The frame is algebraic, and its Wronskian is a unit multiple of a power of $g$, so $\Phi_C$ has entries in the
-overconvergent ring of $C$ minus the residue discs of the zeros of $tg(t)(1+2t)$ and of $\infty$. Modulo $p^2$ such
-an element is a rational function with poles only there. The entries are power series at $t=0$, so there is no pole at
-$t=0$. At $t=0$ we have $w(0)=(1,0,0)$ and $W(0)=\operatorname{diag}(1,1,2)$, so $\varphi_a(0)=(1,a,a^2/2)$. The frame
-is adapted to the Hodge filtration ($\nabla_{\theta_t}\omega\in\mathrm{Fil}^1$), so by~(F1) the second entry of the
-first row is divisible by $p$; evaluating at $t=0$ gives $a\in p\Z_p$, without using (F3). Hence $a^2\beta\equiv0$
-and $\varphi_a\equiv\varphi_0+a\alpha\pmod{p^2}$.
-Write $a=pk$. If $k\not\equiv0\pmod p$, then $pk\alpha\equiv\varphi_a-\varphi_0$ is congruent modulo $p^2$ to a
-rational function $R$ of the stated kind, by (i) and the previous paragraph. As $R\equiv0\pmod p$ as a power series,
-its numerator is divisible by $p$, so $k\alpha\equiv R/p\pmod p$ is rational, and so is $\alpha$; this contradicts (ii). So $k\equiv0$, i.e.\ $\Lambda_{01}\equiv0\pmod{p^2}$.
-\end{proof}
-
-\begin{remark}[the conditions of Proposition~\ref{prop:L01red} for $p<200$]\label{rem:L01num}
-The scripts \texttt{lam01b.py}, \texttt{polyrow.py} and \texttt{ab.py} compute $\varphi_0$, $\alpha$ and $\beta$ modulo
-$p^2$ to $5p+70$ terms. They use exact recurrences for $Z$ and $Zh$ from the Frobenius method on $L$; this is
-independent of the series reversion of $X$ in \texttt{lam01.py}, which gives the same results. For every prime
-$5\le p<200$, $p\ne13$, the output is as follows (\texttt{polyrow\_out.txt}).
-\begin{itemize}
-\item $\alpha$ and $\beta$ are $p$-integral.
-\item $\varphi_0$ is a polynomial modulo $p^2$, of degree exactly $2p-2$ in the second entry. The third entry vanishes
-modulo $p^2$.
-\item The second entry of $\alpha$ modulo $p$ has Berlekamp--Massey linear complexity equal to half the number of terms
-used, plus one. This is the generic value, and it keeps growing with the number of terms: for $p=5,7,11,37$ it is
-$562,744,742,729$ with $1500$ terms.
-\end{itemize}
-These are finite checks of (i) and (ii). They become proofs for a given $p$ once one has a bound, of order $p$, for the
-degree of the overconvergent entries modulo $p^2$. The polynomiality in~(i) is the analogue on $C$ of (F3), with the
-sharp degree $2p-2$. A proof of~(i) for all $p$ is a Dwork-type congruence for the rank-$3$ symmetric-square system
-with polynomial multipliers. Such a congruence would follow from Katz's computation of Frobenius on the Tate
-curve~\cite{Katz73}, given an elliptic curve $E$ over a finite cover of $C$ with $\mathcal V_3\cong\operatorname{Sym}^2
-H^1(E)$ as $F$-crystals and Tate parameter $X^{-1}(t)$ at the cusp. Such an $E$ should come from the Shioda--Inose
-structure on the Picard-rank-$19$ fibres over $C$~\cite{Morrison}, with $E$ the universal curve over $X_0(26)$. With
-$E$ in hand, $\Lambda_{01}=0$ exactly.
-\end{remark}
-
-\begin{remark}
-The argument never uses the second character $\leg{1+4t_0}{\cdot}$ or the $I_2$ class. The second character enters
-only through Theorem~A, which holds at every point of the curve.
-\end{remark}
 
 %======================================================================
 \section{The point $t=-1$}\label{sec:tm1}
@@ -1929,14 +2039,17 @@ CM points with known field, $\chiCM=\chi_K\chi_{g(t_0)}$, where $K$ is the CM fi
 $\chi_{-8}=\chi_K\chi_{29}$ in~\cite{Jha1103}, and it is consistent with Theorem~B.
 
 \subsection{Fixed-$x$ Frobenius matrices}
-At $x=1/11$ we computed, for $p\in\{17,19,23,31,43,47,53,59,61,73\}$, the Frobenius matrix $\Phi'$ in a fixed-$x$
+At $x=1/11$ we computed, for $p\in\{17,19,23,31,\allowbreak 43,47,53,\allowbreak 59,61,73\}$, the Frobenius matrix $\Phi'$ in a fixed-$x$
 frame regular at the apparent singularities. The free entries of $\Lambda$ are fixed by requiring the first row to be
-polynomial modulo $p^2$. We did the same at $x=1/18$ for $p\in\{19,23,29,37,41,43,47,79\}$. In every case:
+polynomial modulo $p^2$. We did the same at $x=1/18$ for $p\in\{19,23,29,37,\allowbreak 41,43,47,79\}$. In every case:
 \begin{itemize}
 \item the characteristic polynomial of $\Phi'T$ at the CM point modulo $p^2$ is
-$(X-p\chiCM(p))(X-p\leg{1+4t_0}p)(X^2-a_T(p)X+p^2)$;
+\[(X-p\chiCM(p))\bigl(X-p\leg{1+4t_0}p\bigr)(X^2-a_T(p)X+p^2);\]
 \item where tested ($p\le53$ at $x=1/11$), the classes $\lambda$ and the $I_2$ class are eigenvectors;
-\item at the six primes $p\le53$ at $x=1/11$, the first row has the shape $(F_p+pR_0\eta_p,\ p(G_{1,p}+\frac{\Lambda_{01}}pF_p)+pR_1\eta_p,\ pR_2\eta_p,\ pR_3\eta_p)$
+\item at the six primes $p\le53$ at $x=1/11$, the first row has the shape
+\[
+\bigl(F_p+pR_0\eta_p,\ p(G_{1,p}+\tfrac{\Lambda_{01}}pF_p)+pR_1\eta_p,\ pR_2\eta_p,\ pR_3\eta_p\bigr)
+\]
 with $\eta_p=\frac1{250}(B_p-q_p(11)F_p)$, $R_j$ polynomials in $Z^p$, $\Lambda_{03}/p\equiv-q_p(11)/250$ and
 $\Lambda_{01}/p\equiv\frac56q_p(11)$.
 \end{itemize}
@@ -1945,8 +2058,15 @@ $Z=z/121$.
 
 \subsection*{Verification}
 All computations use exact rational or modular arithmetic in Python. The scripts are in the directory
-\texttt{verification/} of the repository, with an index in \texttt{SCRIPTS.txt}. The ones used in the proofs are
-\texttt{IItest.py} and \texttt{testset2.py}, and \texttt{exactid2.py} for the remark after Lemma~\ref{lem:periods}.
+\texttt{verification/} of the repository, with an index in \texttt{SCRIPTS.txt}. The ones used in the proofs are:
+\begin{itemize}
+\item \texttt{verify\_cert.py} and \texttt{checkY.py}, for Proposition~\ref{prop:PF} (the certificates are listed in
+\texttt{certificates.txt});
+\item \texttt{IItest.py} and \texttt{testset2.py}, for the CM character in Theorem~B;
+\item \texttt{goodred.py}, for Proposition~\ref{prop:goodred}.
+\end{itemize}
+The scripts \texttt{curvecong.py}, \texttt{curve\_r0.py} and \texttt{curvechain.py} check Theorem~\ref{thm:curveC} and
+the steps of its proof numerically, and \texttt{exactid2.py} checks the identities of Proposition~\ref{prop:exactlog}.
 
 \begin{thebibliography}{99}
 \bibitem{AKMMMP} S.~Y.~An, S.~Y.~Kim, D.~C.~Marshall, S.~H.~Marshall, W.~G.~McCallum and A.~R.~Perlis,
