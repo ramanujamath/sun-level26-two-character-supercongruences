@@ -1,0 +1,57 @@
+p-adic experiments for Sun's Conjectures 4.20/4.21 (level-26 series). Python 3, stdlib only.
+trunc.py   S_n(x) mod M, Jacobi symbol, primes
+verify.py/v2.py  check Sun's weighted + unweighted congruences mod p^2, p<200
+zt.py      truncation of Z(t) along the level-26 curve (NOT divisible by p: wrong object)
+ode.py     fixed-x operator in z: order 4 (recurrence order 8)        usage: python3 ode.py 1
+quad.py/q2.py  quadratic differential relation Y^T A Y = 0 (orthogonal monodromy), degree 14
+detA.py/branch.py  det A = c f4^5 g5^6 ; z0 not a branch point
+poly.py    Newton polytope of Lambda_x reflexive, origin unique interior point (K3 family)
+quadw.py   only theta F/F is rational at the CM point
+block.py   Sun's pn-block integrality holds iff chi1(p)=chi2(p) (plus accidental primes)
+count.py/count2.py  torus point counts of z*Lambda_x(u,v,w)=1 over F_p
+fit2.py    fit counts at CM points: N = p^2-5p+18 + a_T(p) + p(chi1+chi2)   usage: python3 fit2.py 1 520
+fibres.py  genus-1 fibration over w: singular fibres; at CM two I_2 fibres
+i2.py      I_2 components split over F_p iff fibre rational  -> defined over Q(sqrt(1+4t))
+fibsum.py  smooth-fibre trace sum carries p(-39/p)  (Mordell-Weil / Sym^2 mixed line)
+corr.py corr2.py curvecls.py  character-correlation tests at generic / curve points
+scan.py    scan t=±1/n on the level-26 curve for CM points (T1/T0 rational mod p)   usage: python3 scan.py 3 60
+newcm.py newcm2.py  fit weighted congruences at the CM points found
+new14.py   new congruence at t=1/4: sum_{k<p}(924k+337)S_k(1/6)/4^k = p(425-88(2/p)) mod p^2
+util.py    CRT + rational reconstruction
+scan2.py   faster CM scan, t=a/b |a|<=3, b<150 (plus integers / larger numerators by hand)
+gamma.py   basis-expansion test (only x=1 gives a short recurrence: Franel)
+pf.py      exact order-4 Picard-Fuchs operator at fixed x   usage: python3 pf.py 1 11
+truequartic.py  genuine singular quartic Delta(z) (exponent 1/2) and Delta(z0) factorization
+frob.py frob2.py frobfit2.py solveLam.py  jet-frame Frobenius test of Step 1 (negative: Phi_00 != F_p mod p)
+p3.py p3ext.py  p^2-term data D(p) for the weighted rows
+lll.py fitlll2.py fitlll3.py fitlll5.py fitlll6.py bern.py lucas.py  LLL search for D(p) (found 15 q_p(3) at t=-1/3)
+regframe.py step1test.py step1fit.py  regular (apparent-singularity-free) frame and the p=17 Frobenius test
+ratest.py ratest_v.py step1full.py  Step 1 confirmation: Phi'_00 = F_p + p P(Z) mod p^2, deg P = 6p-1 (p=17,19)
+   usage: python3 frob.py 17 218; python3 frobfit2.py 17 200 220; mv contrib_17.pkl contrib_17_vlong.pkl; python3 step1full.py contrib_17_vlong.pkl
+cmfrob.py cmfrob2.py cmeval.py   Frobenius at the CM point: full matrix, transport, char poly (p=17,19,31,47)
+exactA.py pairing.py pcheck.py   exact quadratic relation, constant pairing J0, check Lam^T J0 Lam = p^2 J0
+betascan.py nullscan.py nullscan2.py fixbeta.py   p=47 free-parameter analysis
+s2/   series-2 copies (x=1/18, z0=1/16, Z=z/324): run  python3 frob.py 23 253; python3 frobfit2.py 23 230 255; mv contrib_23.pkl contrib_23_s2.pkl; python3 cmfrob2.py contrib_23_s2.pkl 25; python3 cmeval.py 23
+Hcm.py        Obs inertzero: T0,T1,Tx,G_x truncations mod p at t=1/9 (arg 2: t=1/16)
+corrcheck.py  Obs corr / Prop IIreduce: Corr_p vs (c1-ell)(chiCM-chi2)   usage: python3 corrcheck.py 1
+IIcheck.py    first column of Psi applied to the eigenclasses
+Pfit.py       Obs Pshape: fit P(Z) mod p by truncations times polynomials in Z^p   usage: python3 Pfit.py 17
+Rrec.py       Obs Pshape: CRT/rational reconstruction of R_p and alpha_p/beta_p
+Pfit2.py      Obs rowshape: fit each first-row entry   usage: python3 Pfit2.py 17 7 J thF0,thH0,G1,G2
+rowshape.py   Obs rowshape: all entries, all six primes
+DF2.py        Obs lucas2nd: second-order Lucas congruence   usage: python3 DF2.py 17 F,H sub
+DF.py         same without the G1 term (inconsistent)
+lucas2var.py  Prop lucas2nd: exact check of the two-variable mod p^2 Lucas congruence   usage: python3 lucas2var.py 11
+lucas2col.py  Prop lucascols: G1 and H column congruences, exact   usage: python3 lucas2col.py 7
+lucasdef.py   deformed version to order eps^2 (eps^2 fails termwise, see proof)
+lucasdef2.py  bivariate deformation to order 2; def2comb.py finds the good second-order functionals (a-2b+c=0)
+quadsol.py    second-order deformation coefficients are not fixed-x solutions
+Kcheck.py     Obs cmchar: CM field from the Hasse invariant at the four CM points
+ALfixed.py    Prop ALsigns: X at the Atkin-Lehner fixed points
+countsign.py  Obs countsign: point counts select chi_K chi_g
+testset.py    inert test primes separating quadratic characters unramified outside S
+testprimes/    Obs testfrob: Frobenius logs and matrices at the inert test primes (s2_ = second series)
+deltacheck.py Prop alg(2): holomorphic projection delta at the CM points
+IItest.py     Theorem B: (II) at all good p<110 for t0=1/9,1/16 (includes the test sets)
+testset2.py   Theorem B: the test sets separate all quadratic characters unramified outside S
+exactid2.py   Prop exactlog identities to order t^N mod a 61-bit prime   usage: python3 exactid2.py 150

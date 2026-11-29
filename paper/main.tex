@@ -1,0 +1,1436 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Numerical observation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\leg}[2]{\Bigl(\frac{#1}{#2}\Bigr)}
+
+\title[Two-character supercongruences for Sun's level-26 sums]{Two-character supercongruences for Sun's level-26 sums\\ and a family of K3 surfaces}
+
+\author{Sumit Kumar Jha}
+\address{Greater Noida, Uttar Pradesh, India}
+\email{sumitkumarjha75@gmail.com}
+
+\subjclass[2020]{Primary 11A07; Secondary 11B65, 14J28, 11G25}
+\keywords{supercongruences, Ramanujan-type series, Ap\'ery numbers, Franel numbers, K3 surfaces, Dwork crystals}
+
+\begin{document}
+
+\begin{abstract}
+Let $S_n(x)=\sum_{i,j=0}^{n}\binom{n}{i}^2\binom{n}{j}^2\binom{i+j}{i}x^{i+j}$. Z.-W.~Sun conjectured
+supercongruences modulo $p^2$ for the weighted truncations $\sum_{k<p}(Ak+B)S_k(x)z^k$ that accompany his
+level-$26$ series for $1/\pi$. Their right-hand sides combine \emph{two} quadratic characters. We restrict to the
+curve $x=t/(1+2t)$, $z=t$, on which $\sum_n S_n(x)z^n$ is a level-$26$ modular form, and locate seven points $t$ at
+which a weighted truncation is divisible by $p$. At each of them the data fit one rule: the truncation is
+$p\bigl(c_1\chi_{\mathrm{CM}}(p)+c_2\bigl(\tfrac{1+4t}{p}\bigr)\bigr)$ modulo $p^2$, with $c_1+c_2=B$. The rule recovers
+five congruences of Sun and suggests two that we have not found in his list, one at a point outside the disc of
+convergence and one modulo $p^3$. We prove the case $t=-1$: there $S_n(1)$ is the Ap\'ery number $A_n$, and the
+congruence reduces to a known theorem. We explain the second character geometrically. The sums are constant terms
+of powers of a Laurent polynomial with reflexive Newton polytope, so they come from a two-parameter family of K3
+surfaces. Along the level-$26$ curve this family has an elliptic fibration with two Galois-conjugate $I_2$ fibres
+defined over $\Q(\sqrt{1+4t})$, and point counts at the two $1/\pi$ points show the Frobenius traces $p\chi_1(p)$ and
+$p\chi_2(p)$ of two algebraic classes. Finally, from the exact Picard--Fuchs operators we compute a Frobenius matrix
+numerically in a frame free of apparent singularities. At eight primes its eigenvalues at the CM points are
+$p\chi_1(p)$, $p\chi_2(p)$ and the CM pair, as predicted. A high-precision computation of the conifold monodromy gives the rational
+period lattice; at the CM point Sun's weight class lies in the Picard plane, and its two Galois-isotypic components are
+Frobenius eigenvectors, each satisfying its own one-character congruence. Across all seven points the coefficients are
+$c_2=-At/(2(1+t+t^2))$ and $c_1=B-c_2$. The rule splits through the curve identity into an $I_2$ part, valid for
+every $t$, and a one-character CM part. We prove the $I_2$ part for all primes $p\ge5$ by a second-order Lucas
+congruence for the two-variable generating function and its logarithmic solutions. We reduce the CM part to two
+explicit assumptions: a two-variable Frobenius row and a CM eigenvector whose character is read off from the
+Atkin--Lehner quotients of $X_0(26)$. Apart from these results, the case $t=-1$ and some lemmas, the results are
+numerical and are labelled as such.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For an integer $n\ge0$ put
+\begin{equation}\label{eq:Sn}
+S_n(x)=\sum_{i=0}^{n}\sum_{j=0}^{n}\binom{n}{i}^2\binom{n}{j}^2\binom{i+j}{i}x^{i+j}\in\Z[x].
+\end{equation}
+Sun~\cite{Sun25} conjectured many series for $1/\pi$ and congruences built from these polynomials. Two of the
+series are
+\begin{equation}\label{eq:series}
+\sum_{n\ge0}(7n+1)\frac{S_n(1/11)}{9^n}=\frac{5445}{104\sqrt{39}\,\pi},\qquad
+\sum_{n\ge0}(1365n+181)\frac{S_n(1/18)}{16^n}=\frac{1377}{\sqrt2\,\pi},
+\end{equation}
+which are proved in~\cite{Jha26}. Sun's conjectures~4.20 and~4.21 give $p$-adic companions:
+\begin{align}
+\sum_{k=0}^{p-1}(7k+1)\frac{S_k(1/11)}{9^k}&\equiv\frac p{26}\Bigl(35\leg{-39}{p}-9\leg{13}{p}\Bigr)\pmod{p^2},\label{eq:sun1}\\
+\sum_{k=0}^{p-1}(1365k+181)\frac{S_k(1/18)}{16^k}&\equiv p\Bigl(221\leg{-2}{p}-40\leg{5}{p}\Bigr)\pmod{p^2}.\label{eq:sun2}
+\end{align}
+We checked both for all primes $5\le p<200$ apart from the primes dividing the data. The shape is unusual. In the
+classical Ramanujan-type supercongruences the right-hand side is a single character times $Bp$. Here it is a
+combination of two characters, and only their sum of coefficients is the constant weight $B$.
+
+This paper explains the second character. In outline:
+\begin{enumerate}
+\item On the level-$26$ curve $x=t/(1+2t)$, $z=t$ we find seven points $t$ at which the truncation obeys the same
+two-character rule (Conjecture~\ref{conj:rule}, Table~\ref{tab:rows}). The second character is always
+$\bigl(\frac{1+4t}{p}\bigr)$. Five rows are conjectures of Sun.
+\item We prove the row $t=-1$ (Theorem~\ref{thm:tm1}). There $S_n(1)=A_n$ is an Ap\'ery number, and the
+congruence becomes Sun's conjecture $\sum_{k<p}(2k+1)(-1)^kA_k\equiv p\bigl(\frac p3\bigr)\pmod{p^3}$, which Guo and
+Zeng proved~\cite{GZ12}. Our proof is short and self-contained apart from Sun's Franel-number
+congruence~\cite{SunFranel}.
+\item We record two congruences not in Sun's list as we read it: one at the divergent point $t=1/4$, and a
+mod-$p^3$ refinement at $t=-1/3$ (Conjectures~\ref{conj:quarter} and~\ref{conj:p3}).
+\item The sums come from a two-parameter family of K3 surfaces (Proposition~\ref{prop:reflexive}). An elliptic
+fibration of this family has two conjugate $I_2$ fibres along the level-$26$ curve, defined over
+$\Q(\sqrt{1+4t})$. Torus point counts at the two $1/\pi$ points have the predicted shape
+(Observation~\ref{obs:counts}).
+\item We compute Frobenius matrices numerically from the exact Picard--Fuchs operators, in a frame without
+apparent singularities. Their eigenvalues at the CM points are as predicted
+(Observation~\ref{obs:frob}). Where the two characters agree, Sun's weight row is an eigen-covector, which is the
+mechanism used in~\cite{Jha1103} for Ramanujan's $1103$ series.
+\end{enumerate}
+The general proof would need a Frobenius-structure theorem for the two-parameter crystal, which we formulate in
+Section~\ref{sec:frob}. We do not prove it.
+
+\subsection*{Main results}
+The rule splits through the level-$26$ curve identity into two one-character statements
+(Observation~\ref{obs:curvecong}).
+\begin{itemize}
+\item The $I_2$ part holds for every $t$ and every prime $p\ge5$ (Theorem~\ref{thm:I}). The proof uses a
+second-order Lucas congruence for the two-variable generating function and its logarithmic solutions
+(Propositions~\ref{prop:lucas2nd} and~\ref{prop:lucascols}), together with the exact curve identities.
+\item The CM part is equivalent to Sun's congruences (Lemma~\ref{lem:IIexact}). We prove it conditionally on
+standard properties of crystalline Frobenius (Propositions~\ref{prop:IIcond}, \ref{prop:quadcol}, \ref{prop:hodge}
+and~\ref{prop:alg}). One input is a finite computation at seven inert primes per point (Observation~\ref{obs:testfrob}).
+\end{itemize}
+
+\subsection*{Notation} $p$ is a prime, $\bigl(\frac{\cdot}{p}\bigr)$ is the Legendre or Kronecker symbol, and
+$q_p(a)=(a^{p-1}-1)/p$ is the Fermat quotient. For rational $x,z$ that are $p$-integral we regard
+$\sum_{k<p}(Ak+B)S_k(x)z^k$ as an element of $\Z_p$.
+
+\section{The level-26 curve and its CM points}\label{sec:curve}
+
+By~\cite[Lemma~2.2]{Jha26},
+\begin{equation}\label{eq:CT}
+S_n(x)=\CT_{u,v,w}\Lambda_x(u,v,w)^n,\qquad
+\Lambda_x=(1+u)(1+v)\Bigl(1+\frac{x(1+w)}{u}\Bigr)\Bigl(1+\frac{x(1+w^{-1})}{v}\Bigr).
+\end{equation}
+On the curve $x=t/(1+2t)$, $z=t$ the function $\sum_nS_n(x)z^n$ equals $(1+2t)Z(t)$, where $Z$ is a level-$26$
+modular form satisfying a third-order equation~\cite{Jha26}. Both points in~\eqref{eq:series} lie on this curve,
+at $t=1/9$ and $t=1/16$.
+
+We searched for points $t$ on the curve at which the ratio
+$\sum_{k<p}kS_k(x)t^k\big/\sum_{k<p}S_k(x)t^k$ is congruent modulo $p$ to one fixed rational number $-B/A$ for all
+primes $11\le p<110$, with $x=t/(1+2t)$. This holds at a CM point of a Ramanujan-type series. We tested
+$t=a/b$ with $|a|\le3$, $b<150$, the integers $|t|\le12$, and $|a|\le9$, $b<40$. Apart from the degenerate point
+$t=-1/4$, where $x=-1/2$ and $1+2x=0$, the search finds exactly seven points (Table~\ref{tab:rows}).
+
+\section{The case $t=-1$}\label{sec:tm1}
+
+At $t=-1$ we have $x=1$ and $z=-1$, with weight $2k+1$.
+
+\begin{lemma}\label{lem:apery}
+$S_n(1)=\sum_{k=0}^{n}\binom{n}{k}^2\binom{n+k}{k}^2=A_n$, the Ap\'ery numbers for $\zeta(3)$.
+\end{lemma}
+
+\begin{proof}
+By Vandermonde, $\binom{i+j}{i}=\sum_k\binom ik\binom jk$. Hence
+$S_n(1)=\sum_k\bigl(\sum_i\binom ni^2\binom ik\bigr)^2$. Now
+$\binom ni\binom ik=\binom nk\binom{n-k}{i-k}$, so again by Vandermonde
+\[
+\sum_i\binom ni^2\binom ik=\binom nk\sum_i\binom{n}{n-i}\binom{n-k}{i-k}=\binom nk\binom{2n-k}{n-k}.
+\]
+Thus $S_n(1)=\sum_k\binom nk^2\binom{2n-k}{n}^2$. Replacing $k$ by $n-k$ gives the claim.
+\end{proof}
+
+By the second Strehl identity~\cite{Strehl},
+$A_n=\sum_k\binom nk\binom{n+k}k f_k$, where $f_k=\sum_j\binom kj^3$ are the Franel numbers. Since
+$\binom nk\binom{n+k}k=\binom{n+k}{2k}\binom{2k}k$,
+\begin{equation}\label{eq:franelexp}
+S_n(1)=\sum_{k=0}^{n}\binom{n+k}{2k}\binom{2k}{k}f_k.
+\end{equation}
+
+\begin{lemma}\label{lem:tele}
+For integers $0\le k\le m$,
+$\displaystyle\sum_{n=0}^{m-1}(2n+1)(-1)^n\binom{n+k}{2k}=(-1)^{m-1}(m-k)\binom{m+k}{2k}$.
+\end{lemma}
+
+\begin{proof}
+Both sides vanish for $m=k$. Going from $m$ to $m+1$ adds $(2m+1)(-1)^m\binom{m+k}{2k}$ on the left. On the right
+the difference is $(-1)^m\bigl[(m+1-k)\binom{m+1+k}{2k}+(m-k)\binom{m+k}{2k}\bigr]$, and
+$(m+1-k)\binom{m+1+k}{2k}=(m+1+k)\binom{m+k}{2k}$.
+\end{proof}
+
+\begin{theorem}\label{thm:tm1}
+For every prime $p>3$,
+\[
+\sum_{k=0}^{p-1}(2k+1)(-1)^kS_k(1)\equiv p\leg{-3}{p}\pmod{p^3}.
+\]
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:franelexp} and Lemma~\ref{lem:tele} with $m=p$,
+\[
+\sum_{n<p}(2n+1)(-1)^nS_n(1)=\sum_{k<p}\binom{2k}kf_k\,(p-k)\binom{p+k}{2k}
+=p\sum_{k<p}(-1)^kf_k\prod_{j=1}^{k}\Bigl(1-\frac{p^2}{j^2}\Bigr),
+\]
+because $(p-k)(p+k)!/(p-k)!=p\prod_{j=1}^k(p^2-j^2)$. For $k<p$ the product is $\equiv1\pmod{p^2}$. Sun proved
+$\sum_{k<p}(-1)^kf_k\equiv\bigl(\frac p3\bigr)\pmod{p^2}$~\cite{SunFranel}, and $\bigl(\frac p3\bigr)=\bigl(\frac{-3}p\bigr)$.
+\end{proof}
+
+\begin{remark}
+In Ap\'ery form, Theorem~\ref{thm:tm1} is Sun's conjecture $\sum_{k<p}(2k+1)(-1)^kA_k\equiv p\bigl(\frac p3\bigr)
+\pmod{p^3}$, first proved by Guo and Zeng~\cite{GZ12}. What is new here is the identification of the double sum
+$S_n(1)$ with $A_n$ and its place in the family below. The method needs both $z=-1$ and the weight $2n+1$. It does
+not reach the other rows: for $x\ne1$ the coefficients of $S_n(x)$ in the basis $\binom{n+k}{2k}\binom{2k}k\gamma^{n-k}$
+satisfy no short recurrence for any of the natural choices of $\gamma$ we tried.
+\end{remark}
+
+\section{The two-character rule}\label{sec:rule}
+
+\begin{conjecture}\label{conj:rule}
+Let $t$ be one of the points in Table~\ref{tab:rows}, $x=t/(1+2t)$, and $(A,B)$ the weight listed. Then, for all
+primes $p>3$ not dividing the numerators and denominators of $x,t,1+2t,1+4t$,
+\[
+\sum_{k=0}^{p-1}(Ak+B)S_k(x)t^k\equiv p\Bigl(c_1\chi_{\mathrm{CM}}(p)+c_2\leg{1+4t}{p}\Bigr)\pmod{p^2},
+\qquad c_1+c_2=B,
+\]
+with $\chi_{\mathrm{CM}}$ and $c_1,c_2$ as in the table. For $t=-1$ the congruence holds modulo $p^3$ (Theorem~\ref{thm:tm1}).
+\end{conjecture}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$t$ & $(x,z)$ & weight $Ak+B$ & right-hand side $/p$ & $(1+4t)$ & status\\
+\midrule
+$1/9$ & $(1/11,1/9)$ & $7k+1$ & $\frac{35}{26}\bigl(\frac{-39}p\bigr)-\frac9{26}\bigl(\frac{13}p\bigr)$ & $13/9$ & Sun 4.20\\
+$1/16$ & $(1/18,1/16)$ & $1365k+181$ & $221\bigl(\frac{-2}p\bigr)-40\bigl(\frac5p\bigr)$ & $5/4$ & Sun 4.21\\
+$-1/3$ & $(-1,-1/3)$ & $28k+17$ & $11+6\bigl(\frac{-3}p\bigr)$ & $-1/3$ & Sun 4.2\\
+$1/5$ & $(1/7,1/5)$ & $124k+43$ & $53-10\bigl(\frac5p\bigr)$ & $9/5$ & Sun 4.5\\
+$1$ & $(1/3,1)$ & $60k+31$ & $41-10\bigl(\frac5p\bigr)$ & $5$ & cf.\ Sun 4.9\\
+$1/4$ & $(1/6,1/4)$ & $924k+337$ & $425-88\bigl(\frac2p\bigr)$ & $2$ & new?\\
+$-1$ & $(1,-1)$ & $2k+1$ & $\bigl(\frac{-3}p\bigr)$ & $-3$ & Theorem~\ref{thm:tm1}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The seven CM points on the level-$26$ curve. Each congruence was checked for all admissible primes below
+$200$ ($300$ for $t=1/4$ and $t=-1/3$, $260$ for $t=-1$). In every row the second character is
+$\bigl(\frac{1+4t}p\bigr)$, and the coefficients add up to $B$. For $t=-1/3,1/5,1,1/4$ the CM character is trivial.
+For $t=1$ we have not compared our constant with Sun's.}
+\label{tab:rows}
+\end{table}
+
+\begin{observation}[closed form of the split]\label{obs:closed}
+At all seven points of Table~\ref{tab:rows} the two coefficients of Conjecture~\ref{conj:rule} are
+\[
+c_2=-\frac{A\,t}{2(1+t+t^2)},\qquad c_1=B+\frac{A\,t}{2(1+t+t^2)} .
+\]
+So, with $\chi_2(p)=\leg{1+4t}{p}$, the conjectured congruence reads
+\[
+\sum_{k=0}^{p-1}(Ak+B)S_k(x)t^k\equiv pB\,\chi_{\mathrm{CM}}(p)+\frac{pAt}{2(1+t+t^2)}\bigl(\chi_{\mathrm{CM}}(p)-\chi_2(p)\bigr)\pmod{p^2}.
+\]
+The rational function was found by fitting $c_2/A$ against $t$: degrees $(1,2)$ leave three of the seven points as checks,
+and all three agree. The factor $1+t+t^2$ is the one in the identity
+$2(1+t+t^2)H=tG+(1+t)(1+2t)\theta G$ of the companion paper, where $G(t)=\sum S_n(x)t^n$ and
+$H(t)=\sum nS_n(x)t^n$ on the curve. That identity gives $AH+BG=c_1G+\frac{A(1+t)(1+2t)}{2(1+t+t^2)}\theta G$, so
+$c_1$ is the coefficient of $G$, the symmetric-square (CM) part, when Sun's sum is written through the derivative along
+the curve. The remaining part $B-c_1$ carries the $I_2$ character.
+\end{observation}
+
+\begin{observation}[the split through the curve]\label{obs:curvecong}
+Write $T_0=\sum_{k<p}S_k(x)t^k$, $T_1=\sum_{k<p}kS_k(x)t^k$ and $T_x=\sum_{k<p}S_k'(x)t^k$ with $x=t/(1+2t)$.
+\begin{enumerate}
+\item (\emph{$I_2$ part, every $t$.}) For every prime $p\ge5$ and every $t\in\Z_p$ with $1+2t\in\Z_p^\times$,
+\[
+(1-t)T_1-tT_0-\frac{t(1+t)}{1+2t}T_x\equiv-p\,t\,(1+4t)^{\frac{p-1}2}\pmod{p^2}.
+\]
+This is the truncated form of the identity $(1-t)H=tG+\frac{t(1+t)}{1+2t}F_x$ on the curve. We checked it for all
+$t\in\Z/p^2$ when $p\le13$, and at $t=1/9,1/16,1/7,2/9,-1/3,1/5,3/7$ for $p<90$.
+\item (\emph{CM part.}) Put $\Theta=T_1+\frac{t}{(1+2t)^2}T_x$, the truncated derivative of $G$ along the curve. At the
+CM points,
+\[
+c_1T_0+\frac{A(1+t)(1+2t)}{2(1+t+t^2)}\,\Theta\equiv p\,c_1\,\chi_{\mathrm{CM}}(p)\pmod{p^2}.
+\]
+At $t=1/9$ this reads $7T_0+22\Theta\equiv7p\leg{-39}p$; at $t=1/16$ it reads $13T_0+45\Theta\equiv13p\leg{-2}p$.
+We checked it for $p<110$ at $t=1/9,1/16,-1/3,1/4$.
+\end{enumerate}
+Adding $\frac{A}{2(1+t+t^2)}$ times~(1) to~(2) gives Conjecture~\ref{conj:rule} with the coefficients of
+Observation~\ref{obs:closed}. So the $I_2$ character is a property of the whole curve, and the CM character is a
+one-character Ramanujan-type congruence for the level-$26$ function $G=(1+2t)Z$.
+\end{observation}
+
+\begin{proposition}\label{prop:telescope}
+Define polynomials $U_n(x)$ by $U_0=0$ and
+$xU_n=(1-2x)U_{n-1}-\bigl((n-1)(1-3x)-x\bigr)S_{n-1}(x)+x(1-x)S_{n-1}'(x)$ (the right side is divisible by $x$; we checked this for $n\le43$). Then
+$\sum_{k<n}\bigl[(1-t)k-t\bigr]S_k(x)t^k-\frac{t(1+t)}{1+2t}S_k'(x)t^k=-t^nU_n(x)$ for $x=t/(1+2t)$. Hence
+Observation~\ref{obs:curvecong}(1) is equivalent to the polynomial congruence
+\[
+U_p(x)\equiv p\,(1-4x^2)^{\frac{p-1}2}\pmod{p^2},
+\]
+which we verified for all primes $p\le43$. Equivalently, $U_p/p\bmod p$ is the truncation $\sum_{m<p/2}\binom{2m}mx^{2m}$
+of $(1-4x^2)^{-1/2}$.
+\end{proposition}
+\begin{proof}[Proof of the reduction]
+The recursion is $R_n-R_{n-1}=d_{n-1}$ for $R_n=-t^nU_n$, rewritten with $t=x/(1-2x)$. The generating function is
+$\sum U_ns^n=s\bigl[xF+x(1-x)F_x-(1-3x)\theta_sF\bigr]/(x-(1-2x)s)$, $F=F(x,s)$, whose only possible pole
+$s=x/(1-2x)$ is cancelled by the curve identity. At $n=p$, $t^p\equiv t$ and $(1-2x)^{p-1}\equiv1\pmod p$ give the
+equivalence.
+\end{proof}
+
+\begin{proposition}\label{prop:curvemodp}
+Observation~\ref{obs:curvecong}(1) holds modulo $p$: for $p\ge5$, $U_p(x)\equiv0\pmod p$, and so
+$(1-t)T_1-tT_0-\frac{t(1+t)}{1+2t}T_x\equiv0\pmod p$ whenever $1+2t\in\Z_p^\times$.
+\end{proposition}
+\begin{proof}
+Put $N_k(x)=xS_k+x(1-x)S_k'-(1-3x)kS_k$ and $t=x/(1-2x)$. The curve identity says $\sum_{k\ge0}N_k(x)t^k=0$ in
+$\Q[[x]]$. Unrolling the recursion of Proposition~\ref{prop:telescope} gives
+$xt^{p-1}U_p=\sum_{k<p}N_kt^k$. Write $k=k_1p+k_0$ with $0\le k_0<p$. The two-variable Lucas congruence
+(Proposition~\ref{prop:lucas}) gives $S_k(x)\equiv S_{k_0}(x)S_{k_1}(x^p)$, hence
+$S_k'(x)\equiv S_{k_0}'(x)S_{k_1}(x^p)$ and $kS_k\equiv k_0S_{k_0}(x)S_{k_1}(x^p)\pmod p$. Therefore
+$N_k\equiv N_{k_0}(x)S_{k_1}(x^p)$, and
+\[
+0=\sum_kN_kt^k\equiv\Bigl(\sum_{k_0<p}N_{k_0}t^{k_0}\Bigr)F(x^p,t^p)\pmod{p\Z_{(p)}[[x]]} .
+\]
+Since $F(x^p,t^p)\in1+x\Z_{(p)}[[x]]$ is a unit, $\sum_{k<p}N_kt^k\equiv0$. As $t^{p-1}=x^{p-1}(1-2x)^{1-p}$, this gives
+$U_p\equiv0\pmod p$.
+\end{proof}
+\begin{proposition}\label{prop:curvemodp2}
+Let $p\ge5$. In $\F_p[[x]]$, with $t=x/(1-2x)$, $s=i+j$ and $H_m$ the harmonic numbers, define the truncated sums
+\begin{align*}
+F_p&=\sum_{k<p}\sum_{i,j\le k,\ s<p}c(k,i,j)x^st^k,\\
+B_k&=\sum_{k<p}\sum_{s<p}c(k,i,j)\,b\,\bigl(4H_k-2H_{k-i}-2H_{k-j}\bigr)x^st^k,\\
+B_i&=\sum_{k<p}\sum_{s<p}c(k,i,j)\,b\,\bigl(2H_{k-i}-3H_i+H_s\bigr)x^st^k,\\
+B_c&=\sum_{k<p}\sum_{s\ge p}\tbinom ki^2\tbinom kj^2\,\frac{(-1)^{i-s+p-1}}{i\binom{i-1}{s-p}}\,b\,x^st^k,
+\end{align*}
+where $b=x+(1-x)s-(1-3x)k$. Then Observation~\ref{obs:curvecong}(1), equivalently
+$U_p\equiv p(1-4x^2)^{(p-1)/2}\pmod{p^2}$, follows from the two mod-$p$ identities
+\[
+(1-x)F_p+B_i+B_c\equiv(1-2x)(1+t^p)(1-4x^2)^{\frac{p-1}2},\qquad
+B_k-(1-3x)F_p\equiv-(1-2x)(1-t^p)(1-4x^2)^{\frac{p-1}2}.
+\]
+Both identities hold for all primes $5\le p\le23$, checked to $x$-degree $3p$.
+\end{proposition}
+\begin{proof}
+Expand $0=\sum_kN_kt^k=\sum_{k,i,j}c(k,i,j)\,x^{i+j}t^k\bigl[x+(1-x)(i+j)-(1-3x)k\bigr]$ modulo $p^2$ in base-$p$ digits,
+using Lemma~\ref{lem:lucas2} for each binomial. Squared borrows vanish modulo $p^2$. The carry-free $\delta$-terms are
+bilinear in the top and bottom digits, the carries in $\binom{i+j}i$ give $B_c$, and the digit $p$ in $k$ and in
+$i+j$ gives the remaining terms. The result is
+\[
+A'F^\sigma\equiv-\bigl((1-x)F_p+B_i+B_c\bigr)D^\sigma-\bigl(B_k-(1-3x)F_p\bigr)H^\sigma\pmod p,
+\]
+where $pA'=\sum_{k<p}N_kt^k$ and $F^\sigma,H^\sigma,D^\sigma$ are $F,\theta_zF,x\partial_xF$ at $(x^p,t^p)$. Modulo $p$ the point
+$(x^p,t^p)$ lies on the curve, so the curve identity gives $D^\sigma\equiv\bigl((1-t^p)H^\sigma-t^pF^\sigma\bigr)/(1+t^p)$.
+The two identities make the coefficient of $H^\sigma$ vanish and give
+$A'\equiv xt^{p-1}(1-4x^2)^{(p-1)/2}$, which is the claim.
+\end{proof}
+\begin{proposition}[the untruncated identities]\label{obs:exactlog}
+Let $B_k^{\infty},B_i^{\infty}$ be the sums defining $B_k,B_i$ taken over all $k\ge0$, with no truncation and no
+carry term, on the curve $x=t/(1+2t)$. Let $\mathcal L=(1-t)\theta_z-t-\frac{t(1+t)}{1+2t}\partial_x$. For every
+solution $y$ of the two-parameter Picard--Fuchs system,
+$\mathcal Ly=c_y\,(1+2t)/\sqrt{1+4t}$ on the curve, with a constant $c_y$. In particular $\mathcal LF=0$,
+$\mathcal LY_1=(1+2t)/\sqrt{1+4t}$ and $\mathcal LY_x=-2(1+2t)/\sqrt{1+4t}$. Here $Y_1=F\log z+\partial_\epsilon$ and
+$Y_x=2F\log x+\partial_\eta$ are the Frobenius log-solutions for $k\mapsto k+\epsilon$ and $(i,j)\mapsto(i+\eta,j+\eta)$.
+Equivalently, as power series in $t$,
+\[
+B_k^{\infty}-(1-3x)F=-\frac1{\sqrt{1+4t}},\qquad B_i^{\infty}+(1-x)F=\frac1{\sqrt{1+4t}} .
+\]
+\end{proposition}
+\begin{proof}
+In~\cite[proof of Lemma~3.2]{Jha26}, $\mathcal LF=t(1+2t)K$ with $K=\CT_{u,v}(MD^{-3/2})$, and the certificate
+\cite[(3.7)]{Jha26} is an identity of Laurent polynomials. It shows that
+$\bigl((1+4t)\theta+(1+6t)\bigr)(MD^{-3/2})$ is a sum of $\delta_u$- and $\delta_v$-derivatives. Integrating over any
+closed $2$-cycle $\gamma$ in place of taking the constant term kills these derivatives. Hence
+$K_\gamma=\int_\gamma MD^{-3/2}$ satisfies $\bigl((1+4t)\theta+(1+6t)\bigr)K_\gamma=0$, so
+$K_\gamma=c_\gamma/(t\sqrt{1+4t})$. Periods span the solution space, so $\mathcal Ly=c_y(1+2t)/\sqrt{1+4t}$ for every
+solution $y$. The constant term ($\gamma$ the torus) has $c=0$. The values $c=1$ for $Y_1$ and $c=-2$ for $Y_x$ are
+read off from the first coefficient, and the series expansions confirm them to order $t^{16}$. Finally,
+$\mathcal L(cx^st^k)=-(1+2t)\,b\,cx^st^k$ with $b=x+(1-x)s-(1-3x)k$, which turns the statements about $Y_1,Y_x$ into
+the displayed identities.
+\end{proof}
+
+\begin{observation}[truncation lemma]\label{obs:trunclemma}
+Write $Q^\infty=B_k^\infty-(1-3x)F$ and $P^\infty=B_i^\infty+(1-x)F$, let $Q,P$ be the truncated versions from
+Proposition~\ref{prop:curvemodp2}, and let $pA'=\sum_{k<p}N_kt^k$. Then, modulo $p$,
+\[
+Q^\infty\equiv Q\cdot F^\sigma+A'\,V_Q^\sigma,\qquad P^\infty\equiv P\cdot F^\sigma+A'\,V_P^\sigma ,
+\]
+where $V_Q=\frac{(1-t)(1-2x)F+Q^\infty}{t(1-2x)}$ and $V_P=\frac{P^\infty-(1+t)(1-2x)F}{t(1-2x)}$ are series on the curve, and
+${}^\sigma$ means evaluation at $(x^p,t^p)$. We checked this to $x$-degree $6p$ for $p=5,7$. Both sides were computed
+independently, and the observed $V_Q^\sigma,V_P^\sigma$ agree with these formulas.
+\end{observation}
+The truncation lemma has the shape of Dwork's congruence for the log-solutions $Y_1,Y_x$. The term $A'V^\sigma$ is
+what the $1/p$ in $H_k=H_{\lfloor k/p\rfloor}/p+H_{k\bmod p}+O(p)$ produces. Together with Proposition~\ref{obs:exactlog}
+it gives Proposition~\ref{prop:curvemodp2}'s two identities by direct substitution: with $Q^\infty=-(1+4t)^{-1/2}$,
+$P^\infty=(1+4t)^{-1/2}$ and $(1+4t)^{-1/2}\equiv(1+4t)^{(p-1)/2}(1+4t^p)^{-1/2}\pmod p$, the $F^\sigma$-terms
+cancel. Hence Observation~\ref{obs:curvecong}(1) follows from three statements:
+\begin{enumerate}
+\item the exact identities of Proposition~\ref{obs:exactlog}, proved above from the certificate of~\cite{Jha26};
+\item the truncation lemma, which is a digit expansion of the same kind as Proposition~\ref{prop:curvemodp2};
+\item Proposition~\ref{prop:curvemodp2}, whose proof is complete given the two identities.
+\end{enumerate}
+
+\begin{observation}[inert primes]\label{obs:inert}
+At the two points with nontrivial CM character the rule separates into its two pieces. Let $K$ be the CM field,
+$\Q(\sqrt{-78})$ for $(x,z)=(1/11,1/9)$ and $\Q(\sqrt{-130})$ for $(1/18,1/16)$. If $p$ is inert in $K$, then
+\[
+\sum_{k=0}^{p-1}S_k(x)z^k\equiv0\pmod{p^2},\qquad
+A\sum_{k=0}^{p-1}k\,S_k(x)z^k\equiv p\bigl(c_1\chi_1(p)+c_2\chi_2(p)\bigr)\pmod{p^2},
+\]
+with $(A;c_1,c_2)=(7;\tfrac{35}{26},-\tfrac9{26})$ and $(1365;221,-40)$ respectively. The first congruence fails
+modulo $p^3$. We checked both for all inert $p<200$; the coefficients were recovered by the Chinese remainder theorem
+and rational reconstruction within each class of $(\chi_1(p),\chi_2(p))$, independently of Sun's values. So at inert
+primes the constant $B$ plays no role, and the split coefficients are those of the truncated $\theta F$ alone.
+\end{observation}
+
+\begin{observation}[the two characters come from two algebraic classes]\label{obs:split}
+At $(x,z)=(1/11,1/9)$ write Sun's weight class as $\omega+7\theta\omega=\lambda_a+\lambda_b$, where $\lambda_a,\lambda_b$
+span the algebraic part of the crystal at the CM fibre (computed from the monodromy lattice; see the verification
+files) and carry Frobenius characters $\leg{13}{p}$ and $\leg{-39}{p}$. In the basis $(\omega,\theta\omega,\theta^2\omega,\theta^3\omega)$,
+\[
+\lambda_a=\Bigl(\tfrac{162365665}{349076741},\tfrac{8808053401}{1047230223},\tfrac{791618672}{26852057},-\tfrac{1271597236}{80556171}\Bigr),
+\qquad \lambda_b=(1,7,0,0)-\lambda_a .
+\]
+Let $W_a(k)$ and $W_b(k)$ be the corresponding cubic weights, so that $W_a(k)+W_b(k)=7k+1$. Then for all primes
+$17\le p<140$, $p\ne29$,
+\[
+\sum_{k=0}^{p-1}W_a(k)\frac{S_k(1/11)}{9^k}\equiv-\frac9{26}\,p\leg{13}{p},\qquad
+\sum_{k=0}^{p-1}W_b(k)\frac{S_k(1/11)}{9^k}\equiv\frac{35}{26}\,p\leg{-39}{p}\pmod{p^2}.
+\]
+At $(x,z)=(1/18,1/16)$ the same computation gives, with $\lambda_a=\frac{1}{116815575347}(27144914430375,198839056446975,523343974740600,-694025972640000)$ and $\lambda_b=(181,1365,0,0)-\lambda_a$, the congruences $\sum W_a(k)S_k(1/18)/16^k\equiv-40\,p\leg5p$ and $\sum W_b(k)S_k(1/18)/16^k\equiv221\,p\leg{-2}p\pmod{p^2}$ for $17\le p<140$, $p\ne 2,3,5,13$. In both series the line with character $\leg{1+4t}{p}$ is the $I_2$ line. The coefficients $-9/26$ and $35/26$ were recovered by the Chinese remainder theorem over these primes without using
+Sun's values, and their sum recovers Conjecture~\ref{conj:rule} at $t=1/9$. At the same primes, $\lambda_a$ and
+$\lambda_b$ are eigenvectors of the numerically computed Frobenius matrix with eigenvalues $p\leg{13}{p}$ and
+$p\leg{-39}{p}$.
+\end{observation}
+
+\begin{conjecture}\label{conj:quarter}
+For every prime $p\ge5$,
+\[
+\sum_{k=0}^{p-1}(924k+337)\frac{S_k(1/6)}{4^k}\equiv p\Bigl(425-88\leg2p\Bigr)\pmod{p^2}.
+\]
+\end{conjecture}
+
+We checked this for $5\le p<300$. It fails modulo $p^3$. The point $t=1/4$ lies outside the disc of convergence of
+$\sum S_n(x(t))t^n$ (radius about $1/8$), so there is no companion series for $1/\pi$. Sun's Conjecture~4.12 covers
+the unweighted sum $\sum_{k<p}S_k(1/6)/4^k$; we confirmed it for $5\le p<300$ except at the ramified prime $11$.
+
+\begin{conjecture}\label{conj:p3}
+For every prime $p\ge5$,
+\[
+\sum_{k=0}^{p-1}(28k+17)\frac{S_k(-1)}{(-3)^k}\equiv p\Bigl(11+6\leg p3\Bigr)+15p^2q_p(3)\pmod{p^3}.
+\]
+\end{conjecture}
+
+We checked this for $5\le p<300$. The term $15p^2q_p(3)$ was found by lattice reduction. For the other rows, the
+quantity $\bigl(\sum-p(c_1\chi_1+c_2\chi_2)\bigr)/p^2\bmod p$ fits no combination of characters, Fermat quotients
+of the primes in $x,z,1+2t,1+4t$, generalised Bernoulli numbers $B_{p-2,\chi}$ and $B_{p-1,\chi}$, or Lucas
+quotients of the units of $\Q(\sqrt5)$, $\Q(\sqrt2)$, $\Q(\sqrt{13})$. We tested 26--39 primes per row.
+
+\section{A family of K3 surfaces}\label{sec:k3}
+
+\begin{proposition}\label{prop:reflexive}
+The Newton polytope $\Delta$ of $\Lambda_x$ ($x\ne0$) has $21$ lattice points and $8$ facets, all at lattice
+distance $1$ from the origin. In particular $\Delta$ is reflexive, and the origin is its only interior lattice point.
+\end{proposition}
+
+\begin{proof}
+The monomials of $\Lambda_x$ are the sums of one exponent vector from each factor:
+$\{0,e_1\}$, $\{0,e_2\}$, $\{0,-e_1,-e_1+e_3\}$ and $\{0,-e_2,-e_2-e_3\}$. Listing them gives $21$ points. The
+facets are cut out by $\langle n,m\rangle\le1$ for
+$n\in\{\pm e_1,\pm e_2,\pm e_3,\,e_1+e_3,\,e_2-e_3\}$. One checks directly that each inequality is attained on a
+facet and that no other lattice point satisfies all eight strictly.
+\end{proof}
+
+Hence $1-z\Lambda_x(u,v,w)=0$ defines, after toric compactification, a two-parameter family of K3 surfaces
+$X_{x,z}$. By~\eqref{eq:CT}, $\sum_nS_n(x)z^n$ is the period of $X_{x,z}$ over the torus cycle.
+
+\subsection{Picard--Fuchs data}
+For fixed $x$ the period satisfies a fourth-order operator in $\theta=z\,d/dz$. At $x=1/11$ and $x=1/18$ we
+determined it exactly. It has coefficients of degree $8$ and was checked on $90$ terms. At $z=0$ its indicial
+polynomial is $\theta^3(\theta-1)$, and at $\infty$ it is $(\theta+1)^3(\theta+2)$. Its leading coefficient factors
+as $\Delta(z)Q(z)$. The roots of $Q$ are apparent singularities, with local exponents $0,1,2,4$. The roots of
+$\Delta$ have exponents $0,\frac12,1,2$, a reflection, as at a node of the K3 surface:
+\begin{align*}
+x=\tfrac1{11}:&\quad\Delta=656100z^4-7400380z^3+13452901z^2-10160854z+1771561,\\
+x=\tfrac1{18}:&\quad\Delta=1183744z^4-8595472z^3+15208641z^2-10707552z+2125764.
+\end{align*}
+The leading coefficients are $810^2$ and $1088^2$. In general, up to a constant,
+\[
+\Delta_x(z)=\bigl((1-2x)^4z^2-2(1+12x+4x^2)z+1\bigr)\bigl((1-x)^2z^2-2(1-x)(1-2x)z+1\bigr),
+\]
+and these are exactly the $z$ for which $z\Lambda_x=1$ is singular in the torus: writing $\Lambda_x=A(u)B(v)$, the
+singular points satisfy $u^2=x(1+w)$, $v^2=x(1+1/w)$ and either $u=v$, $w=1$, $z=(1\pm\sqrt{2x})^{-4}$, or
+$u+v=s$, $uv=-x(1+s)$ with $s^2=x/(x-1)$ and $z=(1-x)^{-2}(1+s)^{-2}$. Moreover
+$\Delta(1/9)=2^5\,7^2\,13^5/3^6$ and $\Delta(1/16)=3^2\,5^2\,7^2\,13^3/2^4$. For a mod-$p^2$ argument the
+exceptional primes are therefore $\{2,3,5,7,11,13\}$ for the first series and $\{2,3,5,7,13,17\}$ for the second.
+These match the exceptional primes found in the point counts below.
+
+For each of $x=1/11,1/18,2/7,1/5$, the jet $Y=(F,\theta F,\theta^2F,\theta^3F)$ of the period $F$ satisfies a
+unique quadratic relation $Y^{\mathsf T}A(z)Y=0$ with $\deg A=14$. This is the signature of an orthogonal (K3)
+monodromy. For $x=1/11$ the relation is exact over $\Q$ (checked on $240$ terms), and it gives a constant pairing
+$J_0$ on the solutions at $z=0$.
+
+\subsection{An elliptic fibration}
+Fixing $w$ gives the curves of bidegree $(2,2)$
+\[
+E_w:\ z(1+u)(u+\alpha)(1+v)(v+\beta)=uv,\qquad \alpha=x(1+w),\ \beta=x(1+w^{-1}).
+\]
+
+\begin{lemma}\label{lem:nodes}
+A point $(u,v)$ of $E_w$ with $uv\,(1+u)(u+\alpha)(1+v)(v+\beta)\ne0$ is singular if and only if $u^2=\alpha$,
+$v^2=\beta$ and $z(1+u)^2(1+v)^2=1$.
+\end{lemma}
+
+\begin{proof}
+Write $P(u)=(1+u)(u+\alpha)$ and $R(v)=(1+v)(v+\beta)$. The point is singular when $zPR=uv$, $zP'R=v$ and
+$zPR'=u$. Since $PR\ne0$, the first two give $uP'(u)=P(u)$, that is $u^2=\alpha$, and similarly $v^2=\beta$. Then
+$P(u)=u(1+u)^2$ and $P'(u)=(1+u)^2$, and similarly for $R$. All three equations reduce to
+$z(1+u)^2(1+v)^2=1$. Conversely, these three conditions make $(u,v)$ a singular point of $E_w$.
+\end{proof}
+
+For generic $(x,z)$ the torus part of the fibration has eight $I_1$ fibres.
+
+\begin{observation}\label{obs:I2}
+On the level-$26$ curve, two pairs of $I_1$ fibres merge into two $I_2$ fibres. They lie at the roots of
+$w+w^{-1}=(1+4t+2t^2)/t^2$, and
+$(w+w^{-1})^2-4=(1+4t)(1+2t)^2/t^4$. The components of each $I_2$ fibre are defined over the field of the fibre:
+point counts show that they split whenever the fibre is defined over $\F_p$. So the two $I_2$ fibres are
+conjugate over $\Q(\sqrt{1+4t})$, and the difference of their non-identity components gives an algebraic class
+with Galois character $\bigl(\frac{1+4t}{\cdot}\bigr)$. At $t=1/9$, $\alpha=\varepsilon^2$ with
+$\varepsilon=(3+\sqrt{13})/2$ the fundamental unit of $\Q(\sqrt{13})$.
+\end{observation}
+
+We checked the formula for $w+w^{-1}$ at $t=1/7,1/10,2/9,1/20,1/9,1/16$, and the splitting for all primes below
+$110$ at $t=1/9,1/16$.
+
+\begin{observation}\label{obs:counts}
+Let $N_p$ be the number of $(u,v,w)\in(\F_p^\times)^3$ with $z\Lambda_x(u,v,w)=1$. Then
+\begin{align*}
+(x,z)=(\tfrac1{11},\tfrac19):&\quad N_p=p^2-5p+18+a_T(p)+p\leg{13}p+p\leg{-39}p,\\
+(x,z)=(\tfrac1{18},\tfrac1{16}):&\quad N_p=p^2-5p+18+a_T(p)+p\leg{5}p+p\leg{-2}p.
+\end{align*}
+Here $a_T(p)$ is Sun's unweighted value: $4ax^2-2p$ when $p=ax^2+by^2$ with $(a,b)$ one of the forms of
+discriminant $-312$ (respectively $-520$) selected by Sun's character conditions, and $0$ when $p$ is inert. The
+first formula holds for all primes $5<p<520$ with $p\ne11,13$. The second holds for all $5<p<520$ with
+$p\ne13,17$. At $p=5$ (first) and $p=17$ (second) the formulas fail, and these primes divide the leading
+coefficient of $\Delta$.
+\end{observation}
+
+For the first point, a least-squares fit against all $16$ characters generated by $-1,2,3,13$ (using $91$ primes
+and $33$ unknowns) returns exactly these terms with coefficient $1$. Splitting the count fibre by fibre, the term
+$p(13/p)$ comes from the $I_2$ fibres and $p(-39/p)$ from the smooth fibres. We therefore expect the fibres at the
+CM points to be singular K3 surfaces (Picard number $20$). The transcendental part $T$ would then have CM by
+$\Q(\sqrt{-78})$ at $t=1/9$ and by $\Q(\sqrt{-130})$ at $t=1/16$, matching $\tau=i\sqrt{3/26}$ and $i\sqrt{5/26}$.
+This is confirmed by the Hasse invariant: for $5\le p<140$ (excluding $p\mid 2\cdot3\cdot11$, resp.\ $2\cdot3$),
+$\sum_{n<p}S_n(x)z^n\equiv0\pmod p$ exactly when $p$ is inert or ramified in that field, and among
+$d<700$ only $d=78$ (resp.\ $130$), up to squares, has this splitting pattern. Two algebraic classes would have Frobenius $p\chi_1(p)$ and $p\chi_2(p)$.
+Along the curve the fixed-$x$ crystal would split as the symmetric square of the level-$26$ equation plus the
+$I_2$ line. The weight $Ak+B$ kills $T$ modulo $p$, and $B$ splits between the two algebraic lines.
+
+\section{Frobenius structure}\label{sec:frob}
+
+\subsection{A frame without apparent singularities}
+Work with $x=1/11$ fixed and $Z=z/121$, so that the coefficients $b_n=121^nS_n(1/11)$ are integers. Let
+$a_0,\dots,a_4$ be the coefficients of the operator, so $a_4=\kappa\Delta Q$. At a root of $Q$ every solution $y$
+satisfies $a_3\theta^3y+a_2\theta^2y+a_1\theta y+a_0y=0$. Choose polynomials $b_i$ with $b_i\equiv a_i/a_3\pmod Q$
+and $b_i(0)=0$, and put
+\[
+e_0=\Omega,\quad e_1=\theta\Omega,\quad e_2=\theta^2\Omega,\quad
+e_3=\frac{(\theta^3+b_2\theta^2+b_1\theta+b_0)\Omega}{Z\,Q(Z)}.
+\]
+We checked by exact polynomial division that the connection matrix in this frame has no poles at the roots of $Q$
+or at $Z=0$. Among primes $p<80$ the frame is $p$-integral except for $p\in\{2,3,7,13,37,41\}$.
+
+At $Z=0$ the solutions are $G_0=F$, two solutions $G_1,G_2$ carrying logarithms (a Jordan block of size three) and
+an exponent-one solution $H$. A matrix $\Lambda$ commuting correctly with the monodromy has the form
+$\operatorname{diag}(1,p,p^2)$ on the block, with free entries $\Lambda_{02},\Lambda_{03},\Lambda_{32},\Lambda_{33}$
+and a log-shift $\beta$. With $U$ the matrix of solutions in this frame, put
+$\Phi'(Z)=U(Z)\Lambda U(Z^p)^{-1}$.
+
+In the frame $(\Omega,\theta\Omega,\theta^2\Omega,\theta^3\Omega)$, which is degenerate at $Z=0$ and at the
+apparent singularities, no admissible $\Lambda$ gives $\Phi_{00}\equiv\sum_{k<p}b_kZ^k$, even modulo $p$. In the
+regular frame the situation is different.
+
+\begin{observation}\label{obs:step1}
+For $x=1/11$, $p\in\{17,19,23,31\}$ and $x=1/18$, $p\in\{19,23,37\}$, there is a unique admissible $\Lambda$
+modulo the precision used such that every entry of the first row of $\Phi'$ is a polynomial modulo $p^2$ and
+\[
+\Phi'_{00}(Z)\equiv\sum_{k<p}b_kZ^k+p\,P(Z)\pmod{p^2},\qquad\deg P=6p-1.
+\]
+The first-row entries have degrees at most $6p-1,6p-1,6p-1,7p-1$. In each case $\Lambda_{33}\equiv p$, as the orthogonal pairing
+requires, and at $p=19$ we checked $\Lambda^{\mathsf T}J_0\Lambda\equiv p^2J_0$.
+\end{observation}
+
+The correction $pP$ cannot be removed. Asking for $\Phi'_{00}\equiv\sum_{k<p}b_kZ^k\pmod{p^2}$ would force
+$\Lambda_{33}\equiv0\pmod{p^2}$. In the hypergeometric setting of~\cite{Jha1103} there is no $H$ direction, and the
+analogous correction appears only at $p^3$.
+
+\subsection{Lucas congruences}
+Two congruences underlie Observation~\ref{obs:step1}. We prove them. Let $c(n,i,j)=\binom ni^2\binom nj^2\binom{i+j}i$, so
+$F(x,z)=\sum c(n,i,j)x^{i+j}z^n$, and put
+\[
+G_x(x,z)=\sum_{n,i,j}c(n,i,j)\bigl(2H_{i+j}-3H_i-3H_j+2H_{n-i}+2H_{n-j}\bigr)x^{i+j}z^n,
+\]
+where $H_k$ are the harmonic numbers. This is $\partial_\delta$ at $\delta=0$ of the series obtained by replacing
+$i,j$ by $i+\delta,j+\delta$ in the Gamma-function form of $c$. The boundary terms vanish to order $\delta^2$, so
+$2\log x\,F+G_x$ is the logarithmic solution in the $x$-direction. At $x=1/11$, $G_x(1/11,\cdot)$ is annihilated by
+the fixed-$x$ operator (checked through $Z^{69}$), and the exponent-one solution of Section~\ref{sec:frob} is
+$H=G_x/500$.
+
+\begin{proposition}\label{prop:lucas}
+Let $p$ be prime and $F_p(x,z)=\sum_{n<p}S_n(x)z^n$. Then, coefficientwise modulo $p$,
+\[
+F(x,z)\equiv F_p(x,z)\,F(x^p,z^p),\qquad
+p\,G_x(x,z)\equiv F_p(x,z)\,G_x(x^p,z^p)\quad(\text{coefficients of }z^n,\ n<p^2).
+\]
+Consequently, for $p\nmid2\cdot5\cdot11$, $p\,H(Z)\equiv F_p(Z)H(Z^p)\pmod p$ for the coefficients of $Z^n$ with $n<p^2$.
+\end{proposition}
+
+\begin{proof}
+Write $N=(n,i,j)=N_0+pN_1$ with $N_0\in[0,p)^3$. By Lucas's theorem applied to each binomial factor,
+$c(N)\equiv c(N_0)c(N_1)\pmod p$. If $i_0+j_0\ge p$, or $i_0>n_0$, or $j_0>n_0$, then $c(N_0)\equiv0$. Otherwise each
+of the forms $A\in\{i+j,i,j,n-i,n-j\}$ satisfies $\lfloor A(N)/p\rfloor=A(N_1)$. For $A<p^2$ only the terms $1/(pt)$
+of $H_A$ have a $p$ in the denominator, so $pH_A\equiv H_{\lfloor A/p\rfloor}\pmod p$. Hence, with $L$ the harmonic
+combination above, $p\,c(N)L(N)\equiv c(N_0)c(N_1)L(N_1)\pmod p$ in all cases. Summing over $N$ gives both
+congruences; the first needs only the Lucas step. At $x_0=1/11$ we have $x_0^p\equiv x_0$, and the relevant
+coefficients of $G_x(\cdot,z^p)$ are polynomials in $x$ with $p$-integral coefficients. Dividing by $500$ gives the
+statement for $H$.
+\end{proof}
+
+The second congruence was also checked exactly, as an identity of polynomials in $x$, for $p=5$ ($n<25$) and $p=7$
+($n<40$). Together with Dwork's congruence it explains why only $F_p$ and $H_p$ appear in the first Frobenius row.
+It is the rank-four replacement for the hypergeometric interpolation lemma of~\cite{Jha1103}.
+
+\subsection{Eigenvalues at the CM points}
+The other rows of $\Phi'$ follow from $\theta\Phi'=M'\Phi'-p\Phi'M'(Z^p)$, where $M'$ is the connection matrix. Let
+$Z_0$ be the CM point and $T\equiv I+(Z_0^{p-1}-1)M'(Z_0)\pmod{p^2}$ the transport from $Z_0$ to $Z_0^p$, and put
+$\Psi=\Phi'(Z_0)T$.
+
+\begin{observation}\label{obs:frob}
+In every case of Observation~\ref{obs:step1}, and for $x=1/11$, $p=47$, the characteristic polynomial of $\Psi$
+modulo $p^2$ equals $(X-p\chi_1(p))(X-p\chi_2(p))(X^2-a_T(p)X+p^2)$ (Table~\ref{tab:frob}). At $p=47$ one parameter
+is undetermined by polynomiality, and it is fixed uniquely by this requirement. When $\chi_1(p)=\chi_2(p)$ (five of
+the eight primes), Sun's weight row $w=(B,A,0,0)$ satisfies $w\Psi\equiv p\chi_1(p)\,w\pmod{p^2}$, and the first
+entry of $w\Psi$ equals the truncated sum~\eqref{eq:sun1} or~\eqref{eq:sun2}.
+\end{observation}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+series & $p$ & $(\chi_1,\chi_2)$ & $a_T(p)$ & char.\ poly of $\Psi$ mod $p^2$\\
+\midrule
+1 & 17 & $(-1,+1)$ & $0$ & $X^4$\\
+1 & 19 & $(-1,-1)$ & $-14$ & $X^4+52X^3+171X^2$\\
+1 & 23 & $(-1,+1)$ & $0$ & $X^4$\\
+1 & 31 & $(-1,-1)$ & $0$ & $X^4+62X^3$\\
+1 & 47 & $(+1,-1)$ & $-62$ & $X^4+62X^3$ (one parameter fixed)\\
+2 & 19 & $(+1,+1)$ & $0$ & $X^4-38X^3$\\
+2 & 23 & $(-1,-1)$ & $-6$ & $X^4+52X^3-253X^2$\\
+2 & 37 & $(-1,-1)$ & $0$ & $X^4+74X^3$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Frobenius at the CM points. For series~1, $\chi_1=(\frac{-39}{\cdot})$ and $\chi_2=(\frac{13}{\cdot})$; for
+series~2, $\chi_1=(\frac{-2}{\cdot})$ and $\chi_2=(\frac{5}{\cdot})$. Each computed polynomial equals the prediction.
+At the split primes the alternatives $\Phi'(Z_0)T^{-1}$ and $\Phi'(Z_0)$ give different polynomials.}
+\label{tab:frob}
+\end{table}
+
+\subsection{Hasse--Witt conditions and the degenerate edge}
+The theory of Dwork crystals~\cite{BV3} gives a Frobenius structure modulo $p^2$ once the first two Hasse--Witt
+determinants are units. For $f=1-z\Lambda_x$ the second one fails by exactly one power of $p$ at every $z$ we tried.
+The cause is one edge of the Newton polytope.
+
+\begin{lemma}\label{lem:lucas2}
+Let $N=ap+b$, $K=cp+d$ with $0\le b,d<p$. If $d\le b$ then
+$\binom NK\equiv\binom ac\binom bd\bigl(1+p(aH_b-cH_d-(a-c)H_{b-d})\bigr)\pmod{p^2}$; if $d>b$ then
+$\binom NK\equiv(-1)^{d-b-1}p(a-c)\binom ac\big/\bigl(d\binom{d-1}b\bigr)\pmod{p^2}$.
+\end{lemma}
+\begin{proof}
+Use $(1+x)^p=1+x^p+pg(x)$ with $g\equiv\sum_{k<p}(-1)^{k-1}x^k/k\pmod p$, so that
+$(1+x)^{ap}\equiv(1+x^p)^a+apg(x)(1+x^p)^{a-1}$, and compare coefficients of $x^{cp+d}$.
+\end{proof}
+
+\begin{proposition}\label{prop:edge}
+Let $E$ be the edge of $\Delta$ through $(-1,-1,-1),(-1,-1,0),(-1,-1,1)$, on which $\Lambda_x$ restricts to
+$x^2(1+w)^2/(uvw)$, and let $k(A)=A_{(-1,-1,-1)}-A_{(-1,-1,0)}+A_{(-1,-1,1)}$. For odd $p$ with $x$ a $p$-unit and every
+$z$, the second Hasse--Witt matrix $\mathrm{HW}(2)$ of~\cite{BV3} satisfies $\mathrm{HW}(2)\,k\equiv0\pmod{p^2}$.
+\end{proposition}
+\begin{proof}[Sketch]
+The column relation is $p^{-1}\sum_{\eta^p=-1}\eta^{u_3}Q_u(\eta)$, where $Q_u$ is the coefficient of
+$u^{-p-u_1}v^{-p-u_2}$ in $F^{(2)}=2f^{p-2}f^\sigma-f^{2p-2}$. In the first term the factor $x(1+w^p)$ vanishes at every
+$\eta$. In the second, write $\Lambda_x=(1+u)(1+X/u)(1+v)(1+Y/v)$ with $X=x(1+w)$, $Y=x(1+1/w)$. Each term then
+carries $(1+w)^N$ with $N\ge 2p-2$, and the sum is a trace from $\Q_p(\zeta_p)$ lying in $p^3\Z_p$. The case
+$N=2p-2$ carries an extra factor $p$ by Lucas' theorem.
+\end{proof}
+
+Thus $K=\ker k$ is a Frobenius-stable subcrystal of rank $20$ containing $\omega$ and $\theta\omega$, and the bad
+line has slope at least $2$. Numerically, the elementary divisors of $\mathrm{HW}(2)|_K$ are $\{1,p^{\times19}\}$ exactly
+when $p$ splits in the CM field and $\Delta(z_0)\not\equiv0$. The CM fields are $\Q(\sqrt{-78})$ and $\Q(\sqrt{-130})$.
+The closure of $z\Lambda_x=1$ in the toric variety is smooth except for one $A_1$ point on $E$ (the Hessian determinant
+is $-2z(1-z)x^2$) and the torus singularities over the roots of $\Delta$. We checked the facet orbits through
+explicit factorizations of the face polynomials.
+
+\subsection{The CM congruence}\label{sec:cmcong}
+Observation~\ref{obs:curvecong} splits Sun's congruence into the $I_2$ part~(1) and the CM part~(2). The next lemma
+shows that~(2) has no content beyond Sun's congruence once~(1) is known. Any proof of~(2) must therefore contain a
+proof of the CM character itself.
+
+\begin{lemma}\label{lem:IIexact}
+Let $\mathcal I=(1-t)T_1-tT_0-\frac{t(1+t)}{1+2t}T_x$ and $\mathcal S=\sum_{k<p}(Ak+B)S_k(x)t^k=AT_1+BT_0$.
+With $c_2=-At/(2(1+t+t^2))$, $c_1=B-c_2$ and $\kappa'=A(1+t)(1+2t)/(2(1+t+t^2))$, one has the exact identity
+\[
+c_1T_0+\kappa'\Theta=\mathcal S-\frac{A}{2(1+t+t^2)}\,\mathcal I .
+\]
+Consequently, for $p\nmid 2(1+t+t^2)(1+2t)$:
+\begin{enumerate}
+\item modulo $p$, Observation~\ref{obs:curvecong}(2) is equivalent to $\mathcal S\equiv0\pmod p$
+(by Proposition~\ref{prop:curvemodp});
+\item modulo $p^2$, if Observation~\ref{obs:curvecong}(1) holds at $p$, then Observation~\ref{obs:curvecong}(2)
+holds at $p$ if and only if Conjecture~\ref{conj:rule} holds at $p$ with the constants of
+Observation~\ref{obs:closed}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Substitute $\Theta=T_1+\frac{t}{(1+2t)^2}T_x$. The coefficient of $T_x$ on the left is
+$\kappa't/(1+2t)^2=At(1+t)/(2(1+t+t^2)(1+2t))$, which is its coefficient on the right. The coefficient of $T_1$ on the
+right is $A-A(1-t)/(2(1+t+t^2))=A(1+3t+2t^2)/(2(1+t+t^2))=\kappa'$. The coefficient of $T_0$ on the right is
+$B+At/(2(1+t+t^2))=B-c_2=c_1$. For~(2), Observation~\ref{obs:curvecong}(1) gives
+$-\frac{A}{2(1+t+t^2)}\mathcal I\equiv c_2\,p\,(1+4t)^{(p-1)/2}\equiv p\,c_2\leg{1+4t}p\pmod{p^2}$, because
+$(1+4t)^{(p-1)/2}\equiv\leg{1+4t}p\pmod p$ and the term already carries a factor $p$.
+\end{proof}
+
+At the inert primes the mod-$p$ statement is automatic.
+
+\begin{observation}\label{obs:inertzero}
+At $(x,t)=(1/11,1/9)$ and $17\le p<110$ ($p\ne37,41$), the three truncations $T_0,T_1,T_x$ all vanish modulo $p$
+exactly when $\leg{-78}p=-1$. When $\leg{-78}p=1$ none of them vanishes. The truncation of the exponent-one solution $G_x$ of
+Proposition~\ref{prop:lucas} is a unit at every one of these primes.
+\end{observation}
+
+So the mod-$p$ form of~(2) at split primes, $(A\theta+B)T_0\equiv0\pmod p$, is the first genuinely CM input. It
+says that $\theta T_0/T_0\equiv-B/A\pmod p$. By Dwork's congruence $T_0(z)\equiv F(z)/F(z^p)\pmod p$, this is the
+statement that the logarithmic derivative of the unit-root period at the CM fibre equals the complex value
+$\delta_{\mathrm{CM}}=-B/A$. For elliptic curves this is Katz's comparison of the unit-root and CM splittings. For
+the fixed-$x$ crystal it would follow from the same comparison on the symmetric-square part, once that part is
+identified (step~2 below).
+
+Modulo $p^2$ the Frobenius data give a sharper reduction. Write $\Psi=\Phi'(Z_0)T$ as in
+Section~\ref{sec:frob}, and let $\lambda_\chi$ be the CM eigenclass of Observation~\ref{obs:split}. Its coordinate
+on $e_0$ in the regular frame is a rational number $\ell$; at $t=1/9$,
+$\ell=304076370836978768597534844/15572004219021688976239559\approx19.527$.
+
+\begin{proposition}\label{prop:IIreduce}
+Fix a prime $p$ and assume three things:
+\begin{enumerate}
+\item Observation~\ref{obs:step1} holds at $p$;
+\item $\lambda_\chi$ and the $I_2$ class are eigenvectors of $\Psi$ with eigenvalues $p\chi_{\mathrm{CM}}(p)$ and
+$p\leg{1+4t}p$;
+\item Observation~\ref{obs:curvecong}(1) holds at $p$.
+\end{enumerate}
+Define the Frobenius correction $\mathrm{Corr}_p=(\mathcal S-(w\Psi)_0)/p\bmod p$, where $w=(B,A,0,0)$. It lies in
+$\F_p$, since $\mathcal S\equiv(w\Psi)_0\pmod p$. Then Observation~\ref{obs:curvecong}(2) holds at $p$ if and only if
+\[
+\mathrm{Corr}_p\equiv(c_1-\ell)\Bigl(\chi_{\mathrm{CM}}(p)-\leg{1+4t}p\Bigr)\pmod p .
+\]
+\end{proposition}
+
+\begin{proof}
+The two eigenclasses sum to $w$, so the $e_0$-coordinate of the $I_2$ class is $B-\ell$. Assumption~(2) gives
+$(w\Psi)_0\equiv p\bigl(\ell\chi_{\mathrm{CM}}(p)+(B-\ell)\chi_2(p)\bigr)\pmod{p^2}$, with
+$\chi_2=\leg{1+4t}{\cdot}$. Hence $\mathcal S\equiv p\bigl(c_1\chi_{\mathrm{CM}}+c_2\chi_2\bigr)$ if and only if
+$\mathrm{Corr}_p\equiv(c_1-\ell)\chi_{\mathrm{CM}}+(c_2-B+\ell)\chi_2=(c_1-\ell)(\chi_{\mathrm{CM}}-\chi_2)$, because
+$c_1+c_2=B$. Lemma~\ref{lem:IIexact}(2) and assumption~(3) finish the proof.
+\end{proof}
+
+\begin{observation}\label{obs:corr}
+At $t=1/9$ the criterion of Proposition~\ref{prop:IIreduce} holds for $p=17,19,23,31,47,53$, the primes at which
+$\Psi$ was computed. At the primes with $\chi_{\mathrm{CM}}(p)\ne\chi_2(p)$ the values are $\mathrm{Corr}_p=11,17,21,15$
+for $p=17,23,47,53$. The prime $53$ was computed after the criterion was formulated. There polynomiality fixes
+$\Lambda$ uniquely, the two classes are eigenvectors with eigenvalues $p\leg{13}{53}=p$ and
+$p\leg{-39}{53}=-p$, and the predicted value $(c_1-\ell)(-2)\equiv15\pmod{53}$ is attained. At $p=19$ and $31$ both sides vanish. For the second series every computed prime has
+$\chi_{\mathrm{CM}}(p)=\chi_2(p)$, and both sides vanish.
+\end{observation}
+
+Because $c_1-\ell\ne0$, the correction coming from $pP(Z)$ in Observation~\ref{obs:step1} is not optional: it is
+exactly what turns the projection constant $\ell$ of the eigenclass into the arithmetic constant $c_1=35/26$. So
+part~(2) comes down to one formula. The value $P(Z_0)$, together with the $pH$ terms in the first column of $\Psi$,
+must equal $(c_1-\ell)(\chi_{\mathrm{CM}}-\chi_2)$. In~\cite{Jha1103} the analogous correction sits at $p^3$ and is
+an Eisenstein value. Here it sits at $p^2$, involves only characters, and the second character is the one that the
+curve identity~(1) produces through $(1+4t)^{(p-1)/2}$. This suggests computing $P(Z_0)$ from Proposition~\ref{prop:lucas}
+and the $H$ line, rather than from the CM structure.
+
+\begin{observation}[shape of the correction]\label{obs:Pshape}
+Let $F_p(Z)=\sum_{k<p}b_kZ^k$ and $H_p(Z)=\sum_{k<p}h_kZ^k\bmod p$, the truncations of $F$ and of the exponent-one
+solution $H=G_x/500$. For $x=1/11$ and $p=17,19,23,31,47,53$ there is a polynomial $R_p(W)$ of degree $5$ and
+constants $\alpha_p,\beta_p\in\F_p$ with
+\[
+P(Z)\equiv R_p(Z^p)\bigl(\alpha_pF_p(Z)+\beta_pH_p(Z)\bigr)\pmod p .
+\]
+We fitted $P$ against $\{\theta^kF_p(Z)\,Z^{pm},\ \theta^kH_p(Z)\,Z^{pm}:0\le k\le3,\ 0\le m\le5\}$. That is $48$
+unknowns against $6p$ coefficients. The system is consistent and has a unique solution. Only $k=0$ occurs, and the
+$F_p$ and $H_p$ parts carry the same polynomial in $Z^p$. The ratio $\alpha_p/\beta_p$ is $12,12,10,29,26,34$ for $p=17,19,23,31,47,53$. This is exactly $\Lambda_{03}/p\bmod p$ at all
+six primes. Hence
+\[
+P(Z)\equiv\beta_pR_p(Z^p)\Bigl(\frac{\Lambda_{03}}p\,F_p(Z)+H_p(Z)\Bigr)\pmod p .
+\]
+The bracket is the truncation of $p^{-1}(\Lambda_{03}F+pH)$, which is the column of $U\Lambda$ belonging to $H$. So the
+correction to the first Frobenius entry is the truncated Frobenius image of the exponent-one solution, times a
+function of $Z^p$. The polynomials $\beta_pR_p$ do not lie in the span of one, two or three of
+$1,W,W^2,Q,WQ,b_i,Wb_i$, and their coefficients are not rationals of small height.
+\end{observation}
+
+So, modulo $p^2$, the first Frobenius row depends on $Z$ only through the two truncations $F_p,H_p$ and through
+functions of $Z^p$. This is the shape that the theory of Dwork crystals predicts for a Hasse--Witt-type
+congruence. At $Z_0$ one has $Z_0^p\equiv Z_0\pmod p$, so $P(Z_0)$ and hence $\mathrm{Corr}_p$ reduce to the four values
+$T_0$, $\theta T_0$, $H_p(Z_0)$, $\theta H_p(Z_0)$ and the constants $R_p(Z_0),\alpha_p,\beta_p$. At inert primes the
+first two vanish (Observation~\ref{obs:inertzero}), so there $\mathrm{Corr}_p$ is carried by the $H$ line alone. Since
+$\alpha_p/\beta_p=\Lambda_{03}/p$, the remaining task for~(2) is to identify $\beta_pR_p$ and the entry $\Lambda_{03}$.
+
+\begin{observation}[the whole first row]\label{obs:rowshape}
+Put $\eta_p=\frac{\Lambda_{03}}pF_p+H_p$, the truncation of $p^{-1}(\Lambda_{03}F+pH)$, and let $G_{1,p}$ be the
+truncation of the solution $G_1$ that carries one logarithm. For $p=17,19,23,31,47,53$ there are polynomials
+$R_0,\dots,R_3$ of degree at most $6$ such that, modulo $p^2$,
+\[
+\Phi'_{00}\equiv F_p+pR_0(Z^p)\eta_p,\qquad
+\Phi'_{01}\equiv p\Bigl(G_{1,p}+\frac{\Lambda_{01}}pF_p\Bigr)+pR_1(Z^p)\eta_p,\qquad
+\Phi'_{0j}\equiv pR_j(Z^p)\eta_p\quad(j=2,3).
+\]
+Each entry was fitted against $\{F_p,H_p,G_{1,p},G_{2,p}\}$ times $Z^{pm}$, $m\le7$. Every system is
+overdetermined, consistent and uniquely solvable. $G_{2,p}$ never occurs, $G_{1,p}$ occurs only in $\Phi'_{01}$
+with coefficient $1$, and the $F_p$ coefficient there is offset by exactly $\Lambda_{01}/p$.
+\end{observation}
+
+So, modulo $p^2$, the first Frobenius row is the truncation of the first row of $U\Lambda$ plus a rank-one term
+$p\,\eta_p(Z)R(Z^p)$. Substituting this into $\Phi'(Z)U(Z^p)=U(Z)\Lambda$ at the column of $F$ gives a statement in
+which $\Lambda$ no longer appears except through $\eta_p$. We tested it directly on the power series.
+
+The column of $F$ in $\Phi'(Z)U(Z^p)=U(Z)\Lambda$ leads to a statement about $F$ alone, and that statement can be
+proved. Put $\theta_z=z\partial_z$, $\theta_x=x\partial_x$, and define the bottom-digit sums
+\begin{align*}
+A_p(x,z)&=\sum_{n<p}\sum_{i,j\le n}c(n,i,j)\bigl(4H_n-2H_{n-i}-2H_{n-j}\bigr)x^{i+j}z^n,\\
+B_p(x,z)&=\frac12\sum_{n<p}\sum_{i,j\le n}c(n,i,j)\bigl(2H_{i+j}-3H_i-3H_j+2H_{n-i}+2H_{n-j}\bigr)x^{i+j}z^n .
+\end{align*}
+These are $p$-integral: a term with $i+j\ge p$ has $p\mid\binom{i+j}i$. Modulo $p$, $A_p$ is the truncation of the
+logarithmic solution $\partial_\varepsilon|_{\varepsilon=0}$ obtained by $n\mapsto n+\varepsilon$, and $B_p$ is half the
+truncation of $G_x$ in Proposition~\ref{prop:lucas}.
+
+\begin{proposition}[second-order Lucas congruence]\label{prop:lucas2nd}
+For every prime $p\ge5$, coefficientwise for $z^n$ with $n<p^2$,
+\[
+F(x,z)\equiv F_p(x,z)\,F(x^p,z^p)+p\Bigl[A_p(x,z)\,(\theta_zF)(x^p,z^p)+B_p(x,z)\,(\theta_xF)(x^p,z^p)\Bigr]\pmod{p^2}
+\]
+as an identity in $\Z_{(p)}[x][[z]]$.
+\end{proposition}
+
+\begin{proof}
+Every triple $N=(n,i,j)$ with $n<p^2$ has a unique decomposition $N=N_0+pN_1$ with $N_0=(n_0,i_0,j_0)\in[0,p)^3$.
+The right side is $\sum_{N_0,N_1}c(N_0)c(N_1)\bigl(1+p\,\Lambda(N_0,N_1)\bigr)x^{s_0+ps_1}z^{n_0+pn_1}$, where
+$s=i+j$, $c(N_0)=0$ unless $i_0,j_0\le n_0$, and $\Lambda=n_1\alpha(N_0)+s_1\bar\beta(N_0)$, with $\alpha$ and
+$\bar\beta$ the harmonic weights of $A_p$ and $B_p$. The monomial is that of $c(N)$, so it suffices to compare the
+contributions to each $(s,n)$. Put $\beta(i_0,j_0)=-3H_{i_0}+2H_{n_0-i_0}+H_{s_0}$, so that
+$\bar\beta=\frac12(\beta(i_0,j_0)+\beta(j_0,i_0))$.
+
+\emph{No carry} ($i_0,j_0\le n_0$, $s_0<p$). Lemma~\ref{lem:lucas2} applied to $\binom ni$, $\binom nj$ and
+$\binom{s}{i}$ gives $c(N)\equiv c(N_0)c(N_1)\bigl(1+p(n_1\alpha+i_1\beta(i_0,j_0)+j_1\beta(j_0,i_0))\bigr)$. The difference
+from $1+p\Lambda$ is $\frac p2(i_1-j_1)\bigl(\beta(i_0,j_0)-\beta(j_0,i_0)\bigr)c(N_0)c(N_1)$. Swapping $i_0\leftrightarrow j_0$
+with $N_1$ fixed preserves $(s,n)$ and $c(N_0)$ and changes the sign of this difference. So the differences cancel
+in each coefficient.
+
+\emph{Carry in $n$} ($i_0>n_0$ or $j_0>n_0$). By the second case of Lemma~\ref{lem:lucas2}, $p\mid\binom ni$ or
+$p\mid\binom nj$, and the factor occurs squared, so $c(N)\equiv0\pmod{p^2}$. The right side has $c(N_0)=0$.
+
+\emph{Carry in $s$} ($i_0,j_0\le n_0$, $s_0=p+r\ge p$). Then $r<i_0$, and Lemma~\ref{lem:lucas2} with $a=1$, $c=0$
+gives $\binom{s_0}{i_0}\equiv p\varepsilon/(i_0\binom{i_0-1}r)$ with a sign $\varepsilon$. Since $c(N_0)\equiv0\pmod p$,
+only the part of $p\Lambda$ with a pole survives. That part is $s_1\,pH_{s_0}\equiv s_1\pmod p$. So the
+right side is $\equiv(1+s_1)\binom{s_1}{i_1}\binom{s_0}{i_0}Q$, where $Q$ collects the factors $\binom{n_0}{i_0}^2\cdots\binom{n_1}{j_1}^2$.
+On the left, $s=(s_1+1)p+r$, and Lemma~\ref{lem:lucas2} with $a=s_1+1$, $c=i_1$, $b=r$, $d=i_0$ gives
+$\binom si\equiv p\varepsilon(s_1+1-i_1)\binom{s_1+1}{i_1}/(i_0\binom{i_0-1}r)$. The other factors agree with $Q$
+modulo $p$. The identity $(s_1+1-i_1)\binom{s_1+1}{i_1}=(s_1+1)\binom{s_1}{i_1}$ finishes this case.
+\end{proof}
+
+We also checked the proposition exactly, as an identity of polynomials in $x$, for $p=5,7,11,13,17$.
+
+\begin{corollary}\label{cor:lucas2nd}
+Let $x_0=1/11$, $Z=z/121$, $F(Z)=F(x_0,121Z)$, and let $q_p(a)=(a^{p-1}-1)/p$. Then, for the coefficients of $Z^n$ with $n<p^2$,
+\[
+\frac{F(Z)-F_p(Z)F(Z^p)}p\equiv A_p(Z)(\theta F)(Z^p)+250\,H_p(Z)(\theta_xF)(Z^p)
++q_p(11)\,F_p(Z)\bigl((2\theta-\theta_x)F\bigr)(Z^p)\pmod p .
+\]
+\end{corollary}
+
+\begin{proof}
+Put $x=x_0$ and $z=121Z$ in Proposition~\ref{prop:lucas2nd}. Then $x_0^p=x_0(1+pq_p(1/11))$ with
+$q_p(1/11)\equiv-q_p(11)$, and $121^p=121(1+pq_p(121))$ with $q_p(121)\equiv2q_p(11)\pmod p$. Expanding
+$F(x_0^p,121^pZ^p)$ to first order gives the last term. Finally $B_p=\frac12G_{x,p}=250H_p$.
+\end{proof}
+
+The corollary was confirmed against the power series for $p=17,19$. The solution $G_1$ used in the Frobenius
+computation is $A+\frac{875}{3}H$, which explains the extra $\theta F$ in the $H_p$ term found by fitting at
+$p=17,19,23,29$. This proves the $F$-column relation behind Observation~\ref{obs:rowshape}. The same digit argument
+should give the columns of $G_1$, $G_2$ and $H$, and with them $R(W)$ through $U(W)^{-1}$.
+
+\subsection{The two-variable Frobenius row}
+Proposition~\ref{prop:lucas2nd} concerns the column of $F$. The logarithmic solutions in the two directions give two
+more columns. Put
+\[
+\mathcal A(x,z)=\sum_{n,i,j}c(n,i,j)\,\alpha(n,i,j)\,x^{i+j}z^n,\qquad
+\mathcal G(x,z)=\sum_{n,i,j}c(n,i,j)\,\gamma(n,i,j)\,x^{i+j}z^n,
+\]
+with $\alpha=4H_n-2H_{n-i}-2H_{n-j}$ and $\gamma=2H_{i+j}-3H_i-3H_j+2H_{n-i}+2H_{n-j}$. Then $\log z\,F+\mathcal A$ and
+$2\log x\,F+\mathcal G$ are the solutions obtained by $n\mapsto n+\varepsilon$ and by $(i,j)\mapsto(i+\delta,j+\delta)$.
+The boundary terms with $i>n$ or $j>n$ enter squared, so they do not contribute at first order. Note that
+$A_p$ and $2B_p$ are the truncations of $\mathcal A$ and $\mathcal G$ below $z^p$.
+
+\begin{proposition}\label{prop:lucascols}
+Let $\mathcal L_p=F_p(x,z)+pA_p(x,z)\,\theta_W+pB_p(x,z)\,\theta_X$, acting on functions of $(X,W)$ followed by
+$X=x^p$, $W=z^p$. Then, coefficientwise for $z^n$ with $n<p^2$,
+\[
+F\equiv\mathcal L_pF,\qquad
+p\,\mathcal A\equiv\mathcal L_p\mathcal A+pA_p\,F(x^p,z^p),\qquad
+p\,\mathcal G\equiv\mathcal L_p\mathcal G+2pB_p\,F(x^p,z^p)\pmod{p^2}.
+\]
+Equivalently, with $Y_{\varepsilon,\delta}=x^{2\delta}z^\varepsilon F_{\varepsilon,\delta}$ the deformed series,
+$Y_{p\varepsilon,p\delta}\equiv\mathcal L_pY_{\varepsilon,\delta}\pmod{p^2}$ to first order in $\varepsilon$ and $\delta$.
+\end{proposition}
+
+\begin{proof}
+The first congruence is Proposition~\ref{prop:lucas2nd}. For $m=m_0+pm_1$ with $0\le m_0<p$ we use
+\begin{equation}\label{eq:pH}
+pH_m\equiv H_{m_1}+pH_{m_0}\pmod{p^2}.
+\end{equation}
+The multiples of $p$ up to $m$ contribute $H_{m_1}/p$. A full block contributes
+$\sum_{r=1}^{p-1}1/(ap+r)\equiv H_{p-1}-apH^{(2)}_{p-1}\equiv0\pmod p$, and the last partial block contributes
+$\equiv H_{m_0}$. We now compare the coefficients of $\varepsilon$ term by term, with $N=N_0+pN_1$ as in the proof
+of Proposition~\ref{prop:lucas2nd}.
+
+\emph{No carry.} For $i\le n$, $\binom{n+p\varepsilon}{i}=\binom ni\bigl(1+p\varepsilon(H_n-H_{n-i})\bigr)+O(\varepsilon^2)$, and
+by~\eqref{eq:pH} $p(H_n-H_{n-i})\equiv(H_{n_1}-H_{n_1-i_1})+p(H_{n_0}-H_{n_0-i_0})$. The first part is the
+$\varepsilon$-coefficient of $\binom{n_1+\varepsilon}{i_1}/\binom{n_1}{i_1}$, and the second gives $p\alpha(N_0)\varepsilon$.
+Multiplied by $\binom ni\equiv\binom{n_0}{i_0}\binom{n_1}{i_1}(1+p\Lambda)$, this is the $\varepsilon$-coefficient
+of $c(N_0)c_\varepsilon(N_1)\bigl(1+p(n_1+\varepsilon)\alpha(N_0)+ps_1\bar\beta(N_0)\bigr)$ modulo $p^2$. The
+asymmetric part cancels under $i_0\leftrightarrow j_0$ as before.
+
+\emph{Carry in $n$.} Both sides vanish modulo $p^2$, as before.
+
+\emph{Carry in $s$.} Here $\varepsilon$ does not enter $\binom si$, and $\binom si\equiv0\pmod p$. Only the values
+modulo $p$ of the other factors matter, and they agree.
+
+For $\delta$ the factors $\binom n{i+p\delta}$, $\binom n{j+p\delta}$ are treated the same way. The new feature is
+$\binom{s+2p\delta}{i+p\delta}$ in the carry-in-$s$ case, $s=(s_1+1)p+r$. Its $\delta$-coefficient is
+$p(2H_s-H_i-H_j)\equiv2H_{s_1+1}-H_{i_1}-H_{j_1}\pmod p$. On the right side, the pole of $H_{s_0}$ turns
+$p(s_1+2\delta)\bar\beta(N_0)$ into $s_1+2\delta$ modulo $p$. Together with $\binom{s_1+2\delta}{i_1+\delta}$ this gives
+the relative $\delta$-coefficient $2H_{s_1}+\frac2{s_1+1}-H_{i_1}-H_{j_1}=2H_{s_1+1}-H_{i_1}-H_{j_1}$. The boundary
+terms with $i>n$ or $j>n$ enter squared and are $O(\varepsilon^2,\delta^2)$. We also checked all three
+congruences exactly as polynomial identities in $x$ for $p=5,7,11$.
+\end{proof}
+
+\begin{remark}\label{rem:secondorder}
+At second order the boundary terms enter with denominators $p^2$. They occur only through
+$1/\Gamma(1+n-i+\varepsilon-\delta)$, hence only in the direction $(\varepsilon-\delta)^2$. With the rational normalisation
+$\Gamma(1+u+m)/\Gamma(1+u)$, the termwise congruence holds modulo $p^2$ for every functional
+$a[\varepsilon^2]+b[\varepsilon\delta]+c[\delta^2]$ with $a-2b+c=0$ (checked for $p=5,7$). It fails, with valuation
+$-2$, in the remaining direction. None of these functionals gives the quadratic logarithmic solution of the fixed-$x$
+operator. At $x=1/11$ the residuals of $[\varepsilon^2],[\varepsilon\delta],[\delta^2]$ are linearly independent on
+$Z^1,\dots,Z^{12}$, because the deformation solves the larger GKZ system. So the quadratic column needs a different
+argument, for instance the orthogonality $\Phi^{\mathsf T}J\Phi=p^2J^\sigma$ as in the proof of~\cite[Prop.~2.2]{Jha1103}.
+\end{remark}
+
+\subsection{Proof of the $I_2$ part}
+Proposition~\ref{prop:lucascols} proves Observation~\ref{obs:curvecong}(1). Let $\beta=x+(1-x)\theta_x-(1-3x)\theta_z$,
+so that $\beta(c\,x^sz^k)=b\,c\,x^sz^k$ with the weight $b$ of Proposition~\ref{prop:curvemodp2}. On the curve
+$\beta F=0$; this is the curve identity $\sum_kN_kt^k=0$. In the notation of
+Propositions~\ref{prop:curvemodp2} and~\ref{obs:exactlog}, the following hold on the curve:
+\begin{itemize}
+\item $\beta F_p=pA'$;
+\item $\beta A_p\equiv B_k$ and $\beta B_p\equiv B_i+B_c\pmod p$, where the carry terms come from the poles of $H_{i+j}$
+with $i+j\ge p$;
+\item $Q^\infty=\beta Y_1$ and $P^\infty=\frac12\beta Y_x$, where $Y_1=\mathcal A+F\log z$ and $Y_x=\mathcal G+2F\log x$.
+\end{itemize}
+Put $Q=B_k-(1-3x)F_p$ and $P=B_i+B_c+(1-x)F_p$.
+
+\begin{theorem}\label{thm:I}
+For every prime $p\ge5$ and every $t\in\Z_p$ with $1+2t\in\Z_p^\times$, Observation~\ref{obs:curvecong}(1) holds:
+\[
+(1-t)T_1-tT_0-\frac{t(1+t)}{1+2t}T_x\equiv-p\,t\,(1+4t)^{\frac{p-1}2}\pmod{p^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Apply $\beta$ to the three congruences of Proposition~\ref{prop:lucascols} and restrict to the curve. For a bottom
+factor $f$ and a top factor $g^\sigma$, $\beta(fg^\sigma)=(\beta f)g^\sigma+pf\bigl((1-x)\theta_X-(1-3x)\theta_W\bigr)g\,{}^\sigma$,
+since $\theta_z$ and $\theta_x$ act on functions of $W=z^p$, $X=x^p$ as $p\theta_W$, $p\theta_X$. All terms are
+divisible by $p$ on the curve, and dividing by $p$ gives, modulo $p$,
+\[
+\mathfrak D F^\sigma\equiv0,\qquad
+\mathfrak D\mathcal A^\sigma+QF^\sigma\equiv Q^\infty,\qquad
+\mathfrak D(\tfrac12\mathcal G)^\sigma+PF^\sigma\equiv P^\infty,
+\qquad\mathfrak D=A'+Q\,\theta_W+P\,\theta_X .
+\]
+In vector form, $(A',Q,P)\,W^\sigma\equiv(0,Q^\infty,P^\infty)$. Here $W$ is the $3\times3$ matrix with rows
+$(F,\theta F,\theta_xF)$, $(\mathcal A,\theta\mathcal A+F,\theta_x\mathcal A)$ and
+$(\frac12\mathcal G,\frac12\theta\mathcal G,\frac12\theta_x\mathcal G+F)$ on the curve, where $\theta=\theta_z$.
+At $t=0$ it is the identity matrix, so $W^\sigma$ is invertible over $\F_p[[t]]$. Hence $(A',Q,P)$ is unique.
+
+On the other hand, the curve operator is $\mathcal L=(1-t)\theta_z-(1+t)\theta_x-t$, because
+$t(1+t)/((1+2t)x)=1+t$. By Proposition~\ref{obs:exactlog}, $\mathcal LF=0$, $\mathcal LY_1=(1+2t)/\sqrt{1+4t}$ and
+$\mathcal L(\frac12Y_x)=-(1+2t)/\sqrt{1+4t}$. The point $(x^p,t^p)$ lies on the curve modulo $p$. So
+$\mu\,\mathcal L^\sigma$, with $T=t^p$ and
+\[
+\mu=-\frac{(1+4t)^{(p-1)/2}}{1+2T}\equiv-(1-2x)(1-4x^2)^{\frac{p-1}2}\pmod p ,
+\]
+satisfies the same three congruences. Indeed $(1+4T)^{1/2}\equiv(1+4t)^{p/2}$, $Q^\infty=-(1+4t)^{-1/2}$,
+$P^\infty=(1+4t)^{-1/2}$, and $1+2T\equiv(1+2t)^p$. By uniqueness,
+$(A',Q,P)\equiv\bigl(-\mu T,\ \mu(1-T),\ -\mu(1+T)\bigr)$. The last two components are the two identities of
+Proposition~\ref{prop:curvemodp2}, which then gives the theorem. The first component is the value
+$A'\equiv xt^{p-1}(1-4x^2)^{(p-1)/2}$ found in that proof.
+\end{proof}
+
+So the $I_2$ part of the two-character rule is proved, and Observation~\ref{obs:trunclemma} becomes a corollary,
+$\mathfrak D=\mu\mathcal L^\sigma$. The CM part~(2) remains conditional on Proposition~\ref{prop:IIcond}. By
+Lemma~\ref{lem:IIexact}, Sun's two-character congruence is equivalent to~(2).
+
+So, in the frame $(\omega,\theta_z\omega,\theta_x\omega,\dots)$ of the two-variable crystal with the lift
+$(x,z)\mapsto(x^p,z^p)$, the first Frobenius row is
+\begin{equation}\label{eq:row2var}
+(F_p,\ pA_p,\ pB_p,\ 0,\dots)\pmod{p^2}
+\end{equation}
+on the span of $F,\mathcal A,\mathcal G$. This is exactly the hypergeometric shape $(P_p,pG_1,\dots)$
+of~\cite{Jha1103}. The correction $pP$ of Observation~\ref{obs:step1} is not intrinsic. It appears only after
+transporting from $x^p$ back to $x$ and rewriting $\theta_x\omega$ in the fixed-$x$ frame. That is why
+$H_p$, the truncation of $\mathcal G$, enters $P$ and why $q_p(11)$ appears in Corollary~\ref{cor:lucas2nd}.
+
+This also explains the form of~(2). The CM class is $\lambda_\chi=c_1\omega+\kappa'\nabla_t\omega$, and along the
+curve $\nabla_t=\theta_z+\frac{t}{(1+2t)^2}\partial_x$ (with $z=t$). In the two-variable frame it is the row
+$v=(c_1,\kappa',\kappa'\tfrac{t}{x(1+2t)^2},0,\dots)$. By~\eqref{eq:row2var}, and since the $\theta$-rows are
+$\theta$-derivatives of the first row up to terms divisible by $p^2$ in the first column, one gets
+\[
+(v\Phi)_0\equiv c_1F_p+\kappa'\Bigl(\theta_zF_p+\frac t{(1+2t)^2}\partial_xF_p\Bigr)=c_1T_0+\kappa'\Theta\pmod{p^2}.
+\]
+The right side is the left side of Observation~\ref{obs:curvecong}(2). This is why that congruence uses the
+truncation at fixed $(x,z)$ rather than the $t$-truncation of $G$: the relevant lift is $(x,z)\mapsto(x^p,z^p)$, which
+moves the CM point off the curve.
+
+\begin{proposition}[conditional proof of~(2)]\label{prop:IIcond}
+Let $(x_0,t_0)$ be one of the CM points and $p$ a prime of good reduction. Assume:
+\begin{enumerate}
+\item \eqref{eq:row2var} holds as the first row of an overconvergent Frobenius matrix $\Phi$ of the two-variable
+crystal, and the columns other than the first are divisible by $p$;
+\item $\lambda_\chi$ is an eigenvector of the crystalline Frobenius of the fibre with eigenvalue
+$p\chi_{\mathrm{CM}}(p)$.
+\end{enumerate}
+Then Observation~\ref{obs:curvecong}(2) holds at $p$.
+\end{proposition}
+
+\begin{proof}
+Let $T$ be the Taylor transport from $(x_0^p,t_0^p)$ to $(x_0,t_0)$. Both points lie in one residue disc, and
+both displacements $\log(x_0^p/x_0)$ and $\log(t_0^p/t_0)$ are divisible by $p$. As in~\cite[Prop.~3.4]{Jha1103},
+assumption~(2) reads $v\Phi T=p\chi_{\mathrm{CM}}(p)v$. Take the first component. The entries $T_{k0}$ with
+$k\ne0$ are divisible by $p$, and so are the components $(v\Phi)_k$ with $k\ne0$, by~(1). Moreover
+$T_{00}\equiv1\pmod{p^2}$, because the first row of the connection matrix is $(0,1,0,\dots)$ in the $\theta_z$
+direction and $(0,0,1,\dots)$ in the $\theta_x$ direction. Hence $(v\Phi)_0\equiv p\chi_{\mathrm{CM}}(p)c_1\pmod{p^2}$,
+and the display above gives~(2).
+\end{proof}
+
+The fixed-$x$ Frobenius matrices of Section~\ref{sec:frob} give an independent test of~\eqref{eq:row2var}. They were
+fitted using all four solutions, including the second logarithmic one. Passing from the lift $(x,z)\mapsto(x^p,z^p)$
+to the fixed-$x$ lift $Z\mapsto Z^p$ needs two transports. One goes from $x_0^p$ to $x_0$, giving
+$p\,q_p(x_0)F_p$ in the $\theta_x$ slot. The other comes from the scaling $z=121Z$, giving $p\,q_p(121)F_p$ in the
+$\theta_z$ slot. With $q_p(1/11)\equiv-q_p(11)$, $q_p(121)\equiv2q_p(11)$, $B_p=250H_p$ and $G_1=\mathcal A+\frac{875}3H$,
+the row~\eqref{eq:row2var} predicts
+\[
+\frac{\Lambda_{03}}p\equiv-\frac{q_p(11)}{250},\qquad
+\frac{\Lambda_{01}}p\equiv\Bigl(2-\frac{875}{3\cdot250}\Bigr)q_p(11)=\frac56\,q_p(11)\pmod p,
+\]
+and $\eta_p=\frac1{250}\bigl(B_p-q_p(11)F_p\bigr)$.
+
+\begin{observation}\label{obs:lambdaconst}
+For $p=17,19,23,31,47,53$, the entries of $\Lambda$ found by polynomiality satisfy
+$\Lambda_{03}/p\equiv-q_p(11)/250$ and $\Lambda_{01}/p\equiv\frac56q_p(11)\pmod p$. Among all $a=n/d$ with
+$|n|\le60$, $d\le1000$, the values $a=-1/250$ and $a=5/6$ are the only ones with $\Lambda_{03}/p\equiv a\,q_p(\ell)$,
+resp.\ $\Lambda_{01}/p\equiv a\,q_p(\ell)$, at all six primes, for $\ell\in\{2,3,5,11,13\}$.
+\end{observation}
+
+So the constants of Observation~\ref{obs:Pshape} are Fermat quotients, exactly as~\eqref{eq:row2var} predicts. The
+polynomials $R_j$ should be the coefficients of $\theta_x\omega$ in the regular fixed-$x$ frame, times $250$. We have
+not checked this, because the regular frame has coefficients of very large height.
+
+Assumption~(1) is the two-variable analogue of~\cite[Prop.~2.2]{Jha1103}. Proposition~\ref{prop:lucascols} proves
+its content on the three solutions $F,\mathcal A,\mathcal G$. What remains is the overconvergence, via the theory of
+Dwork crystals~\cite{BV1,BV3}, and the vanishing modulo $p^2$ on the other solutions. Assumption~(2) is the CM
+input, and the numerical eigenvector tests of Observation~\ref{obs:split} support it. Neither assumption involves
+the second character. Together with Lemma~\ref{lem:IIexact}, Proposition~\ref{prop:curvemodp2} and
+Observation~\ref{obs:trunclemma}, this gives the full two-character rule.
+
+\subsection{The quadratic column}
+The missing column of assumption~(1) is forced by duality. Let $V$ be the rank-four local system of the two-variable
+family near the point of maximal unipotent monodromy $(x,z)=(0,0)$. Its solutions are
+$y_0=F$, $y_1=Y_1$, $y_2=\frac12Y_x$, and a quadratic logarithmic solution $y_3$. Let $J$ be the pairing on the frame
+and $J_0$ the constant pairing on solutions, so that $U^{\mathsf T}JU=J_0$ for the period matrix $U$. Griffiths
+transversality and the shape of the monodromy give
+\[
+J=\begin{pmatrix}0&0&j\\0&B&b\\j&b^{\mathsf T}&c\end{pmatrix},\qquad
+J_0=\begin{pmatrix}0&0&a\\0&M&m\\a&m^{\mathsf T}&n\end{pmatrix}
+\]
+in block form $1+2+1$, with $j,a\ne0$. Choose the fourth frame vector $e_3$, by adding multiples of
+$\omega,\theta_z\omega,\theta_x\omega$, so that $b=0$ and $c=0$. The frame is then \emph{adapted}.
+
+\begin{proposition}\label{prop:quadcol}
+Assume the following standard properties of crystalline Frobenius for the lift $\sigma:(x,z)\mapsto(x^p,z^p)$:
+\begin{enumerate}
+\item[(A)] There is an overconvergent matrix $\Phi$ with $\Phi\,U^\sigma=U\Lambda$ and
+$\Lambda=\operatorname{diag}(1,p,p,p^2)$ in the logarithmic basis at the point of maximal unipotent monodromy.
+\item[(B)] $\Phi$ is compatible with the pairing: $\Phi(J^\sigma)^{-1}\Phi^{\mathsf T}=p^2J^{-1}$.
+\item[(C)] Hodge divisibility: the entries $\Phi_{01},\Phi_{02}$ are divisible by $p$.
+\end{enumerate}
+Then, in an adapted frame, the first row of $\Phi$ is $(F_p,pA_p,pB_p,0)\bmod p^2$. In particular assumption~(1)
+of Proposition~\ref{prop:IIcond} holds.
+\end{proposition}
+
+\begin{proof}
+Let $\phi$ be the first row of $\Phi$ and $\ell=(F_p,pA_p,pB_p,0)$. By~(A), $\phi\,u_j^\sigma=p^{d_j}y_j$, where
+$u_j$ is the frame vector of $y_j$ and $d=(0,1,1,2)$. By Proposition~\ref{prop:lucascols}, $\ell$ satisfies the same
+relations modulo $p^2$ for $j=0,1,2$; the logarithms match because $\theta_W\log W=1$. So $d:=\phi-\ell$ satisfies
+$d\,U^\sigma\equiv(0,0,0,\delta)$ for some $\delta$, that is, $d\equiv\delta\cdot(\text{row }3\text{ of }(U^\sigma)^{-1})$.
+From $U^{-1}=J_0^{-1}U^{\mathsf T}J$ and the block shape of $J_0^{-1}$, whose last row is $(1/a,0,0,0)$, this row equals
+$a^{-1}u_0^{\mathsf T}J$. In an adapted frame its last entry is $a^{-1}jF$. Hence
+$d_3\equiv\delta\,a^{-1}j^\sigma F^\sigma\pmod{p^2}$.
+
+On the other hand, in an adapted frame $J^{-1}$ has the same shape as $J$, with $(J^{-1})_{00}=0$ and
+$(J^{-1})_{03}=1/j$. The $(0,0)$ entry of~(B) reads
+$2\phi_0\phi_3/j^\sigma+(\phi_1,\phi_2)(B^\sigma)^{-1}(\phi_1,\phi_2)^{\mathsf T}=0$. By~(C) the second term is
+divisible by $p^2$. Since $\phi_0=\Phi_{00}$ has constant term $1$ (at the origin $\Phi=U\Lambda U^{\sigma,-1}$ reduces to $\Lambda$ in the logarithmic normalisation), it is a unit, and $\phi_3\equiv0\pmod{p^2}$. Therefore
+$d_3\equiv0$, and since $F^\sigma$ is a unit, $\delta\equiv0$ and $d\equiv0\pmod{p^2}$. The divisibility of the other
+columns by $p$ follows in the same way from~(C) and the relations for $j=1,2$.
+\end{proof}
+
+Properties (A)--(C) are the general theory, not facts special to this family. Compatibility with the pairing is crystalline Poincar\'e duality~\cite{BO}. The divisibility~(C) is Mazur's theorem~\cite{Mazur}. The normalisation~(A) at a point of maximal unipotent monodromy is the analogue for K3 surfaces of the computations for Calabi--Yau threefolds in~\cite{Shapiro,Vologodsky} (one parameter) and~\cite{CdlOK} (several parameters), where the only off-diagonal constant is a multiple of $\zeta_p(3)$. For~(A), the
+diagonal form of $\Lambda$ at a point of maximal unipotent monodromy of a K3 family reflects the vanishing of the
+even $p$-adic zeta values; for Calabi--Yau threefolds a $\zeta_p(3)$ term appears instead. Observation~\ref{obs:lambdaconst}
+is a numerical check of~(A) in the fixed-$x$ frame: after the transports, no off-diagonal constant remains. With
+Proposition~\ref{prop:quadcol}, assumption~(1) of Proposition~\ref{prop:IIcond} is reduced to these standard
+properties. Remark~\ref{rem:secondorder} explains why the digit method alone does not reach the quadratic column.
+
+\subsection{The CM character}
+Assumption~(2) of Proposition~\ref{prop:IIcond} needs the character of the CM class. In~\cite[Lemma~3.2]{Jha1103}
+the analogous character is $\chi_{-8}=\chi_K\chi_{29}$. There $K=\Q(\sqrt{-58})$ is the CM field, and $\Q(\sqrt{29})$
+is the field generated by the square root $s=\sqrt{a(t)}$ over which the elliptic family lives. The same rule
+holds at all four level-$26$ CM points, with $s$ replaced by the square root in $q\frac{dX}{dq}=X\sqrt{g(X)}\,\Phi$ of the
+companion paper~\cite{Jha26}, where $g(t)=(1+4t)(1-2t-15t^2-16t^3)$.
+
+\begin{observation}\label{obs:cmchar}
+Let $K$ be the field for which $T_0\equiv0\pmod p$ exactly at the primes inert in $K$. We checked this splitting
+pattern for $7\le p<90$. Then:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$t_0$ & $K$ & $g(t_0)$ mod squares & $\chi_K\chi_{g(t_0)}$ & $\chi_{\mathrm{CM}}$ observed\\
+\midrule
+$1/9$ & $\Q(\sqrt{-78})$ & $2$ & $\leg{-39}{\cdot}$ & $\leg{-39}{\cdot}$\\
+$1/16$ & $\Q(\sqrt{-130})$ & $65$ & $\leg{-2}{\cdot}$ & $\leg{-2}{\cdot}$\\
+$-1/3$ & $\Q(i)$ & $-1$ & $1$ & $1$\\
+$1/4$ & $\Q(\sqrt{-22})$ & $-22$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $\chi_{\mathrm{CM}}=\chi_K\chi_{g(t_0)}$, and the $I_2$ character is $\chi_{1+4t_0}$, the first factor
+of $g$.
+\end{observation}
+
+The two quadratic characters of $G_\Q$ that restrict to $\varepsilon_{K(\sqrt g)/\Q(\sqrt g)}$ on
+$G_{\Q(\sqrt g)}$ are $\chi_K$ and $\chi_K\chi_g$. This is exactly the dichotomy of~\cite[Lemma~3.2(a)]{Jha1103}. In
+every case the data select $\chi_K\chi_g$, as in~\cite[Remark~3.3]{Jha1103}. A proof of assumption~(2) along those
+lines therefore needs two things:
+\begin{enumerate}
+\item a family of elliptic curves over the double cover $u^2=g(t)$ whose symmetric square, after descent, is the
+level-$26$ equation $LZ=0$;
+\item the mixed-line argument of~\cite[Lemma~3.2]{Jha1103}, with the sign fixed by the mod-$p$ congruence.
+\end{enumerate}
+The square roots in $g$ have a modular meaning.
+
+\begin{proposition}\label{prop:quotients}
+Write $g(t)=(1+4t)\,k(t)$ with $k(t)=1-2t-15t^2-16t^3$. Over $\Q$:
+\begin{enumerate}
+\item the curve $u^2=g(t)$, with the rational point $(0,1)$, is isomorphic to the elliptic curve $26a1$;
+\item the curve $y^2=k(t)$ is isomorphic to $26b1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), the invariants of the quartic are $I=217$ and $J=12742$, so the Jacobian has $j=6912I^3/(4I^3-J^2)=-10218313/17576=j(26a1)$.
+The discriminant of $g$ is supported on $\{2,13\}$. A curve over $\Q$ with this $j$-invariant and good reduction
+outside $\{2,13\}$ is a twist of $26a1$ by some $d\in\{\pm1,\pm2,\pm13,\pm26\}$. Point counts give
+$a_p=1,-3,-1,6,-3,2,0,6,-4$ for $p=3,5,7,11,17,19,23,29,31$, which are the coefficients of $26a1$. Each $d\ne1$ is
+excluded by a prime $p\le11$ with $\leg dp=-1$ and $a_p\ne0$. Part~(2) is the same computation: the cubic has
+discriminant $-2^7\cdot13$, and the counts $-3,-1,1,-2,-3,6,-4,2,4$ match $26b1$.
+\end{proof}
+
+The newform of $26a$ has Atkin--Lehner eigenvalue $+1$ at $2$, and that of $26b$ has eigenvalue $+1$ at $13$. So
+$26a\cong X_0(26)/W_2$ and $26b\cong X_0(26)/W_{13}$. The $t$-line is $X_0(26)/\langle W_2,W_{13}\rangle$, and the
+$w$-line $\Q(t,\sqrt{1+4t})$ is $X_0(26)/W_{26}$. The function field of $X_0(26)$ is biquadratic over $\Q(t)$. Its quadratic subfields are the function
+fields of the three quotients, and the next proposition identifies them.
+
+\begin{proposition}\label{prop:ALsigns}
+The functions $\sqrt{1+4X}$, $\sqrt{k(X)}$ and $\sqrt{g(X)}$ of $\tau$ are single-valued. Under
+$(W_2,W_{13},W_{26})$ they have eigenvalues $(-,-,+)$, $(-,+,-)$ and $(+,-,-)$ respectively. Hence
+\[
+X_0(26)/W_{26}=\Q(t,\sqrt{1+4t}),\qquad X_0(26)/W_{13}=\Q(t,\sqrt{k}),\qquad X_0(26)/W_2=\Q(t,\sqrt g)
+\]
+as function fields, and $X_0(26)$ has function field $\Q(t,\sqrt{1+4t},\sqrt{k})$.
+\end{proposition}
+
+\begin{proof}
+We have $\sqrt{1+4X}=(1+w)/(1-w)$, and $\sqrt{g(X)}=q\,X'/(X\Phi)$ by~\cite{Jha26}. Their quotient is $\sqrt{k(X)}$,
+with $q$-expansion $1-q-8q^2-12q^3+20q^4+\cdots$. Each is the square root of a $\Gamma_0(26)^+$-invariant function, so
+each Atkin--Lehner element acts by $\pm1$. Since $X$ is a Hauptmodul for $\Gamma_0(26)^+$, at a fixed point
+$\tau_0$ of $W_e$ there is a local parameter $u$ with $u\circ W_e=-u$ and $X-X(\tau_0)\sim cu^2$, or $X^{-1}\sim cu^2$
+at a pole. A square root of a function with a simple zero (or a pole) at $X(\tau_0)$ is then $\sim u^{\pm1}$, or
+$u^{-3}$ for $k$ at a pole, and so is odd. A square root of a function that is finite and nonzero at $X(\tau_0)$ is even.
+Numerically, the fixed points are:
+\begin{itemize}
+\item $\tau=i/\sqrt{26}$ for $W_{26}$, where $X=0.18666\ldots$ is a root of $k$ and $1+4X\ne0$;
+\item $\tau=-\frac12+i/\sqrt{52}$ for $W_{13}$ (matrix $\bigl(\begin{smallmatrix}13&7\\-26&-13\end{smallmatrix}\bigr)$),
+where $X=-1/4$ and $k(X)=13/16$;
+\item $\tau=(-5+i)/26$ for $W_2$ (matrix $\bigl(\begin{smallmatrix}-4&-1\\26&6\end{smallmatrix}\bigr)$), where $X$
+has its pole.
+\end{itemize}
+This gives the stated eigenvalues, which are consistent with $\sqrt g=\sqrt{1+4X}\sqrt k$. The fixed field of $W_e$ is
+generated over $\Q(t)$ by the square root with eigenvalue $+1$.
+\end{proof}
+
+Proposition~\ref{prop:quotients} then agrees with the classical identifications $26a\cong X_0(26)/W_2$ and
+$26b\cong X_0(26)/W_{13}$, read off from the Atkin--Lehner eigenvalues of the two newforms.
+The three quadratic subfields are the three Atkin--Lehner quotients, and both characters of the two-character rule
+are read off from them:
+\begin{itemize}
+\item $\chi_2=\chi_{1+4t_0}$ is the field of definition of the CM point on $X_0(26)/W_{26}$;
+\item $\chi_{\mathrm{CM}}\chi_K=\chi_{g(t_0)}$ is the field of definition of the CM point on $X_0(26)/W_2$.
+\end{itemize}
+
+This settles item~(1) above in the expected way. The elliptic family is the universal curve over $X_0(26)$. Its
+symmetric square descends through $W_{26}$, $W_2$, $W_{13}$ by the isogenies of degrees $26$, $2$, $13$, as the
+$2$-isogeny $\eta_s$ does in~\cite[\S3.1]{Jha1103}. On $X_0(26)/W_2$ this gives a rank-three local system over
+$F=\Q(\sqrt{g(t_0)})$, on which the mixed CM line has character $\varepsilon_{FK/F}$. The descent along $W_{13}$ to the
+$t$-line then selects one of $\chi_K$ and $\chi_K\chi_g$ over $\Q$. Writing this out, including the descent data and
+their signs, is what remains of assumption~(2). The sign, though, can be settled without the descent data.
+
+\begin{lemma}\label{lem:signfix}
+Suppose that the CM line at $t_0$ is stable under Frobenius at every good prime, and that its $\ell$-adic character
+is $\psi\otimes\Q_\ell(-1)$ with $\psi\in\{\chi_K,\chi_K\chi_{g(t_0)}\}$. These are the two outcomes of the
+mixed-line argument. Then $\psi$ is determined by its value at a single prime $p$ with
+$\chi_{g(t_0)}(p)=-1$.
+\end{lemma}
+
+\begin{proof}
+The two candidates differ exactly at the primes with $\chi_{g(t_0)}(p)=-1$.
+\end{proof}
+
+The point counts of Observation~\ref{obs:counts} are traces of Frobenius on cohomology and do not use any Frobenius
+matrix. They decide $\psi$ at every such prime.
+
+\begin{observation}\label{obs:countsign}
+Put $r_p=N_p-(p^2-5p+18)-a_T(p)-p\chi_2(p)$. For $7\le p<510$ at $t_0=1/9$, there are $46$ primes with
+$\chi_K(p)\ne\chi_K\chi_g(p)$ (excluding $p=5$, where the count formula fails). At every one of them
+$r_p=p\,\chi_K\chi_g(p)$, never $p\,\chi_K(p)$. At $t_0=1/16$ the same holds at all $51$ such primes, excluding $p=17$,
+where $t_0\equiv-1$.
+\end{observation}
+
+So, granted the decomposition behind Observation~\ref{obs:counts}, a single count (for instance $p=19$ at $t_0=1/9$)
+fixes $\psi=\chi_K\chi_g=\chi_{\mathrm{CM}}$ in Lemma~\ref{lem:signfix}. The rest of assumption~(2) is the
+stability of the line and the dichotomy $\psi\in\{\chi_K,\chi_K\chi_g\}$. As in~\cite[Lemma~3.2(b)]{Jha1103}, both
+follow once the line is cut out by an algebraic correspondence defined over $\Q$. Here that correspondence is the
+CM projector on $\operatorname{Sym}^2$ of the universal curve over $X_0(26)$, descended through the Atkin--Lehner quotients.
+
+\subsection{Toward assumption (2)}
+Assumption~(2) splits into a Hodge-theoretic part and an arithmetic part. Along the curve, the companion
+paper~\cite{Jha26} shows that $Z(X(\tau))$ is a weight-two form and that $L$ is the symmetric square of
+$\bigl(\sqrt g\,\theta\bigr)^2-\frac h4$; see Section~\ref{sec:cmcong}. So the three periods of the level-$26$ part are
+$\Phi(\tau)\cdot(1,\tau,\tau^2)$ up to a constant matrix, as for $\operatorname{Sym}^2$ of an elliptic curve $E_\tau$.
+
+\begin{proposition}\label{prop:hodge}
+Let $V$ be the rank-four local system of periods of $\omega$ over a neighbourhood of the curve, with its rational
+(Betti) structure from $H^2(X_t,\Q)$.
+\begin{enumerate}
+\item On the curve, $V=V_3\oplus V_1$ as rational local systems. Here $V_3=\ker\mathcal L$ is the solution space of
+$LZ=0$ times $1+2t$, and $V_1$ is a line on which monodromy acts by the character of $\sqrt{1+4t}$.
+\item In terms of $\tau$, $V_3\otimes\mathbb{C}$ is spanned by $\Phi(\tau)\cdot(1,\tau,\tau^2)$. Its rational structure is a
+scalar multiple of the $\Q$-span of these three functions.
+\item At a CM point $\tau_0$ with $a+b\tau_0+c\tau_0^2=0$, $(a,b,c)\in\Q^3\setminus0$, the space $V_3$ contains a
+rational class $v$ of Hodge type $(1,1)$. By the Lefschetz $(1,1)$ theorem, $v$ is the class of a $\Q$-divisor.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition~\ref{obs:exactlog}, $y\mapsto\mathcal Ly\big/\bigl((1+2t)/\sqrt{1+4t}\bigr)$ is a
+monodromy-equivariant map from $V$ onto a rank-one local system with monodromy $\pm1$. Its kernel consists of the
+solutions annihilated by $\mathcal L$, which are $(1+2t)$ times the solutions of $LZ=0$ by~\cite{Jha26}. Since $V_3$ is
+irreducible of rank three (see (2)) and the quotient is a line, the two isotypic components are distinct. Isotypic
+components of a rational representation with rational characters are rational, so $V=V_3\oplus V_1$ over $\Q$.
+
+(2) $L$ is the symmetric square of $M=D^2-h/4$ with $D=\sqrt g\,\theta$. If $y_1,y_2$ solve $M$, the Wronskian in the
+variable $\sigma$ with $D=d/d\sigma$ is constant. So $d(y_2/y_1)/d\sigma=c/y_1^2$. Take $y_1^2=\Phi$. The relation
+$q\,dX/dq=X\sqrt{g}\,\Phi$ gives $d\sigma=2\pi i\,\Phi\,d\tau$, hence $y_2/y_1=a\tau+b$. So the solutions of $L$ are
+spanned by $\Phi,\tau\Phi,\tau^2\Phi$. Monodromy acts through $\Gamma_0(26)^+$. The Atkin--Lehner elements have the
+form $e^{-1/2}\gamma$ with $\gamma$ integral, so on $\operatorname{Sym}^2$ they act by $e^{-1}$ times integral matrices.
+Hence the $\Q$-span $W_\Q$ of $\Phi(1,\tau,\tau^2)$ is monodromy-stable. The monodromy group is Zariski dense in
+$\mathrm{SO}(2,1)$, so the representation is absolutely irreducible. By Schur's lemma two invariant $\Q$-structures
+differ by a scalar, and $V_{3,\Q}=\lambda W_\Q$.
+
+(3) The period of $\omega$ on the class with coordinates $(a,b,c)$ in $W_\Q$ is $\Phi(\tau_0)(a+b\tau_0+c\tau_0^2)=0$.
+So $\lambda(a,b,c)$ is a rational class orthogonal to $\omega$. It is real, so it is also orthogonal to $\bar\omega$,
+and therefore of type $(1,1)$.
+\end{proof}
+
+At $t_0=1/9$, $\tau_0=i\sqrt{3/26}$ and $3+26\tau_0^2=0$. At $t_0=1/16$, $\tau_0=i\sqrt{5/26}$ and
+$5+26\tau_0^2=0$. So both CM fibres carry such a divisor class $v\in V_3$.
+
+\begin{proposition}\label{prop:alg}
+Let $v$ be the class of Proposition~\ref{prop:hodge}(3). Then:
+\begin{enumerate}
+\item The Galois group acts on the line $\Q v$ by a quadratic character $\psi$ unramified outside the primes of bad
+reduction. At every prime of good reduction, crystalline Frobenius acts on $v$ by $p\,\psi(p)$.
+\item In de Rham cohomology, $v$ is a multiple of $c_1\omega+\kappa'\nabla_t\omega$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Galois preserves the rational lattice, the intersection form and the decomposition $V=V_3\oplus V_1$ of
+Proposition~\ref{prop:hodge}; the decomposition is cut out by the operator $\mathcal L$, which is defined over $\Q$.
+In $V_{3,\Q}$ the algebraic classes at $\tau_0$ form the line $\Q v$: the condition $a+b\tau_0+c\tau_0^2=0$ has a
+one-dimensional space of rational solutions. So this line is Galois-stable, and Galois acts on it by $\pm1$, through
+a quadratic character $\psi$. The divisor and its conjugates are defined over a number field. At a prime of good
+reduction, specialisation of N\'eron--Severi groups is injective and Galois-equivariant, so inertia acts trivially
+and $\psi$ is unramified there. The crystalline cycle class of the reduction satisfies $F(\mathrm{cl}(D))=p\,\mathrm{cl}(\mathrm{Fr}^*D)$
+(Katz--Messing~\cite{KM}), and $\mathrm{Fr}^*$ acts on $\Q v$ by $\psi(p)$.
+
+(2) The Hodge numbers of $V_3$ are $(1,1,1)$. So the $(1,1)$ part of $V_3\otimes\mathbb C$ at $\tau_0$ is one-dimensional
+and is spanned by $v$. It is the $(1,1)$ component of $\theta_t\omega$, namely $\theta_t\omega-\delta\,\omega$, where
+$\delta\,\omega$ is the holomorphic projection of $\theta_t\omega$. On $V_3$ the period of $\omega$ is $G=(1+2t)Z$ up to
+a constant, and with $\Phi$ as in Proposition~\ref{prop:hodge} the projection is
+$\delta=\bigl(t/(dt/d\tau)\bigr)\bigl(2/(\tau-\bar\tau)+\Phi_\tau/\Phi\bigr)+2t/(1+2t)$ at $\tau_0$. In the notation
+of~\cite[Lemma~4.5]{Jha26} ($E=q\frac{d}{dq}\log\Phi$, $a=\sqrt{g(t_0)}$, $y=\operatorname{Im}\tau$), this gives
+\[
+\theta Z(t_0)=\bigl(\delta-\tfrac{2t_0}{1+2t_0}\bigr)Z(t_0)+\frac1{2\pi y\,a}.
+\]
+That lemma proves $(\theta+\lambda_m)Z(t_0)=\sqrt{26/m}/(2\pi a)$, and $1/(2\pi ya)=\sqrt{26/m}/(2\pi a)$ at
+$y=\sqrt{m/26}$. Hence $\delta=2t_0/(1+2t_0)-\lambda_m$, and
+\[
+v\propto\theta_t\omega-\delta\,\omega\propto c_1\omega+\kappa'\theta_t\omega
+\quad\text{with}\quad\frac{c_1}{\kappa'}=\lambda_m-\frac{2t_0}{1+2t_0}.
+\]
+For $t_0=1/9$ this is $\frac12-\frac2{11}=\frac7{22}$, and for $t_0=1/16$ it is $\frac25-\frac19=\frac{13}{45}$. These
+are exactly the ratios $7:22$ and $13:45$ of Observation~\ref{obs:curvecong}(2).
+\end{proof}
+
+It remains to identify $\psi=\chi_{\mathrm{CM}}$. A quadratic character unramified outside a finite set $S$ is
+determined by its values at finitely many primes, one for each nontrivial character of the $S$-unit group. Here $S$
+is contained in the primes of bad reduction. At primes inert in $K$ the transcendental trace $a_T(p)$ vanishes,
+since singular K3 surfaces are modular of CM type~\cite{Livne}. There the point count isolates $p\,\psi(p)$, given the trace on the
+generic part. Observation~\ref{obs:countsign} gives $\psi(p)=\chi_{\mathrm{CM}}(p)$ at all such primes below $510$.
+So a full proof of assumption~(2) needs three things:
+\begin{enumerate}
+\item the Hodge-theoretic input, now Proposition~\ref{prop:hodge};
+\item the trace of Frobenius on the generic Picard part, which underlies the term $p^2-5p+18$ of
+Observation~\ref{obs:counts};
+\item a finite list of inert test primes separating the characters unramified outside $S$.
+\end{enumerate}
+The third item is a finite check. The fibre can degenerate only at primes dividing $x_0$, $z_0$, $1-z_0$ (the
+Hessian $-2z(1-z)x^2$ of the boundary $A_1$ point), $1+2t_0$, or one of the two factors of $\Delta$. This uses the
+description of the singular strata in Section~\ref{sec:frob}. At $t_0=1/9$ this gives $S\subseteq\{2,3,5,7,11,13\}$,
+where we add $5$ because the count formula fails there. At $t_0=1/16$ they give $S\subseteq\{2,3,5,7,13,17\}$, with $17$ added
+for the same reason. Every nontrivial quadratic character unramified outside $S$ takes the value $-1$ at one of the
+primes inert in $K$ listed below:
+\[
+t_0=1/9:\ \{17,23,31,43,59,61,73\},\qquad t_0=1/16:\ \{19,29,37,41,43,47,79\}.
+\]
+At all $39$ (resp.\ $47$) inert primes below $510$ outside $S$, including these, the count gives
+$r_p=p\,\chi_{\mathrm{CM}}(p)$. So $\psi=\chi_{\mathrm{CM}}$ once the first two items are in place.
+
+The second item can be avoided by using the Frobenius matrix instead of point counts. At a prime inert in $K$
+one has $a_T(p)=0$. Then the characteristic polynomial of $\Psi$ modulo $p^2$ is
+$X^4-p(\psi(p)+\chi_2(p))X^3$, and it distinguishes $\psi(p)=\pm1$. We computed $\Psi$ at every test prime.
+
+\begin{observation}\label{obs:testfrob}
+At the test primes the characteristic polynomial of $\Psi$ modulo $p^2$ is as follows. Each matches
+$\psi=\chi_{\mathrm{CM}}$, and none matches the opposite sign.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$t_0=1/9$ & $p=17,23$: $X^4$;\ $31$: $X^4+62X^3$;\ $43$: $X^4-86X^3$;\ $59$: $X^4$;\ $61$: $X^4-122X^3$;\ $73$: $X^4+146X^3$\\
+$t_0=1/16$ & $p=19$: $X^4-38X^3$;\ $29$: $X^4$;\ $37$: $X^4+74X^3$;\ $41$: $X^4-82X^3$;\ $43$: $X^4$;\ $47$: $X^4+94X^3$;\ $79$: $X^4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $t_0=1/16$ the frame is not $11$-integral. There we use the alternative test set $\{19,29,37,41,43,47,79\}$,
+which avoids $11$. At $p=59$ the default precision left one parameter of $\Lambda$ free; a longer tail
+($80$ coefficients) fixes it uniquely.
+\end{observation}
+
+Each test prime is inert in $K$. Each computation was overdetermined, and polynomiality fixed $\Lambda$ uniquely.
+These Frobenius matrices rest on assumption~(1), which Proposition~\ref{prop:quadcol} reduces to the standard
+properties (A)--(C). Granted those and Proposition~\ref{prop:alg}, the character is $\psi=\chi_{\mathrm{CM}}$ at both
+$1/\pi$ points, without using the point-count decomposition.
+The descent through $X_0(26)$ (Proposition~\ref{prop:ALsigns}) is an alternative to the second and third items.
+
+\subsection{What a proof needs}
+After Theorem~\ref{thm:I} and Lemma~\ref{lem:IIexact}, Sun's two-character congruences are equivalent to the CM
+part~(2). By Proposition~\ref{prop:IIcond}, (2) follows from two statements.
+\begin{enumerate}
+\item \emph{Frobenius row.} The row~\eqref{eq:row2var} is the first row of an overconvergent Frobenius matrix of the
+two-variable crystal, and the other columns are divisible by $p$. Proposition~\ref{prop:lucascols} proves this on
+$F,\mathcal A,\mathcal G$. The quadratic logarithmic column follows from duality (Proposition~\ref{prop:quadcol}),
+given the standard properties (A)--(C) of crystalline Frobenius. Observation~\ref{obs:lambdaconst} is an independent
+numerical check of the normalisation (A).
+\item \emph{CM eigenvector.} The CM class is a Frobenius eigenvector with eigenvalue $p\chi_{\mathrm{CM}}(p)$. Its
+character is $\chi_K\chi_{g(t_0)}$ (Observation~\ref{obs:cmchar}). The relevant square roots generate the
+Atkin--Lehner quotients of $X_0(26)$ (Propositions~\ref{prop:quotients} and~\ref{prop:ALsigns}), and the point
+counts fix the sign (Lemma~\ref{lem:signfix}, Observation~\ref{obs:countsign}). Propositions~\ref{prop:hodge} and~\ref{prop:alg} construct the divisor class and identify its de Rham class
+as $c_1\omega+\kappa'\nabla_t\omega$, using the companion paper's evaluation of $\theta Z(t_0)$. The finite Frobenius
+check of Observation~\ref{obs:testfrob} pins down its character. So assumption~(2) holds, given the standard inputs
+cited there (Lefschetz $(1,1)$, Katz--Messing, Zariski density of the level-$26$ monodromy).
+\end{enumerate}
+
+\section*{Verification}
+All computations use exact integer or rational arithmetic in Python with the standard library (numpy only for
+point counts). The scripts are in \texttt{verification/}, and \texttt{verification/SCRIPTS.txt} maps each script to
+the statement it checks.
+
+\begin{thebibliography}{99}
+\bibitem{BO} P.~Berthelot and A.~Ogus, \emph{Notes on crystalline cohomology}, Princeton University Press, 1978.
+\bibitem{CdlOK} P.~Candelas, X.~de la Ossa and P.~Kuusela, \emph{Local zeta functions of multiparameter Calabi--Yau threefolds from the Picard--Fuchs equations}, arXiv:2405.08067.
+\bibitem{KM} N.~Katz and W.~Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent.\ Math.\ 23 (1974), 73--77.
+\bibitem{Livne} R.~Livn\'e, \emph{Motivic orthogonal two-dimensional representations of $\mathrm{Gal}(\overline{\Q}/\Q)$}, Israel J.\ Math.\ 92 (1995), 149--156.
+\bibitem{Mazur} B.~Mazur, \emph{Frobenius and the Hodge filtration (estimates)}, Ann.\ of Math.\ 98 (1973), 58--95.
+\bibitem{Shapiro} I.~Shapiro, \emph{Frobenius map for quintic threefolds}, arXiv:0809.3742.
+\bibitem{Vologodsky} V.~Vologodsky, \emph{Integrality of instanton numbers}, arXiv:0707.4617.
+\bibitem{BV1} F.~Beukers and M.~Vlasenko, \emph{Dwork crystals I}, Int.\ Math.\ Res.\ Not.\ IMRN (2021), 8807--8844.
+\bibitem{BV3} F.~Beukers and M.~Vlasenko, \emph{Dwork crystals III: from excellent Frobenius lifts towards supercongruences}, arXiv:2105.14841.
+\bibitem{Beu24} F.~Beukers, \emph{Supercongruences using modular forms}, arXiv:2403.03301.
+\bibitem{CDLNS} S.~Chisholm, A.~Deines, L.~Long, G.~Nebe and H.~Swisher, \emph{$p$-adic analogues of Ramanujan type formulas for $1/\pi$}, Mathematics (2013); see also arXiv:1504.01028 for context.
+\bibitem{GZ12} V.~J.~W.~Guo and J.~Zeng, \emph{New congruences for sums involving Ap\'ery numbers or central Delannoy numbers}, Int.\ J.\ Number Theory (2012); arXiv:1008.2894.
+\bibitem{Jha26} S.~K.~Jha, \emph{Two Ramanujan-type series of Sun and a level-26 generating function}, preprint (2026), \url{https://github.com/ramanujamath/sun-level26-ramanujan-series}.
+\bibitem{Jha1103} S.~K.~Jha, \emph{Ramanujan's 1103 supercongruence modulo fourth powers of primes}, preprint (2026), \url{https://github.com/ramanujamath/zhao-1103-supercongruence}.
+\bibitem{MV} A.~Mellit and M.~Vlasenko, \emph{Dwork's congruences for the constant terms of powers of a Laurent polynomial}, Int.\ J.\ Number Theory \textbf{12} (2016), 313--321.
+\bibitem{Strehl} V.~Strehl, \emph{Binomial identities---combinatorial and algorithmic aspects}, Discrete Math.\ (1994).
+\bibitem{SunFranel} Z.-W.~Sun, \emph{Congruences for Franel numbers}, arXiv:1112.1034.
+\bibitem{Sun25} Z.-W.~Sun, \emph{A family of polynomials and related congruences and series}, arXiv:2505.02767.
+\end{thebibliography}
+
+\end{document}
