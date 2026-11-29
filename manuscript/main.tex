@@ -59,8 +59,9 @@ one-character CM part. We prove the $I_2$ part for all primes $p\ge5$ and all $t
 second-order Lucas congruence for the two-variable generating function and its logarithmic solutions, together
 with the curve identities of the companion paper. We then prove Sun's two congruences (Theorem~B) under an
 explicitly stated hypothesis on the crystalline Frobenius of the underlying two-parameter family of K3 surfaces. The CM
-class is constructed from the modular parametrisation by the Lefschetz $(1,1)$ theorem, and its character is pinned
-down by a finite computation. We also prove the analogous congruence at $t=-1$ modulo $p^3$ (Theorem~C) and record
+class is constructed from the modular parametrisation by the Lefschetz $(1,1)$ theorem. Good reduction of the CM
+fibres is proved from an explicit elliptic fibration, and the character of the CM class is pinned down by a finite
+computation. We also prove the analogous congruence at $t=-1$ modulo $p^3$ (Theorem~C) and record
 numerical evidence for the same two-character rule at seven points of the curve.
 \end{abstract}
 
@@ -153,9 +154,9 @@ because at these points $c_1/\kappa=7/22$ and $13/45$, and $c_1=35/26$ and $221$
 
 \begin{theoremB}
 Let $t_0\in\{1/9,1/16\}$ and let $S_{t_0}$ be the set of primes $\{2,3,5,7,11,13\}$ for $t_0=1/9$ and
-$\{2,3,5,7,13\}$ for $t_0=1/16$. Assume Hypothesis~\ref{hyp:F} (on the crystalline Frobenius of the two-parameter
-family) at every prime $p\notin S_{t_0}$, and Hypothesis~\ref{hyp:bad} (good reduction of the CM fibre outside
-$S_{t_0}$). Then~\eqref{eq:II} holds for every prime $p\notin S_{t_0}$. Consequently Sun's
+$\{2,3,5,7,13\}$ for $t_0=1/16$. Let $S'_{t_0}=S_{t_0}$ for $t_0=1/9$ and $S'_{t_0}=S_{t_0}\cup\{11,17\}$ for
+$t_0=1/16$. Assume Hypothesis~\ref{hyp:F} (on the crystalline Frobenius of the two-parameter family) at every prime
+$p\notin S'_{t_0}$. Then~\eqref{eq:II} holds for every prime $p\notin S_{t_0}$. Consequently Sun's
 congruences~\eqref{eq:sun1} and~\eqref{eq:sun2} hold for all primes $p\notin S_{t_0}$.
 \end{theoremB}
 
@@ -168,8 +169,9 @@ Hypothesis~\ref{hyp:F} collects properties that crystalline Frobenius is expecte
 \end{itemize}
 We discuss its status in Section~\ref{sec:frob}. The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
 Katz--Messing compatibility of cycle classes, Borel density, and the modularity and the evaluation of $\theta Z$ at
-the CM points proved in~\cite{Jha26}. The CM character is not assumed: it is forced by the values of~\eqref{eq:II} at
-seven (resp.\ six) primes, which we compute.
+the CM points proved in~\cite{Jha26}. Good reduction of the CM fibres outside $S'_{t_0}$ is proved in
+Proposition~\ref{prop:goodred}, from an explicit Weierstrass model. The CM character is not assumed: it is forced by
+the values of~\eqref{eq:II} at seven (resp.\ twelve) primes, which we compute.
 
 \begin{theoremC}
 For every prime $p>3$,
@@ -626,7 +628,10 @@ The normalisation~(F1) at a point of maximal unipotent monodromy is the K3 analo
 and Vologodsky~\cite{Shapiro,Vologodsky} for one-parameter families of Calabi--Yau threefolds, and of Candelas, de la
 Ossa and Kuusela~\cite{CdlOK} for several parameters. There the only off-diagonal constant is a multiple of
 $\zeta_p(3)$; for weight two no such constant can occur, since the even $p$-adic zeta values vanish. We have not
-found a reference that covers the present two-parameter K3 family, so we keep~(F1) as a hypothesis.
+found a reference that covers the present two-parameter K3 family, so we keep~(F1) as a hypothesis. Beukers and
+Vlasenko~\cite{BV4} proved the analogous normalisation, with $p$-adic zeta values as the only off-diagonal
+constants, for the simplicial and hyperoctahedral families of Calabi--Yau hypersurfaces, using the Dwork crystals
+of~\cite{BV1,BV3}. The Laurent polynomial $\Lambda_x$ is of neither type, but their method is the natural route to~(F1).
 
 Polynomiality~(F4) is what one expects from an ``excellent'' lift in the sense of~\cite{BV3}. It is consistent with
 the conclusion of Proposition~\ref{prop:row}, which shows that the row is in fact the polynomial row $\ell_p$.
@@ -780,8 +785,10 @@ curve. These are algebraic de Rham classes defined over $\Q$, so Galois preserve
 $V_{3,\Q}=\mathcal V_3\cap H^2(X_{P_0},\Q)$ (through the comparison with $\ell$-adic cohomology). It also preserves the
 cup product and the algebraic classes in $V_{3,\Q}$ at $P_0$, which form the line $\Q v$. Hence it acts
 on $\Q v$ by a character with values in $\Q^\times$ of finite order, that is, by $\pm1$. The divisor $D$ and its
-conjugates are defined over a number field. At a prime of good reduction, specialisation of N\'eron--Severi groups is
-injective and Galois-equivariant, so inertia acts trivially and $\psi$ is unramified there. For a divisor $\bar D$ on
+conjugates are defined over a number field. At a prime $p$ of good reduction, the $\ell$-adic cohomology
+$H^2_{\mathrm{et}}(X_{P_0,\bar\Q},\Q_\ell)$, $\ell\ne p$, is unramified at $p$ by the smooth and proper base change
+theorem~\cite[Cor.~VI.4.2]{Milne}. The $\ell$-adic class of $v$ spans a Galois-stable line in it, so inertia acts
+trivially on that line and $\psi$ is unramified at $p$. For a divisor $\bar D$ on
 the reduction, crystalline Frobenius satisfies $F(\mathrm{cl}\,\bar D)=p\,\mathrm{cl}(\mathrm{Fr}^*\bar D)$, and
 $\mathrm{Fr}^*$ acts on $\Q v$ by $\psi(p)$~\cite{KM}. The de Rham and crystalline cycle classes agree under the
 comparison isomorphism~\cite{BO}.
@@ -821,21 +828,127 @@ to ten digits (script \texttt{deltacheck.py}).
 %======================================================================
 \section{Proof of Theorem B}\label{sec:proofB}
 
-\begin{hypothesis}\label{hyp:bad}
-The fibre $X_{P_0}$ (after resolving the toric boundary singularity) has good reduction at every prime $p\notin S_{t_0}$.
-\end{hypothesis}
+\subsection{Good reduction of the CM fibres}\label{sec:goodred}
+Let $P_0=(x_0,t_0)$ be $(1/11,1/9)$ or $(1/18,1/16)$, and recall $z_0=t_0$. For fixed $w$ the equation
+$z_0\Lambda_{x_0}(u,v,w)=1$ is the curve
+\[
+E_w:\ z_0(1+u)(u+\alpha)(1+v)(v+\beta)=uv,\qquad \alpha=x_0(1+w),\quad \beta=x_0(1+w^{-1}).
+\]
+Write $P(u)=(1+u)(u+\alpha)$. Completing the square in $v$ (as a quadratic equation in $v$), the substitution
+$y=w\bigl(2z_0P(u)v+z_0P(u)(1+\beta)-u\bigr)$ turns $E_w$ into $y^2=D_w(u)$, where
+\[
+D_w(u)=\bigl(z_0P(u)(w+x_0+x_0w)-uw\bigr)^2-4z_0^2x_0\,w(1+w)\,P(u)^2
+\]
+is a quartic in $u$ with coefficients in $\Q[w]$. For a quartic $g=au^4+bu^3+cu^2+du+e$ let
+$I=12ae-3bd+c^2$ and $J=72ace+9bcd-27ad^2-27b^2e-2c^3$ be its classical invariants. Let $I(w),J(w)$ be the invariants
+of $D_w$, and let $W$ be the Weierstrass surface
+\[
+W:\ Y^2=X^3+a_4(w)X+a_6(w),\qquad a_4=-27\lambda^4I(w),\quad a_6=-27\lambda^6J(w),
+\]
+with $\lambda=3^2\cdot11^2$ for $t_0=1/9$ and $\lambda=2^6\cdot3^4$ for $t_0=1/16$, chosen so that
+$a_4,a_6\in\Z[w]$. Put $\Delta=4a_4^3+27a_6^2$.
+
+\begin{proposition}\label{prop:goodred}
+\begin{enumerate}
+\item $\deg a_4=8$, $\deg a_6=12$, and
+\[
+\Delta=c\,Q(w)\,(w^2-mw+1)^2(w+1)^4w^6,
+\]
+where $c\in\Z$ has all prime factors in $\{2,3,11\}$, resp.\ $\{2,3\}$; $m=119$, resp.\ $322$; and
+\begin{align*}
+Q&=625w^4-203200w^3+3340446w^2-203200w+625\qquad(t_0=\tfrac19),\\
+Q&=83521w^4-65772932w^3+5182697094w^2-65772932w+83521\qquad(t_0=\tfrac1{16}).
+\end{align*}
+\item The minimal resolution $\widetilde W\to\mathbb P^1_w$ has four fibres of type $I_1$ (at the roots of $Q$), two of
+type $I_2$ (at the roots of $w^2-mw+1$), one of type $I_4$ (at $w=-1$) and two of type $I_6$ (at $w=0,\infty$), and
+no other singular fibres. $\widetilde W$ is a K3 surface birational to the surface $z_0\Lambda_{x_0}=1$. We write
+$X_{P_0}$ for $\widetilde W$; it is the unique smooth projective minimal model of that surface.
+\item $X_{P_0}$ has good reduction at every prime $p\notin S'_{t_0}$: there is a smooth projective scheme over
+$\Z_{(p)}$ with generic fibre $X_{P_0}$.
+\end{enumerate}
+\end{proposition}
+
+The roots of $w^2-mw+1$ satisfy $w+w^{-1}=(1+4t_0+2t_0^2)/t_0^2$, so these are the two $I_2$ fibres, conjugate over
+$\Q(\sqrt{1+4t_0})$, that carry the second character (Section~\ref{sec:numerics}).
+
+\begin{lemma}\label{lem:goodred}
+Let $p\ge5$ and let $a_4,a_6\in\Z_{(p)}[w_0,w_1]$ be binary forms of degrees $8$ and $12$, with $w=w_0/w_1$. Suppose
+that $\Delta=4a_4^3+27a_6^2=c\prod_if_i^{n_i}$ with $c\in\Z_{(p)}^\times$ and binary forms $f_i\in\Z_{(p)}[w_0,w_1]$
+such that the reduction $\bar R$ of $R=\prod_if_i$ is squarefree of degree $\deg R$, and $\bar a_4$ has no zero in common
+with $\bar R$ over $\bar\F_p$. Then the minimal resolution of the Weierstrass surface $W_\Q$ extends to a smooth
+projective scheme over $\Z_{(p)}$, whose special fibre is the minimal resolution of $W_{\F_p}$.
+\end{lemma}
+
+\begin{proof}
+Let $W\subset\mathbb P(\mathcal O\oplus\mathcal O(4)\oplus\mathcal O(6))$ be the Weierstrass model over
+$\mathbb P^1_{\Z_{(p)}}$; it is projective and flat over $\Z_{(p)}$. Let $Q\in W$ be a point at which
+$W\to\operatorname{Spec}\Z_{(p)}$ is not smooth, lying over $\zeta\in\mathbb P^1$. If $\Delta(\zeta)\ne0$ the fibre of
+$W\to\mathbb P^1$ through $Q$ is a smooth cubic, so $W\to\mathbb P^1$ is smooth at $Q$, and so is
+$W\to\operatorname{Spec}\Z_{(p)}$. Hence $\zeta$ is a zero of some $f_i$. Since $\bar R$ is squarefree, the zero
+schemes $Z_i$ of the $f_i$ are finite \'etale over $\Z_{(p)}$ and pairwise disjoint.
+
+Pass to a finite \'etale extension $\mathcal O$ of $\Z_{(p)}$ (localised at a prime) over which $\zeta$ is a section
+$w=\vartheta$, and let $s=w-\vartheta$ (in the affine chart containing $\vartheta$). Since $\Delta(\vartheta)=0$ and
+$a_4(\vartheta)$ is a unit, the cubic $h=X^3+a_4X+a_6$ reduces at $s=0$ to $(X-r)^2(X+2r)$ with $a_4(\vartheta)=-3r^2$, so
+$r$ is a unit and $r\not\equiv-2r$ because $p\ne3$. By Hensel's lemma in $\mathcal O[[s]]$, $h=(X-\rho)q$ with
+$q=(X-r(s))^2-\delta(s)$, after completing the square ($p\ne2$). Since
+$\Delta=-\operatorname{disc}(h)=-\operatorname{disc}(q)\operatorname{Res}(q,X-\rho)^2$ and $\operatorname{Res}(q,X-\rho)$ is a
+unit, $\delta=\varepsilon\Delta$ with $\varepsilon\in\mathcal O[[s]]^\times$. The only $f_j$ that vanishes at
+$\vartheta$ modulo $p$ is $f_i$, and it vanishes simply there. Hence $\Delta=s^{n_i}\cdot(\text{unit})$ in
+$\mathcal O[[s]]$, and so $\delta=s^{n_i}\varepsilon'$ with $\varepsilon'$ a unit. After a further \'etale extension
+(to extract a square root of the unit $X-\rho$ at the point), the completed local ring of $W$ at the node of the fibre
+over $\vartheta$ is
+\[
+\mathcal O[[s,\xi,\eta]]/(\xi\eta-s^{n_i}).
+\]
+For $n_i=1$ this is smooth over $\mathcal O$. So the non-smooth locus of $W$ over $\Z_{(p)}$ is the disjoint union of
+the sections $\Sigma_i\cong Z_i$ (the nodes of the fibres over $Z_i$) with $n_i\ge2$, each finite \'etale over
+$\Z_{(p)}$.
+
+Blow up $W$ along the reduced subscheme $\bigcup\Sigma_i$. In the local model, the blow-up of $(\xi,\eta,s)$ in
+$\xi\eta=s^n$ is covered by two charts that are smooth over $\mathcal O$ and one chart
+$\xi_1\eta_1=s^{n-2}$. The local model and its Rees algebra are base changes of the corresponding objects over $\Z$,
+which are free $\Z$-modules on monomials. So the blow-up commutes with every base change on $\mathcal O$, in particular
+with passage to the two fibres, and (blow-up commuting with flat base change) it is described \'etale-locally by the
+local model. Repeating $\lfloor n_i/2\rfloor$ times gives a projective scheme $\widetilde W$ over $\Z_{(p)}$ that is smooth
+over $\Z_{(p)}$. On each fibre we have performed the iterated blow-up of the $A_{n_i-1}$ singular points, whose
+exceptional curves are $(-2)$-curves; this is the minimal resolution~\cite[III.7]{BHPV}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:goodred}]
+(1) This is a direct computation with exact rational arithmetic (script \texttt{goodred.py}).
+
+(2) The form $a_4$ does not vanish at any root of $\Delta$, nor at $w=\infty$ (its leading coefficient is nonzero). So
+every singular fibre is multiplicative, of type $I_n$ with $n$ the order of $\Delta$, and $W$ is minimal at every place.
+As a binary form $\Delta$ has degree $24$, so $\operatorname{ord}_\infty\Delta=24-18=6$. The Euler numbers add up to
+$4+2\cdot2+4+6+6=24$. With $\deg a_4\le8$ and $\deg a_6\le12$ and $j$ nonconstant, $\widetilde W$ is a K3
+surface~\cite[III.4]{Mir}. The point $(u,v)=(0,-1)$ lies on every $E_w$, and $E_w$ is smooth there: the
+$v$-derivative of $z_0P(u)(1+v)(v+\beta)-uv$ at that point is $z_0x_0(1+w)(\beta-1)\ne0$. So the generic fibre $E_w$
+is an elliptic curve over $\Q(w)$, isomorphic to its Jacobian. The Jacobian of $y^2=g(u)$ is
+$Y^2=X^3-27IX-27J$~\cite{Cremona,AKMMMP}, and the rescaling by $\lambda$ is an isomorphism. Since $E_w$ is the generic
+fibre of the projection $(u,v,w)\mapsto w$ of the surface $z_0\Lambda_{x_0}=1$, that surface is birational to
+$\widetilde W$. A K3 surface is the unique minimal model in its birational class~\cite[VI.1]{BHPV}. As an
+independent check of the Jacobian formula, $\#E_w(\F_p)=\#W_w(\F_p)$ at $93$ smooth fibres with $p\in\{23,29,31,37\}$.
+
+(3) Apply Lemma~\ref{lem:goodred} with $f_i$ the homogenisations of $Q$, $w^2-mw+1$, $w+1$, $w_0$ and $w_1$. The
+hypotheses fail only at primes dividing $6\,c\cdot\mathrm{lc}(a_4)\cdot\mathrm{lc}(R)\cdot\operatorname{disc}(R)\cdot
+\operatorname{Res}(a_4,R)$, where $R=Q\,(w^2-mw+1)(w+1)w$. Here $\mathrm{lc}(R)=5^4$, resp.\ $17^4$, and the other
+factors have all their prime factors in $\{2,3,5,7,11,13\}$, resp.\ $\{2,3,5,7,11,13,17\}$ (\texttt{goodred.py}). This is
+$S'_{t_0}$.
+\end{proof}
 
 \begin{remark}
-The fibre can degenerate only where $x_0$, $t_0$, $1-t_0$ (the Hessian $-2z(1-z)x^2$ of the boundary $A_1$ point),
-$1+2t_0$, or one of the two factors of the discriminant $\Delta_x(z)$ fails to be a unit, or where a face polynomial
-of the Newton polytope degenerates. For $t_0=1/16$ these conditions give exactly $S_{t_0}$. For $t_0=1/9$ they give $S_{t_0}$ minus the prime $5$,
-which we include for safety, because the point-count formula of Section~\ref{sec:numerics} fails at $p=5$. We have checked the face polynomials for degeneracy numerically (Section~\ref{sec:numerics})
-but have not written out a complete proof, so we state Hypothesis~\ref{hyp:bad} separately.
+At $t_0=1/16$ the two extra primes are genuinely special for this model. At $p=17$ two of the $I_1$ fibres move into the
+$I_6$ fibres at $0$ and $\infty$; at $p=11$ two $I_1$ fibres merge at $w=1$. At $t_0=1/9$, $p=5$ behaves like $17$
+for the other point; this is why the point-count formula of Section~\ref{sec:numerics} fails there. We do not need to
+decide whether $X_{P_0}$ has good reduction at these primes, because Theorem~B treats them by direct computation.
 \end{remark}
 
+\subsection{The proof}
+
 \begin{proof}[Proof of Theorem~B]
-Fix $t_0$ and a prime $p\notin S_{t_0}$; then $p\nmid 2c_1$ (indeed $c_1=35/26$, resp.\ $221=13\cdot17$, and for
-$t_0=1/16$ the prime $17$ is handled below). By Proposition~\ref{prop:alg}(2) the row $\lambda$ of
+Fix $t_0$ and a prime $p\notin S'_{t_0}$; then $p\nmid 2c_1$ (indeed $c_1=35/26$, resp.\ $221=13\cdot17$), and
+$X_{P_0}$ has good reduction at $p$ by Proposition~\ref{prop:goodred}. By Proposition~\ref{prop:alg}(2) the row $\lambda$ of
 Proposition~\ref{prop:point} is the coordinate row of a multiple of the cycle class $v$. By Hypothesis~\ref{hyp:F}(F3)
 and Proposition~\ref{prop:alg}(1),
 \[
@@ -847,21 +960,24 @@ c_1T_0+\kappa\Theta\equiv p\,\psi(p)\,c_1\pmod{p^2}.
 \end{equation}
 
 It remains to show $\psi=\chiCM$, where $\chiCM=\leg{-39}{\cdot}$, resp.\ $\leg{-2}{\cdot}$. Both are quadratic
-characters unramified outside $S_{t_0}$; this uses Hypothesis~\ref{hyp:bad} for $\psi$. If $\psi\ne\chiCM$, then
-$\xi=\psi\chiCM$ is a nontrivial quadratic character unramified outside $S_{t_0}$, so $\xi=\leg{d}{\cdot}$ with
-$d\mid\prod_{q\in S_{t_0}}q$ up to sign. Every such $d\ne1$ satisfies $\leg dp=-1$ for some $p$ in the test set
+characters unramified outside $S'_{t_0}$; for $\psi$ this is Propositions~\ref{prop:alg}(1)
+and~\ref{prop:goodred}. If $\psi\ne\chiCM$, then $\xi=\psi\chiCM$ is a nontrivial quadratic character unramified
+outside $S'_{t_0}$, so $\xi=\leg{d}{\cdot}$ with $d\mid\prod_{q\in S'_{t_0}}q$ up to sign. Every such $d\ne1$ satisfies
+$\leg dp=-1$ for some $p$ in the test set
 \[
-\mathcal T_{1/9}=\{17,19,23,29,31,37,41\},\qquad\mathcal T_{1/16}=\{19,23,29,31,37,41,43\}.
+\mathcal T_{1/9}=\{17,19,23,29,31,37,41\},\qquad\mathcal T_{1/16}=\{19,23,29,\dots,67\}\ (\text{the twelve primes from $19$ to $67$}).
 \]
-This is a finite check over the $2^{|S_{t_0}|+1}-1$ candidates (script \texttt{testset2.py}). On
+This is a finite check over the $2^{|S'_{t_0}|+1}-1$ candidates, $127$ and $255$ of them (scripts \texttt{testset2.py}
+and \texttt{goodred.py}). The test primes lie outside $S'_{t_0}$, so Hypothesis~\ref{hyp:F} and good reduction apply
+there. On
 the other hand, for each $p\in\mathcal T_{t_0}$ we have computed $c_1T_0+\kappa\Theta$ exactly and found
 $\equiv p\,\chiCM(p)\,c_1\pmod{p^2}$ (script \texttt{IItest.py}; it checks all good primes below $110$). Comparing
 with~\eqref{eq:psiII}, and using $p\nmid2c_1$, gives $\psi(p)=\chiCM(p)$, so $\xi(p)=1$ for all $p\in\mathcal T_{t_0}$.
 This is a contradiction. Hence $\psi=\chiCM$, and~\eqref{eq:psiII} is~\eqref{eq:II} after multiplying by
 $7/c_1$ (resp.\ $13/c_1$).
 
-For $t_0=1/16$ and $p=17$, where $17\mid c_1$, the congruence~\eqref{eq:II} is checked directly. (For $t_0=1/16$ we
-avoid $17$ in the test set for the same reason.) Finally, by~\eqref{eq:reduce} and Lemma~\ref{lem:split},
+For $t_0=1/16$ the two primes $p=11$ and $p=17$ of $S'_{t_0}\setminus S_{t_0}$ remain. There~\eqref{eq:II} is
+checked directly (\texttt{IItest.py}). Finally, by~\eqref{eq:reduce} and Lemma~\ref{lem:split},
 \eqref{eq:II} is equivalent to~\eqref{eq:sun1}, resp.~\eqref{eq:sun2}, given Theorem~A.
 \end{proof}
 
@@ -1012,18 +1128,25 @@ All computations use exact rational or modular arithmetic in Python. The scripts
 \texttt{IItest.py} and \texttt{testset2.py}, and \texttt{exactid2.py} for the remark after Lemma~\ref{lem:periods}.
 
 \begin{thebibliography}{99}
+\bibitem{AKMMMP} S.~Y.~An, S.~Y.~Kim, D.~C.~Marshall, S.~H.~Marshall, W.~G.~McCallum and A.~R.~Perlis,
+\emph{Jacobians of genus one curves}, J.\ Number Theory \textbf{90} (2001), 304--315.
+\bibitem{BHPV} W.~P.~Barth, K.~Hulek, C.~A.~M.~Peters and A.~Van de Ven, \emph{Compact complex surfaces}, 2nd ed.,
+Springer, Berlin, 2004.
 \bibitem{Bat93} V.~V.~Batyrev, \emph{Variations of the mixed Hodge structure of affine hypersurfaces in algebraic tori},
 Duke Math.\ J.\ \textbf{69} (1993), 349--409.
 \bibitem{BO} P.~Berthelot and A.~Ogus, \emph{Notes on crystalline cohomology}, Princeton University Press, Princeton, 1978.
 \bibitem{BV1} F.~Beukers and M.~Vlasenko, \emph{Dwork crystals I}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2021}, no.~12, 8807--8844.
 \bibitem{BV3} F.~Beukers and M.~Vlasenko, \emph{Dwork crystals III: from excellent Frobenius lifts towards supercongruences},
 arXiv:2105.14841.
+\bibitem{BV4} F.~Beukers and M.~Vlasenko, \emph{Frobenius structure and $p$-adic zeta values}, arXiv:2302.09603.
 \bibitem{Borel} A.~Borel, \emph{Density properties for certain subgroups of semi-simple groups without compact
 components}, Ann.\ of Math.\ (2) \textbf{72} (1960), 179--188.
 \bibitem{CdlOK} P.~Candelas, X.~de la Ossa and P.~Kuusela, \emph{Local zeta functions of multiparameter Calabi--Yau
 threefolds from the Picard--Fuchs equations}, arXiv:2405.08067.
 \bibitem{CDLNS} S.~Chisholm, A.~Deines, L.~Long, G.~Nebe and H.~Swisher, \emph{$p$-adic analogues of Ramanujan type
 formulas for $1/\pi$}, Mathematics \textbf{1} (2013), 9--30.
+\bibitem{Cremona} J.~E.~Cremona, \emph{Classical invariants and 2-descent on elliptic curves}, J.\ Symbolic
+Comput.\ \textbf{31} (2001), 71--87.
 \bibitem{GH} P.~Griffiths and J.~Harris, \emph{Principles of algebraic geometry}, Wiley, New York, 1978.
 \bibitem{GZ12} V.~J.~W.~Guo and J.~Zeng, \emph{New congruences for sums involving Ap\'ery numbers or central Delannoy
 numbers}, Int.\ J.\ Number Theory \textbf{8} (2012); arXiv:1008.2894.
@@ -1037,6 +1160,8 @@ Soc.\ \textbf{10} (1997), 427--443.
 fields}, Invent.\ Math.\ \textbf{23} (1974), 73--77.
 \bibitem{Mazur} B.~Mazur, \emph{Frobenius and the Hodge filtration (estimates)}, Ann.\ of Math.\ (2) \textbf{98}
 (1973), 58--95.
+\bibitem{Milne} J.~S.~Milne, \emph{\'Etale cohomology}, Princeton University Press, Princeton, 1980.
+\bibitem{Mir} R.~Miranda, \emph{The basic theory of elliptic surfaces}, ETS Editrice, Pisa, 1989.
 \bibitem{Shapiro} I.~Shapiro, \emph{Frobenius map for quintic threefolds}, arXiv:0809.3742.
 \bibitem{Sti98} J.~Stienstra, \emph{Resonant hypergeometric systems and mirror symmetry}, in: Integrable systems and
 algebraic geometry (Kobe/Kyoto, 1997), World Scientific, 1998, 412--452; arXiv:alg-geom/9711002.

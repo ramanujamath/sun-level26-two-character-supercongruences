@@ -55,3 +55,11 @@ deltacheck.py Prop alg(2): holomorphic projection delta at the CM points
 IItest.py     Theorem B: (II) at all good p<110 for t0=1/9,1/16 (includes the test sets)
 testset2.py   Theorem B: the test sets separate all quadratic characters unramified outside S
 exactid2.py   Prop exactlog identities to order t^N mod a 61-bit prime   usage: python3 exactid2.py 150
+
+goodred.py (uses upoly.py)
+    Proposition 7.1 and the character step of Theorem B: builds the Weierstrass model of the
+    fibration (u,v,w) -> w at the two CM points, factors the discriminant (4 I1 + 2 I2 + I4 + 2 I6),
+    lists the primes where the fibre configuration can change (S'_{1/9} = {2,3,5,7,11,13},
+    S'_{1/16} = {2,3,5,7,11,13,17}), checks #E_w(F_p) = #Jac(F_p) at 93 fibres, and checks that
+    the test sets T_{1/9} = {17,...,41}, T_{1/16} = {19,...,67} detect every quadratic character
+    unramified outside S'.  Run time: under a minute.
