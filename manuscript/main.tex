@@ -1434,7 +1434,9 @@ there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop
 \end{remark}
 
 \begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
-Let $p\ge5$, $p\ne13$, and assume (F1)--(F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$.
+Let $p\ge5$, $p\ne13$, and assume (F1)--(F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2), the
+constant matrix $\Lambda_C$ of the Frobenius structure of $\mathcal V_3$ along $C$ is a scalar multiple of
+$\operatorname{diag}(1,p,p^2)$ in the cycle basis $(Z,ZL,ZL^2)$.
 \end{theorem}
 
 \begin{proof}
@@ -1582,7 +1584,9 @@ $\Sigma\equiv p\psi(p)c_1\pmod{p^2}$, and $\psi=\chiCM$ by the finite check in t
 \begin{remark}[on (C)]\label{rem:curveB}
 Proposition~\ref{prop:curveB} does not use (F1), (F3), the four-dimensional $\theta$-frame, or any integrality of the
 curve frame as a basis: the identity principle supplies integrality from (C). Theorem~\ref{thm:L01zero} enters only
-through its Steps~1--4, which concern $\Lambda_C$ directly and use only (F2). Condition~(C) is proved in
+through its last statement: Steps~1--4 of its proof concern $\Lambda_C$ directly and use only (F2). The
+$\operatorname{Sym}^2$ shape of $\Lambda_C$ (proof of Proposition~\ref{prop:L01red}) uses the relation
+$N\Lambda_C=p\Lambda_CN$ and the duality, not the divisibility $a\in p\Z_p$. Condition~(C) is proved in
 Theorem~\ref{thm:curveC} below, from the all-order Lucas congruences of Section~\ref{sec:lucas} and the mirror
 congruences of Theorem~\ref{thm:mirror}. The script \texttt{curvecong.py} checks (C) directly for $5\le p\le97$,
 $p\ne13$, on all $5p+55$ computed coefficients (\texttt{curvecong\_out.txt}). The script \texttt{curvechain.py} checks
@@ -1598,7 +1602,8 @@ $\theta=\theta_t$ applied before substituting. Put $q=q_z|_C$, $L=\log q$, $V=1+
 $\Delta=pL-L^\sigma=\log(q^p/q^\sigma)$.
 
 \begin{proof}
-\emph{Step 0: the data on the curve.} Since $y_1-y_2$ vanishes on $C$ (Proposition~\ref{prop:L01L02}), we have
+\emph{Step 0: the data on the curve.} Since $y_1-y_2$ vanishes on $C$ (first paragraph of the proof of Proposition~\ref{prop:L01L02}, which uses only
+Proposition~\ref{prop:hodge}), we have
 $q_z|_C=q_x|_C=q$. By Theorem~\ref{thm:mirror}, $q/t\in1+t\Z_p[[t]]$, so $\theta L\in1+t\Z_p[[t]]$ and
 $\Delta\in p\Z_p[[t]]$. The solutions of $\mathcal V_3$ along $C$ are $Z,ZL,ZL^2$ (Proposition~\ref{prop:hodge}(2)).
 Put $f=Z^{1/2}\in1+t\Z_p[[t]]$. Then $f$ and $fL$ span the solutions of $\theta^2w=a\,\theta w+b\,w$ with
