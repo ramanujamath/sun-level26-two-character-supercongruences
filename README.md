@@ -50,18 +50,18 @@ Hypothesis 5.1 has three parts: (F1) Mazur divisibility in an integral Hodge-ada
 
 1. **Integral θ-frame at the MUM point.** Near the point of maximal unipotent monodromy $x=z=0$ (on a strict neighbourhood of the annulus $\rho<|x|,|z|<1$), the frame $(\omega,\theta_z\omega,\theta_x\omega,\theta_z^2\omega)$ is an integral basis of the crystal. This is an integrality statement for the canonical log-extension. Given it, Proposition 5.6 proves that the first Frobenius row extends analytically with $\mathbb Z_p$-coefficients. The reason: $\Phi=\widetilde U\Lambda(\widetilde U^\sigma)^{-1}$ with $\det\widetilde U$ a unit on the open polydisc, because the symbol determinant $\delta$ has $\delta(0,0)=3$. The $e_3$-periods are integral by Theorem 3.6. The first row mod $p^2$ does not depend on the choice of $e_3$, so any integral adapted frame can be used near the CM points.
 
-2. **The MUM constant vanishes — proved (Theorem 7.5), for $p$ outside a finite set $S_0$.**
+2. **The MUM constant vanishes — proved (Theorem 7.5) for all $p\ge5$, $p\ne13$.**
    - Proposition 5.3 shows that $\Lambda=U^{-1}\Phi U^\sigma$ is triangular with diagonal $(1,p,p,p^2)$.
    - Proposition 5.4 uses the algebraic $I_2$ class to show $\Lambda_{01}=\Lambda_{02}$.
    - Theorem 7.5 shows $\Lambda_{01}=0$ exactly, as follows. Along the level-26 curve, the rank-3 crystal has the same connection as $\mathrm{Sym}^2H^1(E)$ up to an algebraic rank-one twist, where $E$ is an elliptic curve over $X_0(26)$ with $j(E)=j(\tau)$. The twist is algebraic because $\Phi^2/E_4$ is a modular function. By Dwork's uniqueness theorem for Frobenius structures on irreducible equations, the geometric Frobenius is a constant multiple of the one coming from $E$. Katz's description of Frobenius on the Tate curve makes the latter diagonal. This needs the Tate parameter at the cusp to be exactly $X^{-1}(t)$, i.e. the mirror map along the curve has no additive constant (Remark 9.3).
-   - $S_0$ is the set of bad primes of the auxiliary data (the cover, $E$, the isomorphism). It is not computed.
+   - The prime range comes from Step 4 of the proof. For $p\ge5$, $p\ne13$, nothing degenerates on the residue disc of the cusp: $X_0(26)$, the model of $E$, the twist $r^2=(qX'/X)^2E_4^2/(gE_6^2)$, and both Wronskians are units there.
    - Independent numerical confirmation for all $5\le p<200$, $p\ne13$ (Proposition 7.7, Remark 7.8): along the curve, the Frobenius first row is a polynomial mod $p^2$ of degree exactly $2p-2$ for $\Lambda_{01}\equiv0$, and not rational for $\Lambda_{01}\equiv p$ (`verification/polyrow.py`, `polyrow_out.txt`).
 
 Given 1 and 2, Propositions 5.5–5.6 give $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\pmod{p^2}$ exactly, so (F3) holds with the explicit polynomial row.
 
 ## Other open points
 
-- Make the exceptional set $S_0$ of Theorem 7.5 explicit (bad primes of $X_0(26)$, of the elliptic curve with $j(E)=j(\tau)$, and of the algebraic twist $\Phi/\Omega^2$). For $p<200$ the numerical checks of Remark 7.8 already agree.
+- Input 1 along the curve: both CM points lie on the level-26 curve, where the rank-3 crystal is now identified with $\mathrm{Sym}^2H^1(E)$ up to twist. An integral frame there is explicit (Katz). Whether the $\theta_x$-direction needed for Theorem B can be controlled from this is open.
 - The period lemma used in Theorem A (cited from the GKZ literature).
 - A Lean formalisation, starting with Theorem A.
 

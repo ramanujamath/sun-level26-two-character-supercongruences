@@ -1077,7 +1077,7 @@ So, by Theorem~\ref{thm:mirror} and Proposition~\ref{prop:ext}, Hypothesis~(F3) 
 the $\theta$-frame is an integral basis of the crystal near the point of maximal unipotent monodromy (an integrality
 statement for the canonical log-extension; on each Teichm\"uller line $x=\omega$ compare the case $\lambda_i=0$ of the
 bound of Kedlaya and Tuitman~\cite[Thm.~2.1]{KT}), and the normalisation $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$.
-The second is proved in Theorem~\ref{thm:L01zero} for $p\notin S_0$, so (F3) is reduced to the first. Conversely, by the formula of Proposition~\ref{prop:F3}, if the constants do not vanish
+The second is proved in Theorem~\ref{thm:L01zero} for $p\ge5$, $p\ne13$, so (F3) is reduced to the first. Conversely, by the formula of Proposition~\ref{prop:F3}, if the constants do not vanish
 modulo $p^2$, then the first row of Frobenius differs from $\ell_p$ modulo $p^2$ by an explicit power series built from
 the mirror maps.
 
@@ -1409,7 +1409,7 @@ checked directly (\texttt{IItest.py}). Finally, by~\eqref{eq:reduce} and Lemma~\
 
 \begin{remark}[the constants $\Lambda_{01},\Lambda_{02}$]\label{rem:constants}
 By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant, and by
-Theorem~\ref{thm:L01zero} it vanishes for $p\notin S_0$. It is the two-parameter analogue of the constant $\alpha_1$ of Beukers and
+Theorem~\ref{thm:L01zero} it vanishes for $p\ge5$, $p\ne13$. It is the two-parameter analogue of the constant $\alpha_1$ of Beukers and
 Vlasenko~\cite{BV4,BV5}: for one-parameter families $f=1-tg$ with a completely symmetric $g$ they prove
 $\alpha_1=p^{-1}\log_p(\gamma^{p-1}/v(0))$, where $\gamma$ is the vertex coefficient of $g$ and $t^\sigma=t^pv$; this
 vanishes for the lift $t\mapsto t^p$ when $\gamma=\pm1$~\cite[Prop.~7.7]{BV3}. The vertex coefficients of $\Lambda_x$
@@ -1422,8 +1422,7 @@ there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop
 \end{remark}
 
 \begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
-There is a finite set $S_0$ of primes, depending only on the auxiliary data $(C'',E,\iota,r)$ of the proof, such that
-for $p\notin S_0$ satisfying (F1)--(F2) we have $\Lambda_{01}=\Lambda_{02}=0$.
+Let $p\ge5$, $p\ne13$, and assume (F1)--(F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$.
 \end{theorem}
 
 \begin{proof}
@@ -1441,17 +1440,19 @@ for an algebraic function $\kappa\in\overline{\Q(C')}$; this is the classical re
 Proposition~\ref{prop:hodge}(2) and~\cite[Prop.~4.1]{Jha26}, the solutions of $\mathcal V_3$ are $\Phi(1,\tau,\tau^2)$
 with $\Phi=q\,X'(q)/(X\sqrt{g(X)})$. This is a meromorphic modular form of weight~$2$ times an algebraic function of
 $t$, so $r=\Phi/\Omega^2$ is algebraic over $\Q(t)$, because $r^2$ is a weight-$0$ function for a finite-index
-subgroup. Hence, over a finite cover $C''$ of $C'$, the map sending $\Omega^2(1,\tau,\tau^2)$ to
+subgroup; in fact $r^2\in\Q(C')$ up to a constant. Hence the map sending $\Omega^2(1,\tau,\tau^2)$ to
 $\Phi(1,\tau,\tau^2)$ is a horizontal isomorphism $\iota:\operatorname{Sym}^2H^1_{\rm dR}(E)\otimes\mathcal R\to
-\mathcal V_3$. Here $\mathcal R$ is the rank-one connection with solution $r$. Its matrix in algebraic frames has
-algebraic entries. Let $S$ be the finite set of points of $C''$ where $\iota$ or $\iota^{-1}$ has a pole, where $E$ or
+\mathcal V_3$. Here $\mathcal R$ is the rank-one connection $d-\frac12d\log r^2$, with solution $r$; it is defined over $\Q(C')$, so
+no further cover is needed. The matrix of $\iota$ in algebraic frames has entries in $\Q(C')$. Let $S$ be the finite
+set of points of $C'$ where $\iota$ or $\iota^{-1}$ has a pole, where $E$ or
 $\mathcal R$ is singular, or which lie over a singular point of $\mathcal V_3$.
 
-\emph{Step 2: the second Frobenius structure and its constant.} On $C''$ minus the residue discs of $S$, with a
+\emph{Step 2: the second Frobenius structure and its constant.} On $C'$ minus the residue discs of $S$, with a
 Frobenius lift $\sigma$, the crystalline Frobenius of $E$ gives $\Phi_E$ on $H^1(E)$ (Berthelot--Ogus). The rank-one
-module $\mathcal R$ has the Frobenius structure $r/r^\sigma$, which is overconvergent because $r$ is algebraic. Put
+module $\mathcal R$ has the Frobenius structure $(r^2/(r^2)^\sigma)^{1/2}$. This is overconvergent: it equals
+$(r^2)^{(1-p)/2}$ times the square root of $(r^2)^p/(r^2)^\sigma\in1+pR^\dagger$, which converges for $p\ge3$. Put
 $\Phi'=\iota\,(\operatorname{Sym}^2\Phi_E\otimes r/r^\sigma)\,(\iota^\sigma)^{-1}$. Its constant matrix in the cycle
-basis is independent of the lift (Dwork's change of lift, as in Proposition~\ref{prop:L01L02}). (For $p\notin S_0$ all these objects have good reduction away from $S$.) So we may compute it
+basis is independent of the lift (Dwork's change of lift, as in Proposition~\ref{prop:L01L02}). So we may compute it
 on the residue disc of the cusp $\infty$ with the lift $q\mapsto q^p$, where $q=X^{-1}(t)$. Over $\Q_p((q))$ the curve
 $E$ is a quadratic twist of the Tate curve $\mathrm{Tate}(Q)$ with $j(\mathrm{Tate}(Q))=j(E)$. This forces $Q=q$,
 because $j(\tau)=1/q+744+\cdots$ in the parameter $q=e^{2\pi i\tau}$ of the width-one cusp~$\infty$ of $X_0(26)$. A
@@ -1463,13 +1464,30 @@ Hence the constant matrix of $\Phi'$ in the basis $(Z,ZL,ZL^2)$, where $L=\log q
 $c\cdot\operatorname{diag}(1,p,p^2)$ for a constant $c\ne0$.
 
 \emph{Step 3: uniqueness.} $\Phi_C$ and $\Phi'$ are Frobenius structures, for the same lift, on the module $\mathcal V_3$
-pulled back to $C''$. They are defined on the complement of finitely many residue discs. The operator $L$ is irreducible
+pulled back to $C'$. They are defined on the complement of finitely many residue discs. The operator $L$ is irreducible
 over $\overline{\Q}(t)$: its monodromy is Zariski dense (proof of Proposition~\ref{prop:hodge}), and irreducibility is
-preserved by passing to the finite cover $C''$, since the monodromy of a finite-index subgroup is still Zariski dense.
+preserved by passing to the finite cover $C'$, since the monodromy of a finite-index subgroup is still Zariski dense.
 It is a Picard--Fuchs operator, so it has regular singularities and rational exponents. By Dwork's uniqueness
 theorem~\cite{DworkUniq} (see also~\cite[Introduction]{Crew}), a Frobenius structure on such an operator is unique up to
 a scalar, so $\Phi_C=\lambda\Phi'$ for a constant $\lambda$. Therefore
 $\Lambda_C=\lambda c\,\operatorname{diag}(1,p,p^2)$, and $a=0$.
+
+\emph{Step 4: the primes.} We check that for $p\ge5$, $p\ne13$, the residue disc $|t|<1$ of the cusp meets none of the
+discs removed in Steps~1--3. Then the region is a connected affinoid with a strict neighbourhood of the annulus
+$\mathcal A_\rho$ in it, which is all that Steps~2--3 use. Removing further discs elsewhere is harmless.
+\begin{itemize}
+\item The modular curve $X_0(26)$ and the map $C'\to C$ have good reduction for $p\nmid26$. The cusp $\infty$ has width one
+and is unramified over $C$.
+\item The model of $E$ is smooth wherever $j\ne0,1728,\infty$ and $p\ge5$, since its discriminant is a power of $2$ and $3$
+times $j^2(j-1728)^{-3}$. On the open disc $|q|<1$, $j=q^{-1}(1+744q+\cdots)$ has no zeros and no values $1728$. The
+point $q=0$ is the cusp, handled by the Tate curve.
+\item $r^2$ is a constant times a unit of $\Z_p[[q]]$. Indeed $\Phi\in1+q\Z[[q]]$; the ratio of $\omega_E$ to
+$\omega_{\rm can}$ squared is a constant times $E_6/E_4\in1+q\Z[[q]]$; and the constants involve only $2$ and $3$.
+\item The Wronskian of the frame of $\mathcal V_3$ is a unit times a power of $g(t)$, and $g\in1+t\Z[t]$. The Wronskian
+of $\operatorname{Sym}^2H^1(E)$ in the canonical frame is a unit. So $\iota$ and $\iota^{-1}$ have no poles on the disc.
+\end{itemize}
+Finally, Dwork's theorem needs only irreducibility, regular singularities and rational exponents, which do not depend
+on $p$.
 \end{proof}
 
 \begin{remark}
@@ -1478,7 +1496,7 @@ description of Frobenius on the Tate curve, and Dwork's theorem that a Frobenius
 differential equation is unique up to a constant. The exact vanishing of the complex constant in
 Remark~\ref{rem:hilbertF1}, i.e.\ $L=\log X^{-1}(t)$ with no additive term, is what makes the Tate parameter equal to
 $q$. Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} give an independent numerical confirmation for
-$5\le p<200$, including any primes of $S_0$ in that range.
+$5\le p<200$.
 \end{remark}
 
 \begin{proposition}[reduction of input~2 to the curve]\label{prop:L01red}
