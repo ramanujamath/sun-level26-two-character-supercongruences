@@ -59,8 +59,8 @@ one-character CM part. We prove the $I_2$ part for all primes $p\ge5$ and all $t
 second-order Lucas congruence for the two-variable generating function and its logarithmic solutions, together
 with the curve identities of the companion paper. We then prove Sun's two congruences (Theorem~B) under an
 explicitly stated hypothesis on the crystalline Frobenius of the underlying two-parameter family of K3 surfaces.
-Beyond standard crystalline theory, the hypothesis reduces to one integrality statement at the point of maximal
-unipotent monodromy. The Frobenius constants there are shown to vanish by comparing, along the level-$26$ curve,
+Beyond standard crystalline theory, the hypothesis reduces to one explicit congruence between power series along
+the level-$26$ curve, which we verify numerically. The Frobenius constants there are shown to vanish by comparing, along the level-$26$ curve,
 with the symmetric square of an elliptic family over $X_0(26)$. The CM
 class is constructed from the modular parametrisation by the Lefschetz $(1,1)$ theorem. Good reduction of the CM
 fibres is proved from an explicit elliptic fibration, and the character of the CM class is pinned down by a finite
@@ -175,7 +175,10 @@ Proposition~\ref{prop:L01L02}, and Theorem~\ref{thm:L01zero} shows that they van
 identifies the restriction to the level-$26$ curve with a twisted symmetric square of an elliptic family over
 $X_0(26)$ and uses Katz's Frobenius on the Tate curve and Dwork's uniqueness theorem. Consequently the third property
 is reduced to an integrality statement at the point of maximal unipotent monodromy (Section~\ref{sec:frob}): the
-$\theta$-frame is an integral basis of the crystal there. The first two properties are standard crystalline theory. The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
+$\theta$-frame is an integral basis of the crystal there. The first two properties are standard crystalline theory.
+Proposition~\ref{prop:curveB} gives a second reduction that works only along the curve: Theorem~B follows from the
+specialisation property alone, together with one explicit congruence of power series (C). We have checked (C) for all
+$5\le p\le97$. The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
 Katz--Messing compatibility of cycle classes, Borel density, and the modularity and the evaluation of $\theta Z$ at
 the CM points proved in~\cite{Jha26}. Good reduction of the CM fibres outside $S'_{t_0}$ is proved in
 Proposition~\ref{prop:goodred}, from an explicit Weierstrass model. The CM character is not assumed: it is forced by
@@ -1506,57 +1509,82 @@ $5\le p<200$.
 \end{remark}
 
 \subsection{A route to Theorem~B along the curve}
-Theorem~\ref{thm:L01zero} also gives a route to Theorem~B that avoids (F3) and the four-dimensional $\theta$-frame.
+Theorem~\ref{thm:L01zero} also gives a route to Theorem~B that avoids (F1), (F3) and the four-dimensional
+$\theta$-frame.
 Along $C$ use the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ of $\mathcal V_3$ and the lift
 $t\mapsto t^p$. Let $y=y_0|_C=(1+2t)Z$, $h=\log(X^{-1}(t)/t)$, and let $W_y$ be built from $w=(y,yh,yh^2)$ as in
 Proposition~\ref{prop:L01red}. Let $\mathcal U$ be the complement in the $t$-line of the residue discs of $\infty$ and
 of the zeros of $g(t)(1+2t)$; it contains the disc $|t|<1$.
 
 \begin{proposition}[Theorem~B along the curve]\label{prop:curveB}
-Let $t_0\in\{1/9,1/16\}$ and $p\notin S'_{t_0}$. Assume (F1)--(F2) at $p$, and:
+Let $t_0\in\{1/9,1/16\}$ and $p\notin S'_{t_0}$. Assume (F2) at $p$ and:
 \begin{enumerate}
-\item[(I$_C$)] on $\mathcal U$ the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ is an integral basis of
-$\mathcal V_3$ adapted to the Hodge filtration, and of the logarithmic extension at $t=0$;
-\item[(C)] the first entry $\varphi_0$ of the power series row $\bigl(y,\;pyh,\;p^2yh^2\bigr)(W_y^\sigma)^{-1}$ satisfies
-$\varphi_0\equiv T_0(t)=\sum_{k<p}S_k\bigl(\tfrac t{1+2t}\bigr)t^k\pmod{p^2}$ in $\Z_p[[t]]$.
+\item[(C)] the power series row $(\varphi_0,\varphi_1,\varphi_2)=\bigl(y,\;pyh,\;p^2yh^2\bigr)(W_y^\sigma)^{-1}$ satisfies, in
+$\Z_p[[t]]$,
+\[
+\varphi_0\equiv T_0(t)=\sum_{k<p}S_k\bigl(\tfrac t{1+2t}\bigr)t^k\pmod{p^2},\qquad\varphi_1\equiv0\pmod p,\qquad
+\varphi_2\equiv0\pmod{p^2}.
+\]
 \end{enumerate}
 Then~\eqref{eq:II} holds at $p$.
 \end{proposition}
 
 \begin{proof}
-By Theorem~\ref{thm:L01zero} and the proof of Proposition~\ref{prop:L01red} (with $Z$ replaced by $y$, a rational
-change of frame), $\Lambda_C=\operatorname{diag}(1,p,p^2)$ and the first row of $\Phi_C$ on $|t|<1$ is
-$\bigl(y,pyh,p^2yh^2\bigr)(W_y^\sigma)^{-1}$. By (I$_C$) and (F1), the entries of $\Phi_C$ lie in the ring $R^\dagger$ of
-integral overconvergent functions on $\mathcal U$, and the first row is $(\varphi_0,\varphi_1,\varphi_2)$ with
-$\varphi_1\equiv0\pmod p$ and $\varphi_2\equiv0\pmod{p^2}$.
+Let $R^\dagger$ be the ring of integral overconvergent functions on $\mathcal U$.
 
-The map $R^\dagger/p^2\to(\Z/p^2)[[t]]$ given by expansion at $t=0$ is injective. Modulo $p$, $R^\dagger/p$ is a
-ring of rational functions on the special fibre of $\mathcal U$, which contains $t=0$, so it injects into $\F_p[[t]]$. If
-the expansion of $f\in R^\dagger$ vanishes modulo $p^2$, then $f\in pR^\dagger$, and applying this to $f/p$ gives
-$f\in p^2R^\dagger$. Now $T_0\in\Z_p[t,(1+2t)^{-1}]\subset R^\dagger$, so (C) gives $\varphi_0\equiv T_0$ in $R^\dagger/p^2$,
-and hence $\theta_t\varphi_0\equiv\theta_tT_0=\Theta$.
+\emph{The first row is overconvergent with bounded denominators.} By (F2), $\mathcal V_3$ along $C$ is an
+overconvergent $F$-isocrystal on $\mathcal U$ minus the disc of the cusp, with a Frobenius structure for the lift
+$t\mapsto t^p$. Its Frobenius matrix in an integral basis has entries in $R^\dagger$. The frame $(\omega,\nabla_{\theta_t}
+\omega,\nabla^2_{\theta_t}\omega)$ consists of algebraic de Rham classes, regular on $\mathcal U$. Its Wronskian is a unit
+times $g^{-3/2}(1+2t)^3$, which has no zeros on $\mathcal U$. So the change of basis lies in $\mathrm{GL}_3(R^\dagger[1/p])$,
+and the Frobenius matrix $\Phi_C$ in our frame has entries in $p^{-m}R^\dagger$ for some $m$. Near the cusp the frame is a
+basis of the logarithmic extension, since $W_y(0)=\operatorname{diag}(1,1,2)$. Theorem~\ref{thm:L01zero} and the proof of
+Proposition~\ref{prop:L01red}, with $Z$ replaced by $y$, which is a rational change of frame, give
+$\Lambda_C=\mu\operatorname{diag}(1,p,p^2)$. Here $\mu^2=1$ by the duality of (F2); its sign is fixed below. Hence on
+$|t|<1$ the first row of $\Phi_C$ is $\mu(\varphi_0,\varphi_1,\varphi_2)$, with $(\varphi_0,\varphi_1,\varphi_2)$ the power
+series of~(C). The
+two descriptions agree on an annulus $r<|t|<1$, so the first row is an element of $p^{-m}R^\dagger$ on all of
+$\mathcal U$, the disc of the cusp included.
 
-At $P_0$ we have $t_0,1+2t_0,g(t_0)\in\Z_p^\times$ for $p\notin S'_{t_0}$: indeed $g(1/9)=2^5\cdot13^2/3^8$ and
-$g(1/16)=5\cdot13/2^6$. So $t_0\in\mathcal U$. Horizontality gives $(\Phi_C)_{1\cdot}=\theta_t(\Phi_C)_{0\cdot}+
-p(\Phi_C)_{0\cdot}M^\sigma$, where the first column of $M$ has only its last entry nonzero. Hence
-$(\Phi_C)_{10}\equiv\theta_t\varphi_0\pmod{p^2}$, because $\varphi_2\equiv0$. The transport from $t_0^p$ to $t_0$ is handled
-as in Proposition~\ref{prop:point}. For $\lambda=c_1\omega+\kappa\nabla_{\theta_t}\omega$ this gives
-$(\lambda\Phi_C(P_0)T_{P_0})_0\equiv c_1T_0+\kappa\Theta=\Sigma\pmod{p^2}$, with no correction term. The rest is the proof
-of Theorem~B: $\lambda$ is an eigenvector with eigenvalue $p\psi(p)$ by (F2) and Proposition~\ref{prop:alg}, and
-$\psi=\chiCM$ by the same finite check.
+\emph{Identity principle.} If $f\in R^\dagger$ has expansion at $t=0$ in $p^k\Z_p[[t]]$, then $f\in p^kR^\dagger$. For
+$k=1$: $R^\dagger/p$ is a ring of rational functions on the special fibre of $\mathcal U$, which contains $t=0$, so it
+injects into $\F_p[[t]]$. For general $k$, apply this to $f/p$ and induct. Apply this to $p^m(\varphi_0-T_0)$, to
+$p^m\varphi_1$ and to $p^m\varphi_2$, which lie in $R^\dagger$ because $\mu=\pm1$, using $T_0\in\Z_p[t,(1+2t)^{-1}]\subset R^\dagger$. By~(C) we get
+$\varphi_0\equiv T_0\pmod{p^2R^\dagger}$, $\varphi_1\in pR^\dagger$ and $\varphi_2\in p^2R^\dagger$. In particular the first row is
+integral.
+
+\emph{The sign $\mu$.} The frame vectors are integral, being algebraic de Rham classes on the good model and their
+derivatives. Take a point $P\in\mathcal U$ over some $W(\F_q)$ with $T_0(P)\in\Z_q^\times$; it exists because $T_0(0)=1$,
+so $T_0\not\equiv0\pmod p$. As in Step~1 of the proof of Proposition~\ref{prop:row}, now using
+$\varphi_1,\varphi_2\equiv0\pmod p$, the $\omega$-coordinate $\mu\varphi_0(P)\equiv\mu T_0(P)$ is congruent modulo $p$ to
+the action of $p^2\mathrm{Frob}^{-1}$ on $\mathrm{Fil}^2$. By~(F2) and~\cite[XXII]{SGA7} this action is the Hasse--Witt
+invariant, which is congruent to $F_p(P)=T_0(P)$. Hence $\mu\equiv1\pmod p$, and so $\mu=1$.
+
+\emph{Evaluation.} At $P_0$ we have $t_0,1+2t_0,g(t_0)\in\Z_p^\times$ for $p\notin S'_{t_0}$: indeed
+$g(1/9)=2^5\cdot13^2/3^8$ and $g(1/16)=5\cdot13/2^6$. So $t_0\in\mathcal U$. The connection matrix $M$ of the frame has
+entries in $R^\dagger$, because the coefficients of $L$ are integral and $g$ is a unit on $\mathcal U$. Its first column has
+only its last entry nonzero. Horizontality gives $(\Phi_C)_{1\cdot}=\theta_t(\Phi_C)_{0\cdot}+p(\Phi_C)_{0\cdot}M^\sigma$.
+So $(\Phi_C)_{10}\equiv\theta_t\varphi_0\equiv\Theta\pmod{p^2}$, and $(\Phi_C)_{1k}\equiv0\pmod p$ for $k\ge1$.
+
+The transport $T$ from $t_0^p$ to $t_0$ is the Taylor series of the connection with displacement
+$\log(t_0^p/t_0)\in p\Z_p$. As in Proposition~\ref{prop:point}, $T_{00}\equiv1\pmod{p^2}$ and $T_{k0}\equiv0\pmod p$ for
+$k\ge1$. For $\lambda=c_1\omega+\kappa\nabla_{\theta_t}\omega$ this gives
+$(\lambda\Phi_C(P_0)T)_0\equiv c_1T_0+\kappa\Theta=\Sigma\pmod{p^2}$, with no correction term.
+
+On the other hand, $\lambda$ is an eigenvector of the Frobenius of $X_{P_0}$ with eigenvalue $p\psi(p)$, by (F2) and
+Proposition~\ref{prop:alg}. Its first coordinate in our frame is $c_1$, and this needs no integrality. So
+$\Sigma\equiv p\psi(p)c_1\pmod{p^2}$, and $\psi=\chiCM$ by the finite check in the proof of Theorem~B.
 \end{proof}
 
-\begin{remark}[status of (I$_C$) and (C)]\label{rem:curveB}
-Condition (C) is an explicit congruence between power series. Modulo $p$ it is the Lucas congruence $y\equiv
-T_0\,y(t^p)$, restricted to the curve. The script \texttt{curvecong.py} checks it modulo $p^2$ for $5\le p\le97$,
-$p\ne13$, to $5p+55$ terms, together with $\varphi_1\equiv0\pmod p$ and $\varphi_2\equiv0\pmod{p^2}$
-(\texttt{curvecong\_out.txt}). Thus the first row of Frobenius along the curve, in the frame of $\omega$, is
-congruent modulo $p^2$ to the restriction of $\ell_p=(F_p,\dots)$: the curve analogue of (F3), with no constant
-term. Condition (I$_C$) is a rank-$3$ integrality statement. By Theorem~\ref{thm:L01zero} the crystal $\mathcal V_3$ is
-$\operatorname{Sym}^2H^1(E)\otimes\mathcal R$. The frame $\operatorname{Sym}^2(\omega_E,\nabla\omega_E)$ is integral
-wherever the Kodaira--Spencer map of $E$ is an isomorphism, and at the cusp it is Katz's canonical log-frame. So
-(I$_C$) reduces to checking that the explicit algebraic matrix $\iota$ lies in $\mathrm{GL}_3(R^\dagger)$. Together, (I$_C$)
-and (C) replace input~1 and (F3) in Theorem~B.
+\begin{remark}[status of (C)]\label{rem:curveB}
+Proposition~\ref{prop:curveB} does not use (F1), (F3), the four-dimensional $\theta$-frame, or any integrality of the
+curve frame as a basis: the identity principle supplies integrality from (C). Theorem~\ref{thm:L01zero} enters only
+through its Steps~1--4, which concern $\Lambda_C$ directly and use only (F2). So, beyond the standard specialisation property
+(F2), Theorem~B is reduced to the explicit power-series congruence (C). Modulo $p$, the first part of (C) is the Lucas
+congruence $y\equiv T_0\,y(t^p)$, restricted to the curve. The script \texttt{curvecong.py} checks all three parts
+of (C) for $5\le p\le97$, $p\ne13$, on all $5p+55$ computed coefficients (\texttt{curvecong\_out.txt}). Thus the
+first row of Frobenius along the curve, in the frame of $\omega$, is congruent modulo $p^2$ to the restriction of
+$\ell_p=(F_p,\dots)$. This is the curve analogue of (F3), with no constant term.
 \end{remark}
 
 \begin{proposition}[reduction of input~2 to the curve]\label{prop:L01red}

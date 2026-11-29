@@ -18,7 +18,7 @@ Both points lie on the level-26 curve $x=t/(1+2t)$, $z=t$, at $t_0=1/9$ and $t_0
 | Status | Statement |
 |---|---|
 | **Proved** (Theorem A) | For $p\ge5$ and any $t$ with $1+2t$ a $p$-adic unit, the truncated combination $\mathcal I=(1-t)T_1-tT_0-\frac{t(1+t)}{1+2t}T_x$ satisfies $\mathcal I\equiv -p\,t\,(1+4t)^{(p-1)/2}\pmod{p^2}$. This yields the second character $((1+4t)/p)$. The only cited input is the period lemma for the two logarithmic solutions (Batyrev, Stienstra, Hosono–Lian–Yau). The power-series identities it is used for are verified to order $t^{150}$. |
-| **Conditional** (Theorem B) | Sun's two congruences, for $p\notin\{2,3,5,7,11,13\}$ and $p\notin\{2,3,5,7,13\}$ respectively, assuming Hypothesis 5.1 on the crystalline Frobenius $\Phi$ of the two-parameter family. Apart from standard crystalline facts, this now comes down to **one remaining input**, the integral θ-frame at the MUM point; see below. Everything else is proved: good reduction of the CM fibres (Proposition 7.1); the CM character, determined from exact sums at seven (resp. twelve) test primes; the structure of $\Phi$ at the MUM point (Proposition 5.3); and the all-order Lucas congruences for $F$ and the mirror maps (Proposition 3.3, Theorem 3.6). |
+| **Conditional** (Theorem B) | Sun's two congruences, for $p\notin\{2,3,5,7,11,13\}$ and $p\notin\{2,3,5,7,13\}$ respectively, assuming Hypothesis 5.1 on the crystalline Frobenius $\Phi$ of the two-parameter family. Apart from standard crystalline facts, this now comes down to **one explicit power-series congruence (C) along the level-26 curve** (Proposition 7.7), verified for $5\le p\le97$; alternatively, to the integral θ-frame at the MUM point. See below. Everything else is proved: good reduction of the CM fibres (Proposition 7.1); the CM character, determined from exact sums at seven (resp. twelve) test primes; the structure of $\Phi$ at the MUM point (Proposition 5.3); and the all-order Lucas congruences for $F$ and the mirror maps (Proposition 3.3, Theorem 3.6). |
 | **Proved** (Theorem C) | The congruence at $t=-1$ modulo $p^3$. |
 
 Theorem B reduces to Theorem A together with the CM congruences $7T_0+22\Theta\equiv7p(-39/p)$ and $13T_0+45\Theta\equiv13p(-2/p)$. The CM congruences come from a rational (1,1)-class on the K3 fibre at $\tau_0=i\sqrt{3/26}$ (resp. $i\sqrt{5/26}$) and from the Katz–Messing theorem.
@@ -59,14 +59,20 @@ Hypothesis 5.1 has three parts: (F1) Mazur divisibility in an integral Hodge-ada
 
 Given 1 and 2, Propositions 5.5–5.6 give $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\pmod{p^2}$ exactly, so (F3) holds with the explicit polynomial row.
 
-## Alternative to input 1: the curve route (Proposition 7.7)
+## The curve route (Proposition 7.7): Theorem B from (F2) and one congruence
 
-Theorem B only uses the class $\lambda=c_1\omega+\kappa\nabla_{\theta_t}\omega$, which lies in the rank-3 crystal along the level-26 curve. Since the Frobenius constants there are now known to vanish (Theorem 7.5), the Frobenius first row along the curve is an explicit power series. Proposition 7.7 proves Sun's congruences from (F1), (F2) and two curve statements, without (F3) and without the four-dimensional θ-frame:
+Theorem B only uses the class $\lambda=c_1\omega+\kappa\nabla_{\theta_t}\omega$, which lies in the rank-3 crystal along the level-26 curve. The Frobenius constants there vanish (Theorem 7.5), so the Frobenius first row along the curve, in the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ and with the lift $t\mapsto t^p$, is an explicit power series $(\varphi_0,\varphi_1,\varphi_2)=(y,pyh,p^2yh^2)(W_y^\sigma)^{-1}$.
 
-- **(I_C)** The curve frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ is an integral, Hodge-adapted basis away from the discs of $g(t)(1+2t)=0$ and $\infty$, and of the log-extension at $t=0$. Via $\mathcal V_3\cong\mathrm{Sym}^2H^1(E)\otimes\mathcal R$ this reduces to checking that an explicit algebraic matrix is invertible over the overconvergent ring.
-- **(C)** An explicit congruence of power series: the first entry of the curve Frobenius row in the frame of $\omega$ is $\equiv T_0(t)=\sum_{k<p}S_k(t/(1+2t))t^k\pmod{p^2}$. Modulo $p$ this is the Lucas congruence. Modulo $p^2$ it is checked for $5\le p\le 97$, $p\ne13$, on all $5p+55$ computed coefficients (`verification/curvecong.py`, `curvecong_out.txt`).
+**(C)** $\varphi_0\equiv T_0(t)=\sum_{k<p}S_k(t/(1+2t))t^k \pmod{p^2}$, $\varphi_1\equiv0\pmod p$, $\varphi_2\equiv0\pmod{p^2}$, in $\mathbb Z_p[[t]]$.
 
-Given these, the identity principle for overconvergent functions modulo $p^2$ carries the congruence from the disc $|t|<1$ to the CM point. There is no correction term, since the constants vanish.
+Proposition 7.7 proves Sun's congruences from (F2) and (C) alone. It needs neither (F1) nor (F3), nor the θ-frame, nor any integrality of the curve frame:
+
+- the Frobenius matrix in the algebraic curve frame is overconvergent with bounded $p$-denominators;
+- the identity principle (expansion at $t=0$ is injective on $R^\dagger/p^k$) upgrades (C) to an identity of overconvergent functions;
+- the sign $\Lambda_{00}=\pm1$ is fixed by Hasse–Witt;
+- evaluation at the CM point gives $c_1T_0+\kappa\Theta\equiv p\psi(p)c_1$, with no correction term.
+
+(C) holds for $5\le p\le 97$, $p\ne13$, on all $5p+55$ computed coefficients (`verification/curvecong.py`, `curvecong_out.txt`). Modulo $p$ its first part is the proved Lucas congruence. **Proving (C) modulo $p^2$ for all $p$ is now the main open problem.** It is a concrete supercongruence between explicit series on the curve.
 
 ## Other open points
 
