@@ -61,6 +61,7 @@ Given 1 and 2, Propositions 5.5–5.6 give $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\p
 
 ## Other open points
 
+- Input 1 via Dwork crystals. Write $S_n(x)=\mathrm{CT}_{u,v,w}\,Q^n$ with $Q=(1+u)(1+x(1+w)/u)(1+v)(1+x(1+w)/(wv))$, so that $F=\mathrm{CT}\,1/(1-zQ)$. Beukers–Vlasenko's $k$-th Hasse–Witt decomposition (Dwork crystals III, Thm 4.2 and Cor 5.9) applies to any Laurent polynomial. With $k=2$ it would give the Frobenius on $\langle\omega,\theta_z\omega,\theta_x\omega\rangle$ modulo $p^2$, with entries in the completion of $\mathbb Z_p[x,z]$ localised at the Hasse–Witt determinants $hw^{(1)},hw^{(2)}$, without geometry. Two limitations: their excellent-lift results are one-parameter only (completely symmetric $g$), and the localisation fails at supersingular CM points. So this would cover the ordinary primes only.
 - Input 1 along the curve: both CM points lie on the level-26 curve, where the rank-3 crystal is now identified with $\mathrm{Sym}^2H^1(E)$ up to twist. An integral frame there is explicit (Katz). Whether the $\theta_x$-direction needed for Theorem B can be controlled from this is open.
 - The period lemma used in Theorem A (cited from the GKZ literature).
 - A Lean formalisation, starting with Theorem A.
