@@ -651,7 +651,9 @@ motive over $\Z$, and $\operatorname{Ext}^1(\Q(0),\Q(1))=\Z^\times\otimes\Q=0$ t
 relevant extension classes is the constant term of $Y_1/F-\log z$ and $Y_x/(2F)-\log x$, which is $0$ by our
 normalisation of $\cA$ and $\cG$. (For Calabi--Yau threefolds the first nonzero constant sits in
 $\operatorname{Ext}^1(\Q(0),\Q(3))=K_5(\Z)\otimes\Q$, which is the source of $\zeta_p(3)$; for K3 surfaces the
-corresponding group $K_3(\Z)\otimes\Q$ vanishes.)
+corresponding group $K_3(\Z)\otimes\Q$ vanishes.) Finally, the family is Hilbert modular for $\Q(\sqrt{13})$
+(Section~\ref{sec:hilbert}), and Remark~\ref{rem:hilbertF1} explains how this would reduce (F1) to the Frobenius
+structure at a cusp.
 
 Polynomiality~(F4) is what one expects from an ``excellent'' lift in the sense of~\cite{BV3}. It is consistent with
 the conclusion of Proposition~\ref{prop:row}, which shows that the row is in fact the polynomial row $\ell_p$.
@@ -1188,6 +1190,56 @@ Torus point counts at the two $1/\pi$ points fit
 $N_p=p^2-5p+18+a_T(p)+p\leg{1+4t_0}p+p\,\chiCM(p)$ for all primes $5<p<520$ outside the exceptional ones. Here $a_T$ is
 the CM trace: Sun's value $4ax^2-2p$, and $0$ at primes inert in the CM field.
 
+\subsection{The two-parameter Picard--Fuchs system and $\Q(\sqrt{13})$}\label{sec:hilbert}
+\begin{observation}\label{obs:PF2}
+$F(x,z)$ is annihilated by the second-order operator
+\begin{align*}
+P_1={}&-6\theta_z^2+6\theta_z\theta_x-\theta_x^2+z\bigl[(6+8x)\theta_z^2+(6+8x-16x^2)\theta_z\theta_x
++(3-9x+6x^2)\theta_x^2\\
+&+(12+16x-16x^2)\theta_z+(6-7x+2x^2)\theta_x+6+2x-4x^2\bigr],
+\end{align*}
+and by a second operator $P_2$ with leading part $26\theta_z^2-30\theta_z\theta_x+9\theta_x^2$ and coefficients of
+bidegree at most $(2,2)$ in $(x,z)$ (script \texttt{pfops2.py}; both checked on all coefficients up to $z^{45}$ by
+\texttt{pfcheck2.py}). These two operators span all operators of order at most $2$ with coefficients of bidegree at
+most $(2,2)$, up to multiplying $P_1$ by $z$.
+\end{observation}
+
+At $(x,z)=(0,0)$ the leading symbols generate the indicial ideal
+$(\theta_x^2-6\theta_z\theta_x+6\theta_z^2,\ \theta_z(6\theta_x-7\theta_z))$. Its inverse system in degree $2$ is spanned
+by $3\ell_z^2+7\ell_z\ell_x+3\ell_x^2$, so the quadratic logarithmic solution is
+\[
+y_3=\tfrac12F\,(3\ell_z^2+7\ell_z\ell_x+3\ell_x^2)+\cdots .
+\]
+We confirmed this by solving $P_1y=P_2y=0$ for $y$ of degree $2$ in $\ell_z,\ell_x$ with unknown power-series
+coefficients (script \texttt{quadsol13.py}): the quadratic part is forced to be a multiple of
+$3\ell_z^2+7\ell_z\ell_x+3\ell_x^2$. In particular $q=3\ell_z^2+7\ell_z\ell_x+3\ell_x^2$ in
+Proposition~\ref{prop:Lambda}.
+
+The discriminant of $q$ is $49-36=13$, which is not a square. Hence the rank-$4$ transcendental lattice, of signature
+$(2,2)$, is not split over $\Q$: its even Clifford algebra has centre $\Q(\sqrt{13})$, and the period domain is the
+Hilbert modular surface for $\Q(\sqrt{13})$ rather than a product of two modular curves. We therefore expect the
+family $X_{x,z}$ to be, up to a change of parameters, the Elkies--Kumar family of K3 surfaces for discriminant
+$13$~\cite{EK}: the Shioda--Inose partners of principally polarised abelian surfaces with real multiplication by the ring
+of integers of $\Q(\sqrt{13})$. Three facts fit this picture. The level is $26=2\cdot13$. The $I_2$ class on the
+level-$26$ curve corresponds to the line $H_1$, which is spanned by $y_1-y_2$: indeed $y_1-y_2=F\log(1+2t)+\cA-\frac12\cG$ vanishes identically on the curve (checked to $t^{13}$, script \texttt{h1check.py}). Moreover
+$q(1,-1)=-1\neq0$, so it is not isotropic, as Proposition~\ref{prop:hodge} requires. And at $t=1/9$ the parameter
+$\alpha$ of the $I_2$ fibres is $\varepsilon^2$, with $\varepsilon=(3+\sqrt{13})/2$ the fundamental unit. The
+level-$26$ curve would then be a modular curve on the Hilbert modular surface, and the CM points correspond to abelian
+surfaces with CM by quartic CM fields containing $\Q(\sqrt{13})$.
+
+\begin{remark}[Hilbert modular route to (F1)]\label{rem:hilbertF1}
+If the identification with the Elkies--Kumar family is made explicit, (F1) reduces to classical statements. The
+Shioda--Inose structure is an algebraic correspondence, so it identifies our crystal with the corresponding rank-$4$
+piece of $\wedge^2H^1$ of the abelian surfaces, compatibly with Frobenius. At the cusp of the Hilbert modular surface,
+the Mumford--Tate degeneration gives a Frobenius that is diagonal in the canonical $q$-coordinates $(q_1,q_2)$, with
+diagonal $(1,p,p,p^2)$ on this piece. In our coordinates $\log q_i$ is a $\Q(\sqrt{13})$-linear combination of
+$y_1/y_0$ and $y_2/y_0$ plus a constant $c_i$. Our normalisation $\cA(0)=\cG(0)=0$ makes the constants $c_i$ vanish
+for the coordinates $(z,x)$, and $\Lambda_{01},\Lambda_{02}$ are the $p$-adic logarithms of the corresponding leading
+coefficients. So (F1) is equivalent to the canonical $q$-coordinates having leading coefficients that are roots of unity
+as functions of $(x,z)$. Proving this requires the explicit parameter change to the Elkies--Kumar model and its
+$q$-expansion at the cusp, which we have not carried out.
+\end{remark}
+
 \subsection{The CM character and $X_0(26)$}
 Write $g=(1+4t)k(t)$ with $k=1-2t-15t^2-16t^3$. The curve $u^2=g(t)$ is the elliptic curve $26a1\cong X_0(26)/W_2$,
 and $y^2=k(t)$ is $26b1\cong X_0(26)/W_{13}$. One proves this by comparing the $j$-invariant and the traces of
@@ -1237,6 +1289,8 @@ threefolds from the Picard--Fuchs equations}, arXiv:2405.08067.
 formulas for $1/\pi$}, Mathematics \textbf{1} (2013), 9--30.
 \bibitem{Cremona} J.~E.~Cremona, \emph{Classical invariants and 2-descent on elliptic curves}, J.\ Symbolic
 Comput.\ \textbf{31} (2001), 71--87.
+\bibitem{EK} N.~D.~Elkies and A.~Kumar, \emph{K3 surfaces and equations for Hilbert modular surfaces}, Algebra Number
+Theory \textbf{8} (2014), 2297--2411.
 \bibitem{GH} P.~Griffiths and J.~Harris, \emph{Principles of algebraic geometry}, Wiley, New York, 1978.
 \bibitem{GZ12} V.~J.~W.~Guo and J.~Zeng, \emph{New congruences for sums involving Ap\'ery numbers or central Delannoy
 numbers}, Int.\ J.\ Number Theory \textbf{8} (2012); arXiv:1008.2894.

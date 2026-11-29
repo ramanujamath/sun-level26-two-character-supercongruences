@@ -63,3 +63,10 @@ goodred.py (uses upoly.py)
     S'_{1/16} = {2,3,5,7,11,13,17}), checks #E_w(F_p) = #Jac(F_p) at 93 fibres, and checks that
     the test sets T_{1/9} = {17,...,41}, T_{1/16} = {19,...,67} detect every quadratic character
     unramified outside S'.  Run time: under a minute.
+
+pfops2.py, pfcheck2.py, quadsol13.py, h1check.py  (Section 9, Hilbert modular structure)
+    pfops2.py: finds the two second-order operators P1, P2 annihilating F (exact rational linear algebra),
+      saves pfexact.pkl.  pfcheck2.py: checks P1 F = P2 F = 0 on all coefficients up to z^45.
+    quadsol13.py: solves P1 y = P2 y = 0 for y quadratic in log z, log x; the quadratic part is forced
+      to be proportional to 3 lz^2 + 7 lz lx + 3 lx^2 (discriminant 13).
+    h1check.py: y1 - y2 = F log(1+2t) + A - G/2 vanishes on the level-26 curve (the I2 line H_1).

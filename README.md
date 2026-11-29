@@ -47,6 +47,7 @@ cd manuscript && latexmk -pdf main.tex
 ## Open points
 
 - The normalisation (F1). Proposition 5.3 shows that, given (F2)–(F4), the matrix $\Lambda=U^{-1}\Phi U^\sigma$ is automatically constant and triangular with diagonal $(1,p,p,p^2)$; $\Lambda_{00}=1$ follows from the pairing and the Hasse–Witt congruence. What remains is two constants: the constant terms of $\Phi_{01},\Phi_{02}$ must vanish mod $p^2$. These are the two-parameter analogues of the $\alpha_1$ of Beukers–Vlasenko (arXiv:2109.10427, Dwork crystals III Prop. 7.7), whose vertex-coefficient argument would give $0$ here, since all vertex coefficients of $\Lambda_x$ are the monomials $1,x,x^2$. Carrying it out needs the second Hasse–Witt decomposition of the Dwork crystal over $\mathbb Z_p[[x,z]]$.
+- New structural fact (Section 9.3): the two-parameter Picard–Fuchs system has indicial ideal $(\theta_x^2-6\theta_z\theta_x+6\theta_z^2,\ \theta_z(6\theta_x-7\theta_z))$ and quadratic log solution $\tfrac12F(3\ell_z^2+7\ell_z\ell_x+3\ell_x^2)+\dots$, of discriminant $13$. So the family is Hilbert modular for $\mathbb Q(\sqrt{13})$ (expected: the Elkies–Kumar $D=13$ family), and the level-26 curve is a modular curve on it. An explicit identification with the Elkies–Kumar model and its $q$-expansion at the cusp would reduce (F1) to the classical Frobenius structure of the Mumford–Tate degeneration (Remark 9.2).
 - The polynomiality (F4) of the first Frobenius row mod $p^2$.
 - A Lean formalisation, starting with Theorem A.
 
