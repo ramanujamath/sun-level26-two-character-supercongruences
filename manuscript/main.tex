@@ -1417,8 +1417,39 @@ equals $1$. The complex counterpart is known exactly: along the level-$26$ curve
 Hauptmodul, $t\exp(\cA/F)|_{\text{curve}}=X^{-1}(t)=t+4t^3+4t^4+42t^5+92t^6+634t^7+\cdots$ (Section~\ref{sec:hilbert}),
 so $Y_1=2\pi i\tau\,F$ on the curve with no additive constant. Conceptually, the limit at the point of maximal
 unipotent monodromy should be a mixed Tate motive over $\Z$, and $\operatorname{Ext}^1(\Q(0),\Q(1))=\Z^\times\otimes\Q=0$
-there. The constants would matter for a refinement of
-Theorem~B modulo $p^3$; for the congruences modulo $p^2$ they are invisible, as the proof shows.
+there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop:F3}.
+\end{remark}
+
+\begin{remark}[a numerical determination of $\Lambda_{01}$ modulo $p^2$]\label{rem:L01num}
+Along the level-$26$ curve $C$ the constant can be computed from the rank-$3$ crystal $\mathcal V_3$ alone. Take the
+lift $t\mapsto t^p$ and the algebraic frame $(\omega,\nabla_{\theta_t}\omega,\nabla_{\theta_t}^2\omega)$. By
+Proposition~\ref{prop:hodge}(2) and Remark~\ref{rem:hilbertF1} the solutions are $Z,ZL,ZL^2$ with $Z=y_0|_C/(1+2t)$,
+$L=\log X^{-1}(t)$. By the proof of Proposition~\ref{prop:L01L02}, the cycle-side matrix on $H/H_1$ is
+$\Lambda_C=\begin{psmallmatrix}1&a&b\\0&p&c\\0&0&p^2\end{psmallmatrix}$ with $a=\Lambda_{01}$. The relation
+$N\Lambda_C=p\Lambda_CN$ gives $c=2pa$, and the duality (F2) gives $b=a^2$, so $\Lambda_C=\operatorname{Sym}^2
+\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$. Write $U=W\,T(\log t)$ with $W$ free of logarithms and
+$w=(Z,Zh,Zh^2)$ its first row, $h=\log(X^{-1}(t)/t)$. Then the first row of the Frobenius matrix is
+\[
+\varphi_a=\bigl(w_0,\;aw_0+pw_1,\;a^2w_0+2apw_1+p^2w_2\bigr)\,(W^\sigma)^{-1},
+\]
+a power series in $t$. For the true value of $a$ it is overconvergent, so its reduction modulo $p^2$ is a rational
+function with poles only on the singular locus. Since $\varphi_a$ is affine in $a/p$ modulo $p^2$, at most one class of
+$a$ modulo $p^2$ can make it rational, unless the coefficient of $a/p$ is itself rational. The script
+\texttt{lam01.py} computes $\varphi_a$ modulo $p^2$ and the Berlekamp--Massey linear complexity of both $p$-adic
+digits of each entry. For $5\le p\le37$, $p\ne13$, the result is the same:
+\begin{itemize}
+\item for $a\equiv0$ every digit has linear complexity at most $2p$ (e.g.\ $9,13,21,33$ for $p=5,7,11,17$), stable as
+the number of terms grows, and the third entry vanishes modulo $p^2$;
+\item for $a\equiv p$ the second digits of $\varphi_0,\varphi_1$ have linear complexity about half the number of terms
+used, the generic value for a non-rational series.
+\end{itemize}
+So, granting a degree bound of order $p$ for the overconvergent entries modulo $p^2$ (which the data satisfy with a wide
+margin), $\Lambda_{01}\equiv0\pmod{p^2}$ for these primes. This is the numerical form of input~2. A proof for all $p$
+would follow from Katz's computation of Frobenius on the Tate curve~\cite{Katz73}, applied to an elliptic curve
+$E\to C'$ over a finite cover with $\mathcal V_3\cong\operatorname{Sym}^2H^1(E)$ as $F$-crystals and Tate parameter
+$X^{-1}(t)$ at the cusp, since then $a=0$ exactly. Such $E$ should come from the Shioda--Inose structure on the
+Picard-rank-$19$ fibres over $C$~\cite{Morrison}, with $E$ the universal curve over $X_0(26)$; making the
+crystalline compatibility precise is what remains.
 \end{remark}
 
 \begin{remark}
@@ -1588,7 +1619,8 @@ restricted to the curve is an affine function of $\tau$ equal to $\log t+O(t)$, 
 $2\pi i\tau$ exactly. Thus the complex extension constant at the point of maximal unipotent monodromy vanishes in the
 direction of the curve. If the identification with the Elkies--Kumar family were made explicit, the Frobenius structure
 of the Mumford--Tate degeneration at the cusp would give the $p$-adic statement $\Lambda_{01}=\Lambda_{02}=0$ of
-Remark~\ref{rem:constants}.
+Remark~\ref{rem:constants}; Remark~\ref{rem:L01num} confirms $\Lambda_{01}\equiv0\pmod{p^2}$ numerically for
+$5\le p\le37$.
 \end{remark}
 
 \subsection{The CM character and $X_0(26)$}
@@ -1672,6 +1704,10 @@ algebraic geometry (Kobe/Kyoto, 1997), World Scientific, 1998, 412--452; arXiv:a
 \bibitem{Sun25} Z.-W.~Sun, \emph{A family of polynomials and related congruences and series}, arXiv:2505.02767.
 \bibitem{Vologodsky} V.~Vologodsky, \emph{Integrality of instanton numbers}, arXiv:0707.4617.
 \bibitem{Zud09} W.~Zudilin, \emph{Ramanujan-type supercongruences}, J.\ Number Theory \textbf{129} (2009), 1848--1857.
+\bibitem{Katz73} N.~M. Katz, $p$-adic properties of modular schemes and modular forms, in \emph{Modular Functions of One Variable III}, Lecture Notes in Math.\ 350, Springer, 1973, 69--190.
+
+\bibitem{Morrison} D.~R. Morrison, On K3 surfaces with large Picard number, \emph{Invent.\ Math.} 75 (1984), 105--121.
+
 \end{thebibliography}
 
 \end{document}

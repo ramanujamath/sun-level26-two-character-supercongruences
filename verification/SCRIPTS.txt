@@ -95,3 +95,9 @@ dlogcheck.py p NZ K, xicheck.py   (Theorem 3.9 and Lemma 3.7, numerical cross-ch
 delta.py  (Proposition 5.6; needs pfexact.pkl from pfops2.py and upoly.py)
     Symbol determinant delta of P1, P2 in (theta_z theta_x, theta_x^2): delta(0,0)=3; values at the CM points
     (extra primes 2953 for t0=1/9 and 37 for t0=1/16).
+
+lam01.py  (Remark rem:L01num)
+    Determines Lambda_01 mod p^2 on the level-26 curve: first row of Frobenius on V3 (lift t -> t^p, frame
+    omega, theta omega, theta^2 omega) for trial a = Lambda_01; Berlekamp-Massey complexity of its p-adic digits.
+    a = 0: rational (complexity <= 2p); a = p: not rational (complexity ~ half the terms). Run for 5 <= p <= 37,
+    p != 13, with N = 7p+60:  python3 lam01.py p N 0 1
