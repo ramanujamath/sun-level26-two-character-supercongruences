@@ -82,3 +82,8 @@ mirrorlucas.py p NZ   (Conjecture 3.6)
     Mod p^7 arithmetic: integrality of q_z = z exp(A/F), q_x = x exp(G/2F), of theta log q and of
     L(q) = (1/p) log(q^p/q^sigma), and the all-order congruence F_p L(q) = A_p (th_z log q)^s + B_p (th_x log q)^s
     mod p.  Run with (5,50) and (7,98): 0 mismatches.  (A deliberately altered B_p gives >1000 mismatches.)
+
+tails.py p NZ K, tailsx.py p NZ K  (Conjecture 3.8, tail continuity; uses tails_common.py for tailsx)
+    Tails G_k = T_{p^k}F = z^{-p^k}(F - F_{<p^k}) (resp. i,j -> i+p^k, j+p^k), Lucas defects D_k, and the valuation of
+    D_k F^sigma - D_0 G_{k-1}^sigma.  Runs: tails.py 5 60 3, tails.py 7 60 2, tailsx.py 5 60 2, tailsx.py 7 60 2:
+    valuations exactly k+1 (k=1,2,3).

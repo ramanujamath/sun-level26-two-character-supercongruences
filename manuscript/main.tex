@@ -529,6 +529,98 @@ thousand failures). Below $z^{p^2}$ it follows from Propositions~\ref{prop:lucas
 all-order version of Proposition~\ref{prop:lucas2} is also confirmed numerically to $z^{3p^2-1}$ for $p=5$ (script
 \texttt{lucas\_beyond.py}).
 
+\subsection{Tails of $F$ and the mirror maps}
+Conjecture~\ref{conj:mirror} can be reduced to congruences between integer power series. For an integer $m\ge0$ put
+\[
+T_mF=\sum_{n,i,j}c(n+m,i,j)\,x^{i+j}z^n=z^{-m}\bigl(F-F_{<m}\bigr),\qquad
+T^x_mF=\sum_{n,i,j}c(n,i+m,j+m)\,x^{i+j}z^n,
+\]
+where $F_{<m}$ is the truncation below $z^m$; $x^{2m}T^x_mF$ is the part of $F$ with $i,j\ge m$. The deformed coefficients
+$c(n+\varepsilon,i,j)=\binom{n+\varepsilon}i^2\binom{n+\varepsilon}j^2\binom{i+j}i$ and
+$c(n,i+\delta,j+\delta)$ are polynomials in $\varepsilon,\delta$ whose derivatives at $0$ are $c\,\alpha$ and $c\,\gamma$.
+Hence, coefficientwise in $\Q_p[[x,z]]$,
+\begin{equation}\label{eq:taillimits}
+\cA=\lim_{k\to\infty}\frac{T_{p^k}F-F}{p^k},\qquad
+\frac{\cA}F=\lim_{k\to\infty}\frac1{p^k}\log\frac{T_{p^k}F}{F},\qquad
+\frac{\cG}{2F}=\lim_{k\to\infty}\frac1{2p^k}\log\frac{T^x_{p^k}F}{F}.
+\end{equation}
+
+\begin{proposition}[shifted Lucas congruences]\label{prop:shift}
+For every integer $m\ge0$, to all orders,
+\begin{align*}
+T_{pm}F&\equiv F_p\,(T_mF)^\sigma+p\bigl[A_p\,(\theta_zT_mF+m\,T_mF)^\sigma+B_p\,(\theta_xT_mF)^\sigma\bigr],\\
+T^x_{pm}F&\equiv F_p\,(T^x_mF)^\sigma+p\bigl[A_p\,(\theta_zT^x_mF)^\sigma+B_p\,(\theta_xT^x_mF+2m\,T^x_mF)^\sigma\bigr]
+\pmod{p^2}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Apply the coefficientwise identity of the proof of Proposition~\ref{prop:lucas2} to the index $N+pm(1,0,0)$, resp.\
+$N+pm(0,1,1)$, whose decomposition is $N_0+p(N_1+m(1,0,0))$, resp.\ $N_0+p(N_1+m(0,1,1))$. The factor
+$1+p\Lambda$ becomes $1+p\bigl((n_1+m)\alpha(N_0)+s_1\bar\beta(N_0)\bigr)$, resp.\
+$1+p\bigl(n_1\alpha(N_0)+(s_1+2m)\bar\beta(N_0)\bigr)$.
+\end{proof}
+
+For $k\ge1$ let $G_k=T_{p^k}F$, $G_0=T_1F$, and define the \emph{Lucas defects}
+\[
+D_0=F-\ell_p^{(0)}(F),\qquad D_k=G_k-\ell_p^{(p^{k-1})}(G_{k-1})\quad(k\ge1),
+\]
+where $\ell_p^{(m)}(H)=F_pH^\sigma+p\bigl[A_p(\theta_zH+mH)^\sigma+B_p(\theta_xH)^\sigma\bigr]$. By
+Propositions~\ref{prop:lucas2} and~\ref{prop:shift}, all $D_k$ lie in $p^2\Z_p[[x,z]]$. Define $D^x_k$ in the same way
+with $T^x$ and the shift $2m$ on $\theta_x$.
+
+\begin{conjecture}[tail continuity]\label{conj:tail}
+For every prime $p\ge5$ and every $k\ge1$,
+\[
+D_k\,F^\sigma\equiv D_0\,G_{k-1}^\sigma\quad\text{and}\quad D^x_k\,F^\sigma\equiv D_0\,(G^x_{k-1})^\sigma\pmod{p^{k+1}\Z_p[[x,z]]}.
+\]
+\end{conjecture}
+
+Equivalently, the normalised defect $D_k/(G_{k-1}^\sigma p^2)$ is congruent to $D_0/(F^\sigma p^2)$ modulo $p^{k-1}$: it is
+Lipschitz in the shift. We verified Conjecture~\ref{conj:tail} for $p=5$, $k\le3$ (and $k\le2$ in the $x$-direction) and
+for $p=7$, $k\le2$, on all coefficients up to $z^{59}$; in every case the valuation of the difference is exactly $k+1$
+(scripts \texttt{tails.py}, \texttt{tailsx.py}).
+
+\begin{theorem}\label{thm:tailmirror}
+Conjecture~\ref{conj:tail} implies Conjecture~\ref{conj:mirror}.
+\end{theorem}
+
+\begin{proof}
+Write $R=\Z_p[[x,z]]$ and treat $q_z$; the case of $q_x$ is identical, with $T^x$, the shift $2m$ and the factor $\frac12$
+of~\eqref{eq:taillimits}. Put $\mathcal L_k=\log(G_k/F)$ for $k\ge0$; since $G_k,F\in1+(x,z)R$, the series
+$\theta\mathcal L_k=\theta(G_k/F)/(G_k/F)$ lies in $R$ for $\theta\in\{\theta_z,\theta_x\}$. Let
+$\rho_k=G_kF^\sigma/(FG_{k-1}^\sigma)$. Writing $G_k=\ell_p^{(p^{k-1})}(G_{k-1})+D_k$ and $F=\ell_p^{(0)}(F)+D_0$, and
+dividing by $G_{k-1}^\sigma$ and $F^\sigma$, one finds
+\[
+\rho_k-1=\frac{F^\sigma}F\Bigl(Y_k+\frac{D_kF^\sigma-D_0G_{k-1}^\sigma}{F^\sigma G_{k-1}^\sigma}\Bigr),\qquad
+Y_k=p\bigl[A_p(\theta_z\mathcal L_{k-1}+p^{k-1})^\sigma+B_p(\theta_x\mathcal L_{k-1})^\sigma\bigr],
+\]
+because $\ell_p^{(m)}(H)/H^\sigma=F_p+p[A_p(\theta_z\log H+m)^\sigma+B_p(\theta_x\log H)^\sigma]$ and
+$\ell_p^{(0)}(F)+D_0=F$.
+
+We show by induction that $\theta\mathcal L_k\in p^kR$. For $k=0$ this was noted above. If
+$\theta\mathcal L_{k-1}\in p^{k-1}R$, then $Y_k\in p^kR$, and by Conjecture~\ref{conj:tail} $\rho_k-1\in p^kR$. Hence
+$\log\rho_k\in p^kR$ (as $p$ is odd), so $\theta\log\rho_k\in p^kR$. Since
+$\log\rho_k=\mathcal L_k-\mathcal L_{k-1}^\sigma$ and $\theta(\mathcal L_{k-1}^\sigma)=p(\theta\mathcal L_{k-1})^\sigma$, we
+get $\theta\mathcal L_k\in p^kR$.
+
+Now $\log\rho_k\equiv\rho_k-1\equiv\frac{F^\sigma}FY_k\pmod{p^{k+1}}$, using Conjecture~\ref{conj:tail} again and
+$(\rho_k-1)^2\in p^{2k}R$. Dividing by $p^{k-1}$,
+\[
+\frac{\log\rho_k}{p^{k-1}}\equiv p\,\frac{F^\sigma}F\Bigl[A_p\Bigl(1+\frac{\theta_z\mathcal L_{k-1}}{p^{k-1}}\Bigr)^\sigma
++B_p\Bigl(\frac{\theta_x\mathcal L_{k-1}}{p^{k-1}}\Bigr)^\sigma\Bigr]\pmod{p^2R}.
+\]
+As $k\to\infty$, $p^{1-k}\mathcal L_{k-1}\to\cA/F$ and $p^{1-k}\log\rho_k=p\cdot p^{-k}\mathcal L_k-(p^{1-k}\mathcal
+L_{k-1})^\sigma\to p\cA/F-(\cA/F)^\sigma=\log(q_z^p/q_z^\sigma)$, coefficientwise, by~\eqref{eq:taillimits}. Since
+$p^2R$ is closed, the congruence passes to the limit, and $\theta\log q_z=\lim(1+p^{1-k}\theta_z\mathcal L_{k-1})$ etc.\
+lie in $R$. So $\log(q_z^p/q_z^\sigma)\in pR$, which by the Dieudonn\'e--Dwork lemma gives $q_z\in zR$, and
+\[
+\mathrm L(q_z)\equiv\frac{F^\sigma}F\bigl[A_p(\theta_z\log q_z)^\sigma+B_p(\theta_x\log q_z)^\sigma\bigr]\pmod p .
+\]
+Multiplying by $F_p$ and using $F_pF^\sigma\equiv F\pmod p$ (Corollary~\ref{cor:lucas1}) gives
+Conjecture~\ref{conj:mirror}.
+\end{proof}
+
 %======================================================================
 \section{Proof of Theorem A}\label{sec:proofA}
 
@@ -827,7 +919,8 @@ whose weak completion is $R^\dagger$. The expansion map from $A/p^2A$ to Laurent
 injective, so $\phi\equiv\ell_p$ in $R^\dagger/p^2R^\dagger$.
 \end{proof}
 
-So, granting Conjecture~\ref{conj:mirror}, Hypothesis~(F3) is implied by two statements of a more standard kind: the
+So, granting Conjecture~\ref{conj:mirror} (which by Theorem~\ref{thm:tailmirror} follows from the tail
+continuity congruences of Conjecture~\ref{conj:tail}, statements about the integers $c(n,i,j)$ alone), Hypothesis~(F3) is implied by two statements of a more standard kind: the
 analytic extension of the first row of Frobenius across the point of maximal unipotent monodromy, which is what one
 expects for unipotent local monodromy (on each Teichm\"uller line $x=\omega$ this is the case $\lambda_i=0$ of the
 bound of Kedlaya and Tuitman~\cite[Thm.~2.1]{KT}), and the normalisation $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$
