@@ -51,6 +51,7 @@ The manuscript also keeps a first proof through the four-dimensional Frobenius m
 | `verification/` | Python scripts. Most use only the standard library; the point counts use numpy. |
 | `verification/SCRIPTS.txt` | Which script checks which statement, and the run order. |
 | `verification/ellfrob.py`, `ellfrob_out.txt` | Section 7.4, Lemma 7.13 and Proposition 7.14: Atkin–Lehner structure of $X_0(26)$, the hyperelliptic model, $Z=\mathsf h/\sqrt g$, the model $E_{\mathsf h}$ and its cusps, the preimage fields, CM values, twists, and the four candidate characters. Needs mpmath and cypari2. |
+| `lean/` | Lean 4 + Mathlib project: Theorem A stated, certificate identities of Proposition 2.2 checked (see `lean/README.md`). |
 | `verification/IItest.py` | Checks the CM congruences (II) directly at all good $p<110$. |
 | `verification/testset2.py` | Checks that the test primes detect every quadratic character unramified outside the bad set. |
 | `verification/goodred.py` | Proposition 7.1: the Weierstrass model, its discriminant, the primes where the fibre configuration can change, a Jacobian check by point counts, and the character covering for the enlarged bad set. Uses `upoly.py`. |
@@ -86,7 +87,7 @@ So (F3) is a theorem, and Hypothesis 5.1 reduces to (F2). The proof has five ste
 
 - **Rigour of the numerical identities in Section 7.4.** The $q$-expansion identities (hyperelliptic model, $Z=\mathsf h/\sqrt g$) should be proved through a Sturm bound after clearing poles, or quoted with exact references.
 - **The four-dimensional structure** (Theorems 7.10 and 7.20, the first proof) remains conditional on (F2) for the K3 family. The elliptic method does not reach the 4-dimensional crystal.
-- **A Lean formalisation,** starting with Theorem A and the certificates of Proposition 2.2.
+- **The Lean formalisation** (`lean/`, see `lean/README.md`) has been started. Theorem A is stated in Lean and checked numerically. The $P_1$ certificate of Proposition 2.2 is kernel-checked by `ring`, and both certificates are checked by `native_decide`. The telescoping step from the certificates to $P_iF=0$, and everything after it, is not yet formalised.
 - **Refinements modulo $p^3$.** With $\Lambda$ diagonal and the explicit correction term $\tfrac12y_0q(\Delta)\rho$, the first row is known exactly, so the next term of Sun's congruences is accessible in principle. A proof would need Lucas congruences modulo $p^3$. The $p^2$-coefficient $D(p)=(\Sigma_1-\mathrm{RHS})/p^2\bmod p$ of Sun's first sum is tabulated for $19\le p<140$ (`verification/p3sun1.py`). An LLL search found no small relation with the Fermat quotients $q_p(2),q_p(3),q_p(11),q_p(13)$ twisted by $(\tfrac{-39}{p})$ and $(\tfrac{13}{p})$ (`fit3sun1.py`), so the next term is probably not elementary.
 
 ## History of the hypotheses
