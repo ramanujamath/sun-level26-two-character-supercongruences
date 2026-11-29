@@ -58,7 +58,10 @@ weighted truncation splits, through an exact identity, into an $I_2$ part valid 
 one-character CM part. We prove the $I_2$ part for all primes $p\ge5$ and all $t$ (Theorem~A). The proof uses a
 second-order Lucas congruence for the two-variable generating function and its logarithmic solutions, together
 with the curve identities of the companion paper. We then prove Sun's two congruences (Theorem~B) under an
-explicitly stated hypothesis on the crystalline Frobenius of the underlying two-parameter family of K3 surfaces. The CM
+explicitly stated hypothesis on the crystalline Frobenius of the underlying two-parameter family of K3 surfaces.
+Beyond standard crystalline theory, the hypothesis reduces to one integrality statement at the point of maximal
+unipotent monodromy. The Frobenius constants there are shown to vanish by comparing, along the level-$26$ curve,
+with the symmetric square of an elliptic family over $X_0(26)$. The CM
 class is constructed from the modular parametrisation by the Lefschetz $(1,1)$ theorem. Good reduction of the CM
 fibres is proved from an explicit elliptic fibration, and the character of the CM class is pinned down by a finite
 computation. We also prove the analogous congruence at $t=-1$ modulo $p^3$ (Theorem~C) and record
@@ -166,10 +169,13 @@ Hypothesis~\ref{hyp:F} collects properties that crystalline Frobenius is expecte
 \item compatibility with the Frobenius of the fibres;
 \item polynomiality of the first row modulo $p^2$.
 \end{itemize}
-No normalisation at the point of maximal unipotent monodromy is assumed: Propositions~\ref{prop:Lambda}
-and~\ref{prop:row} show that the Frobenius matrix there is triangular with diagonal $(1,p,p,p^2)$, and that its two
-remaining constants do not affect any congruence modulo $p^2$. We discuss the status of Hypothesis~\ref{hyp:F} in
-Section~\ref{sec:frob}. The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
+No normalisation at the point of maximal unipotent monodromy is assumed. Proposition~\ref{prop:Lambda} shows that
+the Frobenius matrix there is triangular with diagonal $(1,p,p,p^2)$. Its two remaining constants are equal by
+Proposition~\ref{prop:L01L02}, and Theorem~\ref{thm:L01zero} shows that they vanish for $p\ge5$, $p\ne13$. The proof
+identifies the restriction to the level-$26$ curve with a twisted symmetric square of an elliptic family over
+$X_0(26)$ and uses Katz's Frobenius on the Tate curve and Dwork's uniqueness theorem. Consequently the third property
+is reduced to an integrality statement at the point of maximal unipotent monodromy (Section~\ref{sec:frob}): the
+$\theta$-frame is an integral basis of the crystal there. The first two properties are standard crystalline theory. The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
 Katz--Messing compatibility of cycle classes, Borel density, and the modularity and the evaluation of $\theta Z$ at
 the CM points proved in~\cite{Jha26}. Good reduction of the CM fibres outside $S'_{t_0}$ is proved in
 Proposition~\ref{prop:goodred}, from an explicit Weierstrass model. The CM character is not assumed: it is forced by
