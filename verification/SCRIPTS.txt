@@ -134,3 +134,5 @@ row4.py  (Theorem thm:row4)  python3 row4.py p D
 
 p3sun1.py, fit3sun1.py  (README, open points)  p^2-coefficient D(p) of Sun's first sum for 19 <= p < 140 (p3_19.pkl),
     and an LLL search for D(p) in the span of twisted Fermat quotients (no small relation found).
+
+smallp.py  (Theorem B, small primes)  direct check of Sun's congruences at p=5,7 (first) and p=5,7,11,13,17 (second).

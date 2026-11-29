@@ -162,7 +162,9 @@ Let $t_0\in\{1/9,1/16\}$ and let $S_{t_0}$ be the set of primes $\{2,3,5,7,11,13
 $\{2,3,5,7,13\}$ for $t_0=1/16$. Let $S'_{t_0}=S_{t_0}$ for $t_0=1/9$ and $S'_{t_0}=S_{t_0}\cup\{11,17\}$ for
 $t_0=1/16$. Assume the specialisation property (F2$_C$) of crystalline Frobenius along the level-$26$ curve
 (Section~\ref{sec:frob}) at every prime $p\notin S'_{t_0}$. Then~\eqref{eq:II} holds for every prime $p\notin S_{t_0}$. Consequently Sun's
-congruences~\eqref{eq:sun1} and~\eqref{eq:sun2} hold for all primes $p\notin S_{t_0}$.
+congruences~\eqref{eq:sun1} and~\eqref{eq:sun2} hold for all primes $p\notin S_{t_0}$. Together with a direct
+computation at $p=5,7$, resp.\ $p=5,7,13$, they hold at every prime where they are defined: all $p\ge5$ with
+$p\ne11,13$ for~\eqref{eq:sun1}, and all $p\ge5$ for~\eqref{eq:sun2}.
 \end{theoremB}
 
 Property (F2$_C$) is standard crystalline theory: base change and overconvergence of the Frobenius structure. The
@@ -1859,7 +1861,9 @@ Theorem~B holds assuming only (F2$_C$) at the primes $p\notin S'_{t_0}$.
 \end{corollary}
 
 \begin{proof}[Second proof of Theorem~B]
-Combine Proposition~\ref{prop:curveB} with Theorem~\ref{thm:curveC}. For $t_0=1/16$ the primes $11,17$ are checked
+Combine Proposition~\ref{prop:curveB} with Theorem~\ref{thm:curveC}. The remaining primes where the congruences are
+defined, $p=5,7$ for~\eqref{eq:sun1} and $p=5,7,13$ for~\eqref{eq:sun2}, are checked by direct computation
+(\texttt{smallp.py}). At $p=11,13$ the first congruence is not defined, because of $x=1/11$ and the factor $1/26$. For $t_0=1/16$ the primes $11,17$ are checked
 directly, as in the first proof. The reduction of~\eqref{eq:II} to Sun's congruences is Lemma~\ref{lem:split} and
 Theorem~A.
 \end{proof}

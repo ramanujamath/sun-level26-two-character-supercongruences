@@ -18,7 +18,7 @@ Both points lie on the level-26 curve $x=t/(1+2t)$, $z=t$, at $t_0=1/9$ and $t_0
 | Status | Statement |
 |---|---|
 | **Proved** (Theorem A) | For $p\ge5$ and any $t$ with $1+2t$ a $p$-adic unit, $\mathcal I=(1-t)T_1-tT_0-\frac{t(1+t)}{1+2t}T_x\equiv -p\,t\,(1+4t)^{(p-1)/2}\pmod{p^2}$. This yields the second character $((1+4t)/p)$. The period lemma it uses is now proved (Lemma 2.3, via explicit creative-telescoping certificates, Proposition 2.2). |
-| **Proved, modulo standard crystalline theory** (Theorem B) | Sun's two congruences, for $p\notin\{2,3,5,7,11,13\}$ and $p\notin\{2,3,5,7,13\}$ respectively. The only input is the specialisation property (F2$_C$): the crystalline Frobenius along the level-26 curve is overconvergent and specialises to the Frobenius of the fibres (base change, Berthelot–Ogus; Dwork). See Corollary 7.13. |
+| **Proved, modulo standard crystalline theory** (Theorem B) | Sun's two congruences at **every prime where they are defined**: all $p\ge5$, $p\ne11,13$ for the first, and all $p\ge5$ for the second. The small primes are checked directly (`verification/smallp.py`). The only input is the specialisation property (F2$_C$): the crystalline Frobenius along the level-26 curve is overconvergent and specialises to the Frobenius of the fibres (base change, Berthelot–Ogus; Dwork). See Corollary 7.13. |
 | **Proved** (Theorem C) | The congruence at $t=-1$ modulo $p^3$. |
 
 Theorem B reduces to Theorem A together with the CM congruences $7T_0+22\Theta\equiv7p(-39/p)$ and $13T_0+45\Theta\equiv13p(-2/p)$. The CM congruences come from a rational (1,1)-class on the K3 fibre at $\tau_0=i\sqrt{3/26}$ (resp. $i\sqrt{5/26}$) and from the Katz–Messing theorem.
@@ -73,6 +73,14 @@ So (F3) is a theorem, and Hypothesis 5.1 reduces to (F2). The proof has five ste
 `verification/row4.py` checks the congruence on all coefficients $x^iz^j$ with $i,j\le3p+4$, for $5\le p\le23$.
 
 ## Open points
+
+- **Removing (F2$_C$) via the elliptic curve.** By Theorem 7.7 the rank-3 crystal along the curve has the connection of $\mathrm{Sym}^2H^1(E)\otimes\mathcal R$. Here $E$ is an elliptic curve over $X_0(26)$ with $j(E)=j(\tau)$, and $\mathcal R$ is an algebraic rank-one twist. Defining the Frobenius structure from $E$ needs only classical inputs: overconvergence of the Frobenius on $H^1$ of the universal elliptic curve (Dwork, Katz, Coleman), Katz's Tate curve, and CM theory at the CM point. Propositions 7.10 and Theorem 7.12 then apply unchanged, and Theorem B becomes unconditional. Four things remain to be checked:
+  1. the descent from $X_0(26)$ to $X_0(26)^+$ by the Fricke involution, using Dwork uniqueness on the double cover;
+  2. the fields of the two preimages of the CM points;
+  3. the value $r^2(P_0)$ of the twist at the CM point;
+  4. the resulting quadratic character on the CM line, whose ramification must lie in the test-prime set. The finite check of Theorem B can then identify it with $\chi_{\rm CM}$.
+
+  These are explicit computations with CM values of $E_4$, $E_6$ and of the Hauptmodul at $\tau_0=i\sqrt{3/26}$, $i\sqrt{5/26}$. They need a high-precision CAS, which this environment lacks.
 
 - **A Lean formalisation,** starting with Theorem A and the certificates of Proposition 2.2.
 - **Refinements modulo $p^3$.** With $\Lambda$ diagonal and the explicit correction term $\tfrac12y_0q(\Delta)\rho$, the first row is known exactly, so the next term of Sun's congruences is accessible in principle. A proof would need Lucas congruences modulo $p^3$. The $p^2$-coefficient $D(p)=(\Sigma_1-\mathrm{RHS})/p^2\bmod p$ of Sun's first sum is tabulated for $19\le p<140$ (`verification/p3sun1.py`). An LLL search found no small relation with the Fermat quotients $q_p(2),q_p(3),q_p(11),q_p(13)$ twisted by $(\tfrac{-39}{p})$ and $(\tfrac{13}{p})$ (`fit3sun1.py`), so the next term is probably not elementary.
