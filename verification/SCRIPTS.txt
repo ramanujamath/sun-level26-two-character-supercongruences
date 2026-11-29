@@ -110,3 +110,8 @@ polyrow.py  (conditions (i), (ii) of Proposition prop:L01red; needs lam01b.py)
     polyrow_out.txt : output for all 5 <= p < 200, p != 13, N = 5p+80.
 ab.py  (integrality hypothesis of Proposition prop:L01red)
     python3 ab.py p N : minimal p-adic valuations of the entries of alpha and beta (all >= 0).
+
+curvecong.py  (Proposition prop:curveB, condition (C); needs lam01b.py)
+    python3 curvecong.py p N : compares the omega-frame Frobenius first row on V3 along the curve (Lambda_C
+    diagonal) with T0(t) = sum_{k<p} S_k(t/(1+2t)) t^k modulo p^2; also phi_1 = 0 mod p, phi_2 = 0 mod p^2.
+    curvecong_out.txt : output for 5 <= p <= 97, p != 13, N = 5p+60 (all coefficients agree).

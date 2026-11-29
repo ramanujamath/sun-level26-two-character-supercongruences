@@ -1505,6 +1505,60 @@ $q$. Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} give an independe
 $5\le p<200$.
 \end{remark}
 
+\subsection{A route to Theorem~B along the curve}
+Theorem~\ref{thm:L01zero} also gives a route to Theorem~B that avoids (F3) and the four-dimensional $\theta$-frame.
+Along $C$ use the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ of $\mathcal V_3$ and the lift
+$t\mapsto t^p$. Let $y=y_0|_C=(1+2t)Z$, $h=\log(X^{-1}(t)/t)$, and let $W_y$ be built from $w=(y,yh,yh^2)$ as in
+Proposition~\ref{prop:L01red}. Let $\mathcal U$ be the complement in the $t$-line of the residue discs of $\infty$ and
+of the zeros of $g(t)(1+2t)$; it contains the disc $|t|<1$.
+
+\begin{proposition}[Theorem~B along the curve]\label{prop:curveB}
+Let $t_0\in\{1/9,1/16\}$ and $p\notin S'_{t_0}$. Assume (F1)--(F2) at $p$, and:
+\begin{enumerate}
+\item[(I$_C$)] on $\mathcal U$ the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ is an integral basis of
+$\mathcal V_3$ adapted to the Hodge filtration, and of the logarithmic extension at $t=0$;
+\item[(C)] the first entry $\varphi_0$ of the power series row $\bigl(y,\;pyh,\;p^2yh^2\bigr)(W_y^\sigma)^{-1}$ satisfies
+$\varphi_0\equiv T_0(t)=\sum_{k<p}S_k\bigl(\tfrac t{1+2t}\bigr)t^k\pmod{p^2}$ in $\Z_p[[t]]$.
+\end{enumerate}
+Then~\eqref{eq:II} holds at $p$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:L01zero} and the proof of Proposition~\ref{prop:L01red} (with $Z$ replaced by $y$, a rational
+change of frame), $\Lambda_C=\operatorname{diag}(1,p,p^2)$ and the first row of $\Phi_C$ on $|t|<1$ is
+$\bigl(y,pyh,p^2yh^2\bigr)(W_y^\sigma)^{-1}$. By (I$_C$) and (F1), the entries of $\Phi_C$ lie in the ring $R^\dagger$ of
+integral overconvergent functions on $\mathcal U$, and the first row is $(\varphi_0,\varphi_1,\varphi_2)$ with
+$\varphi_1\equiv0\pmod p$ and $\varphi_2\equiv0\pmod{p^2}$.
+
+The map $R^\dagger/p^2\to(\Z/p^2)[[t]]$ given by expansion at $t=0$ is injective. Modulo $p$, $R^\dagger/p$ is a
+ring of rational functions on the special fibre of $\mathcal U$, which contains $t=0$, so it injects into $\F_p[[t]]$. If
+the expansion of $f\in R^\dagger$ vanishes modulo $p^2$, then $f\in pR^\dagger$, and applying this to $f/p$ gives
+$f\in p^2R^\dagger$. Now $T_0\in\Z_p[t,(1+2t)^{-1}]\subset R^\dagger$, so (C) gives $\varphi_0\equiv T_0$ in $R^\dagger/p^2$,
+and hence $\theta_t\varphi_0\equiv\theta_tT_0=\Theta$.
+
+At $P_0$ we have $t_0,1+2t_0,g(t_0)\in\Z_p^\times$ for $p\notin S'_{t_0}$: indeed $g(1/9)=2^5\cdot13^2/3^8$ and
+$g(1/16)=5\cdot13/2^6$. So $t_0\in\mathcal U$. Horizontality gives $(\Phi_C)_{1\cdot}=\theta_t(\Phi_C)_{0\cdot}+
+p(\Phi_C)_{0\cdot}M^\sigma$, where the first column of $M$ has only its last entry nonzero. Hence
+$(\Phi_C)_{10}\equiv\theta_t\varphi_0\pmod{p^2}$, because $\varphi_2\equiv0$. The transport from $t_0^p$ to $t_0$ is handled
+as in Proposition~\ref{prop:point}. For $\lambda=c_1\omega+\kappa\nabla_{\theta_t}\omega$ this gives
+$(\lambda\Phi_C(P_0)T_{P_0})_0\equiv c_1T_0+\kappa\Theta=\Sigma\pmod{p^2}$, with no correction term. The rest is the proof
+of Theorem~B: $\lambda$ is an eigenvector with eigenvalue $p\psi(p)$ by (F2) and Proposition~\ref{prop:alg}, and
+$\psi=\chiCM$ by the same finite check.
+\end{proof}
+
+\begin{remark}[status of (I$_C$) and (C)]\label{rem:curveB}
+Condition (C) is an explicit congruence between power series. Modulo $p$ it is the Lucas congruence $y\equiv
+T_0\,y(t^p)$, restricted to the curve. The script \texttt{curvecong.py} checks it modulo $p^2$ for $5\le p\le97$,
+$p\ne13$, to $5p+55$ terms, together with $\varphi_1\equiv0\pmod p$ and $\varphi_2\equiv0\pmod{p^2}$
+(\texttt{curvecong\_out.txt}). Thus the first row of Frobenius along the curve, in the frame of $\omega$, is
+congruent modulo $p^2$ to the restriction of $\ell_p=(F_p,\dots)$: the curve analogue of (F3), with no constant
+term. Condition (I$_C$) is a rank-$3$ integrality statement. By Theorem~\ref{thm:L01zero} the crystal $\mathcal V_3$ is
+$\operatorname{Sym}^2H^1(E)\otimes\mathcal R$. The frame $\operatorname{Sym}^2(\omega_E,\nabla\omega_E)$ is integral
+wherever the Kodaira--Spencer map of $E$ is an isomorphism, and at the cusp it is Katz's canonical log-frame. So
+(I$_C$) reduces to checking that the explicit algebraic matrix $\iota$ lies in $\mathrm{GL}_3(R^\dagger)$. Together, (I$_C$)
+and (C) replace input~1 and (F3) in Theorem~B.
+\end{remark}
+
 \begin{proposition}[reduction of input~2 to the curve]\label{prop:L01red}
 Assume (F1)--(F2) and let $C$ be the level-$26$ curve with the lift $t\mapsto t^p$. Let $Z=y_0|_C/(1+2t)$,
 $h=\log(X^{-1}(t)/t)$ and $w=(Z,Zh,Zh^2)$. Let $W$ be the matrix with rows $r_0=w$, $r_{i+1}=\theta_tr_i+r_iN$, where

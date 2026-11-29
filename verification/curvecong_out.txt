@@ -1,0 +1,44 @@
+5 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 75
+5 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+7 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 83
+7 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+11 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 99
+11 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+17 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 123
+17 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+19 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 131
+19 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+23 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 147
+23 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+29 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 171
+29 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+31 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 179
+31 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+37 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 203
+37 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+41 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 219
+41 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+43 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 227
+43 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+47 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 243
+47 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+53 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 267
+53 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+59 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 291
+59 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+61 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 299
+61 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+67 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 323
+67 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+71 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 339
+71 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+73 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 347
+73 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+79 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 371
+79 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+83 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 387
+83 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+89 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 411
+89 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True
+97 phi^(omega)_0 - T0 mod p^2: nonzero at [] count 0 of 443
+97 phi^(omega)_2 mod p^2 zero: True  phi^(omega)_1 mod p zero: True

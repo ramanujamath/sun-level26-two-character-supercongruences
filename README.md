@@ -55,9 +55,18 @@ Hypothesis 5.1 has three parts: (F1) Mazur divisibility in an integral Hodge-ada
    - Proposition 5.4 uses the algebraic $I_2$ class to show $\Lambda_{01}=\Lambda_{02}$.
    - Theorem 7.5 shows $\Lambda_{01}=0$ exactly, as follows. Along the level-26 curve, the rank-3 crystal has the same connection as $\mathrm{Sym}^2H^1(E)$ up to an algebraic rank-one twist, where $E$ is an elliptic curve over $X_0(26)$ with $j(E)=j(\tau)$. The twist is algebraic because $\Phi^2/E_4$ is a modular function. By Dwork's uniqueness theorem for Frobenius structures on irreducible equations, the geometric Frobenius is a constant multiple of the one coming from $E$. Katz's description of Frobenius on the Tate curve makes the latter diagonal. This needs the Tate parameter at the cusp to be exactly $X^{-1}(t)$, i.e. the mirror map along the curve has no additive constant (Remark 9.3).
    - The prime range comes from Step 4 of the proof. For $p\ge5$, $p\ne13$, nothing degenerates on the residue disc of the cusp: $X_0(26)$, the model of $E$, the twist $r^2=(qX'/X)^2E_4^2/(gE_6^2)$, and both Wronskians are units there.
-   - Independent numerical confirmation for all $5\le p<200$, $p\ne13$ (Proposition 7.7, Remark 7.8): along the curve, the Frobenius first row is a polynomial mod $p^2$ of degree exactly $2p-2$ for $\Lambda_{01}\equiv0$, and not rational for $\Lambda_{01}\equiv p$ (`verification/polyrow.py`, `polyrow_out.txt`).
+   - Independent numerical confirmation for all $5\le p<200$, $p\ne13$ (Proposition 7.9, Remark 7.10): along the curve, the Frobenius first row is a polynomial mod $p^2$ of degree exactly $2p-2$ for $\Lambda_{01}\equiv0$, and not rational for $\Lambda_{01}\equiv p$ (`verification/polyrow.py`, `polyrow_out.txt`).
 
 Given 1 and 2, Propositions 5.5–5.6 give $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\pmod{p^2}$ exactly, so (F3) holds with the explicit polynomial row.
+
+## Alternative to input 1: the curve route (Proposition 7.7)
+
+Theorem B only uses the class $\lambda=c_1\omega+\kappa\nabla_{\theta_t}\omega$, which lies in the rank-3 crystal along the level-26 curve. Since the Frobenius constants there are now known to vanish (Theorem 7.5), the Frobenius first row along the curve is an explicit power series. Proposition 7.7 proves Sun's congruences from (F1), (F2) and two curve statements, without (F3) and without the four-dimensional θ-frame:
+
+- **(I_C)** The curve frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ is an integral, Hodge-adapted basis away from the discs of $g(t)(1+2t)=0$ and $\infty$, and of the log-extension at $t=0$. Via $\mathcal V_3\cong\mathrm{Sym}^2H^1(E)\otimes\mathcal R$ this reduces to checking that an explicit algebraic matrix is invertible over the overconvergent ring.
+- **(C)** An explicit congruence of power series: the first entry of the curve Frobenius row in the frame of $\omega$ is $\equiv T_0(t)=\sum_{k<p}S_k(t/(1+2t))t^k\pmod{p^2}$. Modulo $p$ this is the Lucas congruence. Modulo $p^2$ it is checked for $5\le p\le 97$, $p\ne13$, on all $5p+55$ computed coefficients (`verification/curvecong.py`, `curvecong_out.txt`).
+
+Given these, the identity principle for overconvergent functions modulo $p^2$ carries the congruence from the disc $|t|<1$ to the CM point. There is no correction term, since the constants vanish.
 
 ## Other open points
 
