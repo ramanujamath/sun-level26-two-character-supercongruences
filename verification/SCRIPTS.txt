@@ -70,3 +70,7 @@ pfops2.py, pfcheck2.py, quadsol13.py, h1check.py  (Section 9, Hilbert modular st
     quadsol13.py: solves P1 y = P2 y = 0 for y quadratic in log z, log x; the quadratic part is forced
       to be proportional to 3 lz^2 + 7 lz lx + 3 lx^2 (discriminant 13).
     h1check.py: y1 - y2 = F log(1+2t) + A - G/2 vanishes on the level-26 curve (the I2 line H_1).
+
+mirrorcurve.py (Remarks 7.4 and 9.2)
+    Checks t*exp(A/F) restricted to the level-26 curve equals the inverse of the Hauptmodul
+    X(q) = w/(1-w)^2, w = q prod ((1+q^{13n})/(1+q^n))^2, to t^15:  X^{-1}(t) = t + 4t^3 + 4t^4 + 42t^5 + ...
