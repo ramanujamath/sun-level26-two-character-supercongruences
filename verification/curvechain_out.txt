@@ -1,0 +1,12 @@
+5 (i) ok: True  (ii) ok: True  (*) ok: True
+7 (i) ok: True  (ii) ok: True  (*) ok: True
+11 (i) ok: True  (ii) ok: True  (*) ok: True
+13 (i) ok: True  (ii) ok: True  (*) ok: True
+17 (i) ok: True  (ii) ok: True  (*) ok: True
+19 (i) ok: True  (ii) ok: True  (*) ok: True
+23 (i) ok: True  (ii) ok: True  (*) ok: True
+29 (i) ok: True  (ii) ok: True  (*) ok: True
+31 (i) ok: True  (ii) ok: True  (*) ok: True
+37 (i) ok: True  (ii) ok: True  (*) ok: True
+41 (i) ok: True  (ii) ok: True  (*) ok: True
+43 (i) ok: True  (ii) ok: True  (*) ok: True

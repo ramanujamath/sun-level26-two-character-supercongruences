@@ -115,3 +115,9 @@ curvecong.py  (Proposition prop:curveB, condition (C); needs lam01b.py)
     python3 curvecong.py p N : compares the omega-frame Frobenius first row on V3 along the curve (Lambda_C
     diagonal) with T0(t) = sum_{k<p} S_k(t/(1+2t)) t^k modulo p^2; also phi_1 = 0 mod p, phi_2 = 0 mod p^2.
     curvecong_out.txt : output for 5 <= p <= 97, p != 13, N = 5p+60 (all coefficients agree).
+
+curve_r0.py, curvechain.py  (Theorem thm:curveC; need curvecong.py and lam01b.py)
+    python3 curve_r0.py p N   : the transported second-order Lucas congruence gives R_0 = T_0 and R_1 = phi_1 mod p^2.
+    python3 curvechain.py p N : the mod-p identities (i) A_p = (1+2t^p)(B_p - u T_0), (ii) A_p = T_0 (Delta/p)/(theta L)^sigma,
+                                and (*) y = T_0 (y^sigma + Delta (theta y)^sigma/(theta L)^sigma) mod p^2.
+    curvechain_out.txt : output for 5 <= p <= 43.

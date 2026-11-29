@@ -59,8 +59,10 @@ one-character CM part. We prove the $I_2$ part for all primes $p\ge5$ and all $t
 second-order Lucas congruence for the two-variable generating function and its logarithmic solutions, together
 with the curve identities of the companion paper. We then prove Sun's two congruences (Theorem~B) under an
 explicitly stated hypothesis on the crystalline Frobenius of the underlying two-parameter family of K3 surfaces.
-Beyond standard crystalline theory, the hypothesis reduces to one explicit congruence between power series along
-the level-$26$ curve, which we verify numerically. The Frobenius constants there are shown to vanish by comparing, along the level-$26$ curve,
+In fact only the standard specialisation property of crystalline Frobenius is needed. Along the level-$26$ curve
+the Frobenius constants at the point of maximal unipotent monodromy vanish, by comparison with the symmetric square of
+an elliptic family over $X_0(26)$. The first row of Frobenius there is then computed from all-order Lucas
+congruences. The Frobenius constants there are shown to vanish by comparing, along the level-$26$ curve,
 with the symmetric square of an elliptic family over $X_0(26)$. The CM
 class is constructed from the modular parametrisation by the Lefschetz $(1,1)$ theorem. Good reduction of the CM
 fibres is proved from an explicit elliptic fibration, and the character of the CM class is pinned down by a finite
@@ -177,8 +179,9 @@ $X_0(26)$ and uses Katz's Frobenius on the Tate curve and Dwork's uniqueness the
 is reduced to an integrality statement at the point of maximal unipotent monodromy (Section~\ref{sec:frob}): the
 $\theta$-frame is an integral basis of the crystal there. The first two properties are standard crystalline theory.
 Proposition~\ref{prop:curveB} gives a second reduction that works only along the curve: Theorem~B follows from the
-specialisation property alone, together with one explicit congruence of power series (C). We have checked (C) for all
-$5\le p\le97$. The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
+specialisation property alone, together with one explicit congruence of power series (C). Theorem~\ref{thm:curveC}
+proves (C) from the all-order Lucas congruences of Section~\ref{sec:lucas}. Hence Theorem~B holds assuming only the
+second property (Corollary~\ref{cor:Bonly}). The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
 Katz--Messing compatibility of cycle classes, Borel density, and the modularity and the evaluation of $\theta Z$ at
 the CM points proved in~\cite{Jha26}. Good reduction of the CM fibres outside $S'_{t_0}$ is proved in
 Proposition~\ref{prop:goodred}, from an explicit Weierstrass model. The CM character is not assumed: it is forced by
@@ -1576,16 +1579,106 @@ Proposition~\ref{prop:alg}. Its first coordinate in our frame is $c_1$, and this
 $\Sigma\equiv p\psi(p)c_1\pmod{p^2}$, and $\psi=\chiCM$ by the finite check in the proof of Theorem~B.
 \end{proof}
 
-\begin{remark}[status of (C)]\label{rem:curveB}
+\begin{remark}[on (C)]\label{rem:curveB}
 Proposition~\ref{prop:curveB} does not use (F1), (F3), the four-dimensional $\theta$-frame, or any integrality of the
 curve frame as a basis: the identity principle supplies integrality from (C). Theorem~\ref{thm:L01zero} enters only
-through its Steps~1--4, which concern $\Lambda_C$ directly and use only (F2). So, beyond the standard specialisation property
-(F2), Theorem~B is reduced to the explicit power-series congruence (C). Modulo $p$, the first part of (C) is the Lucas
-congruence $y\equiv T_0\,y(t^p)$, restricted to the curve. The script \texttt{curvecong.py} checks all three parts
-of (C) for $5\le p\le97$, $p\ne13$, on all $5p+55$ computed coefficients (\texttt{curvecong\_out.txt}). Thus the
-first row of Frobenius along the curve, in the frame of $\omega$, is congruent modulo $p^2$ to the restriction of
-$\ell_p=(F_p,\dots)$. This is the curve analogue of (F3), with no constant term.
+through its Steps~1--4, which concern $\Lambda_C$ directly and use only (F2). Condition~(C) is proved in
+Theorem~\ref{thm:curveC} below, from the all-order Lucas congruences of Section~\ref{sec:lucas} and the mirror
+congruences of Theorem~\ref{thm:mirror}. The script \texttt{curvecong.py} checks (C) directly for $5\le p\le97$,
+$p\ne13$, on all $5p+55$ computed coefficients (\texttt{curvecong\_out.txt}). The script \texttt{curvechain.py} checks
+the intermediate congruences of its proof: (C) says that the first row of Frobenius along the curve, in the frame of
+$\omega$, is congruent modulo $p^2$ to the restriction of $\ell_p=(F_p,\dots)$, with no constant term.
 \end{remark}
+\begin{theorem}[the curve congruence]\label{thm:curveC}
+Condition~(C) of Proposition~\ref{prop:curveB} holds for every prime $p\ge5$.
+\end{theorem}
+
+Throughout the proof, $\sigma$ denotes $t\mapsto t^p$ on power series in $t$. We write $f^\sigma$ for $f(t^p)$, with
+$\theta=\theta_t$ applied before substituting. Put $q=q_z|_C$, $L=\log q$, $V=1+t+t^2$ and
+$\Delta=pL-L^\sigma=\log(q^p/q^\sigma)$.
+
+\begin{proof}
+\emph{Step 0: the data on the curve.} Since $y_1-y_2$ vanishes on $C$ (Proposition~\ref{prop:L01L02}), we have
+$q_z|_C=q_x|_C=q$. By Theorem~\ref{thm:mirror}, $q/t\in1+t\Z_p[[t]]$, so $\theta L\in1+t\Z_p[[t]]$ and
+$\Delta\in p\Z_p[[t]]$. The solutions of $\mathcal V_3$ along $C$ are $Z,ZL,ZL^2$ (Proposition~\ref{prop:hodge}(2)).
+Put $f=Z^{1/2}\in1+t\Z_p[[t]]$. Then $f$ and $fL$ span the solutions of $\theta^2w=a\,\theta w+b\,w$ with
+$a=-\theta g/(2g)$ and $b=h/(4g)$, both in $\Z_p[[t]]$ (proof of Proposition~\ref{prop:hodge}). Let
+$x(t)=t/(1+2t)$. Then $x(t^p)=x(t)^pe^{\delta}$ with $\delta=\log\bigl((1+2t)^p/(1+2t^p)\bigr)\in pt\Z_p[[t]]$; put
+$u=\delta/p$.
+
+\emph{Step 1: the second-order Lucas congruence on the curve.} Restrict Proposition~\ref{prop:lucas2} to $C$. It
+involves $F$ and its derivatives at the point $(x(t)^p,t^p)$, which is not on $C$. Transport to $(x(t^p),t^p)\in C$ by
+Taylor expansion in $\log x$. The terms of order $k\ge2$ carry $\delta^k/k!\in p^2\Z_p[[t]]$ for $p\ge5$. This gives
+\[
+y\equiv T_0\,y^\sigma+pA_p\,(\theta_zF)^\sigma+(pB_p-\delta T_0)\,(\theta_xF)^\sigma\pmod{p^2},
+\]
+with $y=F|_C$, $A_p,B_p,T_0$ restricted to $C$, and $(\cdot)^\sigma$ now evaluation at $t^p$ on $C$. On $C$ we have
+$\mathcal LF=0$, i.e.\ $(1-t)\theta_zF-(1+t)\theta_xF=tF$, together with $\theta_t=\theta_z+\frac1{1+2t}\theta_x$. Solving,
+\[
+\theta_zF=\tfrac{(1+t)(1+2t)}{2V}\theta y+\tfrac t{2V}y,\qquad \theta_xF=\tfrac{(1-t)(1+2t)}{2V}\theta y-\tfrac{t(1+2t)}{2V}y .
+\]
+Hence $y\equiv R_0y^\sigma+R_1(\theta y)^\sigma\pmod{p^2}$, where
+\[
+R_0=T_0+\frac{p\,t^p}{2V^\sigma}\Bigl(A_p-(1+2t^p)(B_p-uT_0)\Bigr),\qquad
+R_1=p\bigl(A_p\,\alpha(t^p)+(B_p-uT_0)\,\alpha'(t^p)\bigr),
+\]
+with $\alpha=\frac{(1+t)(1+2t)}{2V}$ and $\alpha'=\frac{(1-t)(1+2t)}{2V}$. The first-order transport terms are
+absorbed into the coefficient $pB_p-\delta T_0$, and all other errors are divisible by $p^2$.
+
+\emph{Step 2: the mirror congruences on the curve.} Restrict Theorem~\ref{thm:mirror} to $C$ and transport in the same
+way. For $q_k\in\{q_z,q_x\}$ put $a_k=(\theta_z\log q_k)^\sigma$ and $b_k=(\theta_x\log q_k)^\sigma$, evaluated on $C$ at
+$t^p$. The transport turns $\mathrm L(q_k)$ into $\Delta/p+u\,b_k$, so
+\[
+A_p\,a_k+(B_p-uT_0)\,b_k\equiv T_0\,\Delta/p\pmod p\qquad(k=1,2).
+\]
+The determinant $a_1b_2-a_2b_1$ is the Jacobian of $(\log q_z,\log q_x)$ with respect to $(\log z,\log x)$, evaluated at
+$t^p$. It lies in $1+t\Z_p[[t]]$, so the system has a unique solution modulo $p$. Now
+$a_k+b_k/(1+2t^p)=\bigl(\theta_t(\log q_k|_C)\bigr)^\sigma=(\theta L)^\sigma$ for both $k$. So the solution is
+\[
+A_p\equiv\frac{T_0\,\Delta/p}{(\theta L)^\sigma},\qquad B_p-uT_0\equiv\frac{A_p}{1+2t^p}\pmod p .
+\]
+
+\emph{Step 3.} By the second relation, $R_0\equiv T_0\pmod{p^2}$. By both relations and
+$\alpha+\alpha'/(1+2t)=\bigl((1+t)(1+2t)+(1-t)\bigr)/(2V)=1$, we get $R_1\equiv pA_p\equiv T_0\Delta/(\theta L)^\sigma\pmod{p^2}$. Therefore
+\begin{equation}\label{eq:star}
+y\equiv T_0\Bigl(y^\sigma+\Delta\,\frac{(\theta y)^\sigma}{(\theta L)^\sigma}\Bigr)\pmod{p^2}.
+\end{equation}
+
+\emph{Step 4: the row is a symmetric square.} Put $\psi_1=f\Delta/\bigl(f^\sigma(\theta L)^\sigma\bigr)\in p\Z_p[[t]]$ and
+$\psi_0=\bigl(f-\psi_1(\theta f)^\sigma\bigr)/f^\sigma\in\Z_p[[t]]$. The operator
+$\Psi(w)=\psi_0w^\sigma+\psi_1(\theta w)^\sigma$ satisfies $\Psi(f)=f$ and, by a direct computation,
+$\Psi(fL)=L^\sigma f+\psi_1f^\sigma(\theta L)^\sigma=pfL$. For $G=g_1g_2$ with $g_i\in\{f,fL\}$ set
+$\Psi_3(G)=\Psi(g_1)\Psi(g_2)$. Using $2\theta g_1\theta g_2=\theta^2G-a\,\theta G-2bG$ we can write
+\[
+\Psi_3(G)=\bigl(\psi_0^2-\psi_1^2b^\sigma\bigr)G^\sigma+\bigl(\psi_0\psi_1-\tfrac12\psi_1^2a^\sigma\bigr)(\theta G)^\sigma
++\tfrac12\psi_1^2(\theta^2G)^\sigma ,
+\]
+and $\Psi_3$ maps $Z,ZL,ZL^2$ exactly to $Z,pZL,p^2ZL^2$. The columns $(Z,ZL,ZL^2)^\sigma$, with their derivatives,
+form an invertible matrix. So this row is the first row of $\Phi_C$ in the frame of $Z$ with
+$\Lambda_C=\operatorname{diag}(1,p,p^2)$. Changing to the frame of $y=(1+2t)Z$ multiplies the row by integral rational
+functions. This gives
+\[
+\varphi_0=\frac{1+2t}{1+2t^p}\Bigl(\psi_0^2-\frac{2t^p}{1+2t^p}\psi_0\psi_1\Bigr)+O(p^2),\qquad
+\varphi_1\in p\Z_p[[t]],\qquad\varphi_2\in p^2\Z_p[[t]],
+\]
+because $\psi_1\in p\Z_p[[t]]$. These are the second and third parts of~(C). Expanding modulo $p^2$, using
+$2\theta f/f=\theta\log Z$ and $\psi_1/\psi_0\equiv\Delta/(\theta L)^\sigma$,
+\[
+\varphi_0\equiv\frac y{y^\sigma}\Bigl(1-\Delta\,\frac{(\theta\log y)^\sigma}{(\theta L)^\sigma}\Bigr)\pmod{p^2}.
+\]
+Since $T_0\equiv y/y^\sigma\pmod p$ (Corollary~\ref{cor:lucas1} on the curve) and $\Delta\in p\Z_p[[t]]$, this equals
+$T_0$ modulo $p^2$ if and only if~\eqref{eq:star} holds. This proves the first part of~(C).
+\end{proof}
+
+\begin{corollary}\label{cor:Bonly}
+Theorem~B holds assuming only (F2) of Hypothesis~\ref{hyp:F} at the primes $p\notin S'_{t_0}$.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:curveB} with Theorem~\ref{thm:curveC}. For $t_0=1/16$ the primes $11,17$ are checked
+directly, as in the proof of Theorem~B.
+\end{proof}
+
 
 \begin{proposition}[reduction of input~2 to the curve]\label{prop:L01red}
 Assume (F1)--(F2) and let $C$ be the level-$26$ curve with the lift $t\mapsto t^p$. Let $Z=y_0|_C/(1+2t)$,
