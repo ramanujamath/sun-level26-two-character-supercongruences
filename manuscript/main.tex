@@ -404,7 +404,7 @@ and $\binom bd=b!/(d!e!)$. Part~(3) is Kummer's theorem: adding $cp+d$ and $(a-c
 \subsection{The second-order Lucas congruence}
 
 \begin{proposition}\label{prop:lucas2}
-For every prime $p\ge5$, below $z^{p^2}$,
+For every prime $p\ge5$, as power series in $z$ (to all orders),
 \[
 F(x,z)\equiv F_p(x,z)\,F^\sigma+p\bigl[A_p(x,z)\,(\theta_zF)^\sigma+B_p(x,z)\,(\theta_xF)^\sigma\bigr]\pmod{p^2\Z_{(p)}[x]}.
 \]
@@ -417,8 +417,9 @@ The right side equals $\sum_{N_0,N_1}c(N_0)c(N_1)\bigl(1+p\Lambda(N_0,N_1)\bigr)
 \bar\beta(N_0)=\tfrac12\gamma(N_0)=\tfrac12\bigl(\beta(i_0,j_0)+\beta(j_0,i_0)\bigr),\qquad
 \beta(i_0,j_0)=-3H_{i_0}+2H_{n_0-i_0}+H_{s_0}.
 \]
-Here $c(N_0)=0$ unless $i_0,j_0\le n_0$. The decomposition $N\leftrightarrow(N_0,N_1)$ is a bijection onto the triples
-with $n<p^2$, and both sides carry the monomial $x^sz^n$. So it suffices to compare, for each $(s,n)$, the sums of
+Here $c(N_0)=0$ unless $i_0,j_0\le n_0$. The decomposition $N\leftrightarrow(N_0,N_1)$, with $N_1$ the vector of
+quotients, is a bijection onto all triples, and both sides carry the monomial $x^sz^n$. (Lemma~\ref{lem:lucas} holds for
+all $a\ge c\ge0$, so no bound on $N_1$ is needed.) So it suffices to compare, for each $(s,n)$, the sums of
 $c(N)$ and of $c(N_0)c(N_1)(1+p\Lambda)$ over the $N$ with these $(s,n)$. There are three cases.
 
 \emph{(a) $i_0,j_0\le n_0$ and $s_0\le p-1$.} Apply Lemma~\ref{lem:lucas}(1) to $\binom ni$, $\binom nj$ and
@@ -442,7 +443,7 @@ $c(N_0)(1+p\Lambda)\equiv(1+s_1)c(N_0)\pmod{p^2}$.
 \end{proof}
 
 \begin{corollary}\label{cor:lucas1}
-Below $z^{p^2}$, $F\equiv F_pF^\sigma\pmod p$, and, on the curve, $\beta F_p\equiv0\pmod p$.
+$F\equiv F_pF^\sigma\pmod p$ (to all orders), and, on the curve, $\beta F_p\equiv0\pmod p$.
 \end{corollary}
 
 \begin{proof}
@@ -508,6 +509,25 @@ $\log W=p\log z$ and $\log X=p\log x$. Then, below $z^{p^2}$,
 \end{equation}
 For example, $\ell_pY_1^\sigma=F_p\cA^\sigma+pF_pF^\sigma\log z+pA_p(\theta_z\cA+F)^\sigma+pB_p(\theta_x\cA)^\sigma$. By
 Proposition~\ref{prop:lucascols} and Corollary~\ref{cor:lucas1} this is $\equiv p\cA+pF\log z$.
+
+Proposition~\ref{prop:lucascols} is stated below $z^{p^2}$ because $\cA$ and $\cG$ acquire denominators $p$ from
+$H_n$, $n\ge p$. These disappear in the mirror coordinates
+\[
+q_z=z\exp(\cA/F)=\exp(y_1/y_0),\qquad q_x=x\exp\bigl(\cG/(2F)\bigr)=\exp(y_2/y_0).
+\]
+\begin{conjecture}[all-order Lucas congruences for the mirror maps]\label{conj:mirror}
+For every prime $p\ge5$, $q_z,q_x\in\Z_p[[x,z]]$, and, writing $\mathrm{L}(q)=\frac1p\log\bigl(q^p/q^\sigma\bigr)$, which then lies in
+$\Z_p[[x,z]]$, we have to all orders
+\[
+F_p\,\mathrm L(q)\equiv A_p\,(\theta_z\log q)^\sigma+B_p\,(\theta_x\log q)^\sigma\pmod p\qquad(q=q_z,\ q_x).
+\]
+\end{conjecture}
+We verified Conjecture~\ref{conj:mirror}, including the integrality of $q_z$, $q_x$, $\theta\log q$ and
+$\mathrm L(q)$, for $p=5$ and $p=7$ on all coefficients up to $z^{2p^2-1}$, twice the range of
+Proposition~\ref{prop:lucascols} (script \texttt{mirrorlucas.py}; altering one coefficient of $B_p$ produces over a
+thousand failures). Below $z^{p^2}$ it follows from Propositions~\ref{prop:lucas2} and~\ref{prop:lucascols}. The
+all-order version of Proposition~\ref{prop:lucas2} is also confirmed numerically to $z^{3p^2-1}$ for $p=5$ (script
+\texttt{lucas\_beyond.py}).
 
 %======================================================================
 \section{Proof of Theorem A}\label{sec:proofA}
@@ -767,6 +787,53 @@ It vanishes below $z^{p^2}$, so it vanishes.
 In the fixed-$x$ frame of
 Section~\ref{sec:numerics} the first row acquires an extra term $p\eta_pR(Z^p)$. This term comes entirely from
 transporting $x^p$ back to $x$ and from rewriting $\theta_x\omega$ in the fixed-$x$ frame.
+
+\subsection{Polynomiality and the constants}
+Hypothesis (F3) is closely tied to the constants $\Lambda_{01},\Lambda_{02}$. Consider the columns
+\[
+r_0=u_0,\qquad r_1=u_1-\tfrac{y_1}{y_0}u_0,\qquad r_2=u_2-\tfrac{y_2}{y_0}u_0 .
+\]
+They are free of logarithms. Their first three entries are $(F,\theta_zF,\theta_xF)$, $(0,F\theta_z\log q_z,F\theta_x\log
+q_z)$ and $(0,F\theta_z\log q_x,F\theta_x\log q_x)$. So the $3\times3$ matrix $\mathcal R$ formed by these entries has
+determinant $F^3\det(\theta_a\log q_b)$. Under Conjecture~\ref{conj:mirror} this is a unit of $\Z_p[[x,z]]$, since the
+Jacobian is the identity at the origin.
+
+\begin{proposition}\label{prop:F3}
+Assume (F1), (F2), Conjecture~\ref{conj:mirror}, and the following weak form of (F3): on $\mathcal A_\rho$ the first row
+$\phi$ of $\Phi$ has entries in $\Z_p[[x,z]]$, and the log-free parts of the $e_3$-entries of the columns $r_j^\sigma$ are
+$p$-integral. Then, to all orders,
+\[
+(\phi-\ell_p)\big|_{\text{first three entries}}\equiv\bigl(0,\ \Lambda_{01}F,\ \Lambda_{02}F\bigr)\,
+\bigl((\mathcal R^\sigma)^{\mathsf T}\bigr)^{-1}\pmod{p^2}.
+\]
+In particular, if $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$, then $\phi\equiv\ell_p\pmod{p^2}$ as elements of
+$R^\dagger/p^2R^\dagger$, and (F3) holds, with the polynomial row $\ell_p$ itself.
+\end{proposition}
+
+\begin{proof}
+From~\eqref{eq:phicols}, $\phi\,r_0^\sigma=\Lambda_{00}F=F$ (by the proof of Proposition~\ref{prop:row}, Steps 1--2, which
+do not use polynomiality beyond the statement that $\phi_0-F_p$ is a rational function modulo $p$), and
+\[
+\phi\,r_1^\sigma=p\,y_1+\Lambda_{01}y_0-\bigl(\tfrac{y_1}{y_0}\bigr)^\sigma y_0
+=F\bigl(\log(q_z^p/q_z^\sigma)+\Lambda_{01}\bigr),
+\]
+and similarly for $r_2$. On the other side, $\ell_p\,r_0^\sigma\equiv F$ by Proposition~\ref{prop:lucas2} (all orders), and
+$\ell_p\,r_1^\sigma=pA_pF^\sigma(\theta_z\log q_z)^\sigma+pB_pF^\sigma(\theta_x\log q_z)^\sigma\equiv F\log(q_z^p/q_z^\sigma)
+\pmod{p^2}$ by Conjecture~\ref{conj:mirror} and $F\equiv F_pF^\sigma\pmod p$; similarly for $r_2$. The fourth entry of
+$\phi-\ell_p$ is $\phi_3\equiv0\pmod{p^2}$ by~(F1). Subtracting gives the displayed formula, since $\mathcal R^\sigma$ is
+invertible over $\Z_p[[x,z]]$. If the constants vanish modulo $p^2$, then $\phi\equiv\ell_p$ in $\Z_p[[x,z]]/p^2$. Now
+$\phi$ is an integral element of $R^\dagger$, and $R^\dagger/p^2R^\dagger=A/p^2A$ for the finitely generated algebra $A$
+whose weak completion is $R^\dagger$. The expansion map from $A/p^2A$ to Laurent series on $\mathcal A_\rho$ is
+injective, so $\phi\equiv\ell_p$ in $R^\dagger/p^2R^\dagger$.
+\end{proof}
+
+So, granting Conjecture~\ref{conj:mirror}, Hypothesis~(F3) is implied by two statements of a more standard kind: the
+analytic extension of the first row of Frobenius across the point of maximal unipotent monodromy, which is what one
+expects for unipotent local monodromy (on each Teichm\"uller line $x=\omega$ this is the case $\lambda_i=0$ of the
+bound of Kedlaya and Tuitman~\cite[Thm.~2.1]{KT}), and the normalisation $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$
+discussed in Remark~\ref{rem:constants}. Conversely, by the formula of Proposition~\ref{prop:F3}, if the constants do not vanish
+modulo $p^2$, then the first row of Frobenius differs from $\ell_p$ modulo $p^2$ by an explicit power series built from
+the mirror maps.
 
 \subsection{Consequences at a point}
 
@@ -1338,6 +1405,8 @@ Soc.\ \textbf{10} (1997), 427--443.
 \url{https://github.com/ramanujamath/sun-level26-ramanujan-series}.
 \bibitem{Jha1103} S.~K.~Jha, \emph{Ramanujan's 1103 supercongruence modulo fourth powers of primes}, preprint (2026),
 \url{https://github.com/ramanujamath/zhao-1103-supercongruence}.
+\bibitem{KT} K.~S.~Kedlaya and J.~Tuitman, \emph{Effective convergence bounds for Frobenius structures on
+connections}, arXiv:1111.0136.
 \bibitem{KM} N.~M.~Katz and W.~Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite
 fields}, Invent.\ Math.\ \textbf{23} (1974), 73--77.
 \bibitem{Mazur} B.~Mazur, \emph{Frobenius and the Hodge filtration (estimates)}, Ann.\ of Math.\ (2) \textbf{98}

@@ -74,3 +74,11 @@ pfops2.py, pfcheck2.py, quadsol13.py, h1check.py  (Section 9, Hilbert modular st
 mirrorcurve.py (Remarks 7.4 and 9.2)
     Checks t*exp(A/F) restricted to the level-26 curve equals the inverse of the Hauptmodul
     X(q) = w/(1-w)^2, w = q prod ((1+q^{13n})/(1+q^n))^2, to t^15:  X^{-1}(t) = t + 4t^3 + 4t^4 + 42t^5 + ...
+
+lucas_beyond.py p NMAX   (Proposition 3.3 to all orders)
+    Checks the second-order Lucas congruence F = F_p F^s + p(A_p (th_z F)^s + B_p (th_x F)^s) mod p^2
+    for z-degree < NMAX (e.g. 5 75, 7 98): no failures beyond z^{p^2}.
+mirrorlucas.py p NZ   (Conjecture 3.6)
+    Mod p^7 arithmetic: integrality of q_z = z exp(A/F), q_x = x exp(G/2F), of theta log q and of
+    L(q) = (1/p) log(q^p/q^sigma), and the all-order congruence F_p L(q) = A_p (th_z log q)^s + B_p (th_x log q)^s
+    mod p.  Run with (5,50) and (7,98): 0 mismatches.  (A deliberately altered B_p gives >1000 mismatches.)

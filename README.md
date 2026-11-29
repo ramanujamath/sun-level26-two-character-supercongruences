@@ -46,7 +46,7 @@ cd manuscript && latexmk -pdf main.tex
 
 ## Open points
 
-- Hypothesis 5.1 itself, i.e. (F1)–(F3) for this family: existence of the overconvergent Frobenius structure with Mazur divisibility, compatibility with the fibres, and polynomiality of the first row mod $p^2$.
+- Hypothesis 5.1 itself, i.e. (F1)–(F3) for this family. On (F3): Proposition 3.3 now holds to all orders, and Proposition 5.5 shows that, granting Conjecture 3.6 (all-order Lucas congruences for the mirror maps $q_z=z e^{\mathcal A/F}$, $q_x=x e^{\mathcal G/2F}$, verified for $p=5,7$ to $z^{2p^2-1}$), polynomiality follows from the analytic extension of the first Frobenius row across the MUM point together with $\Lambda_{01}\equiv\Lambda_{02}\equiv0 \pmod{p^2}$.
 - The constants $\Lambda_{01},\Lambda_{02}$ (not needed mod $p^2$; expected to vanish; relevant for mod $p^3$ refinements). Their complex counterpart vanishes: along the level-26 curve the mirror map is the inverse Hauptmodul, $t\,e^{\mathcal A/F}=X^{-1}(t)=t+4t^3+4t^4+42t^5+\dots$.
 - Structural: the family is Hilbert modular for $\mathbb Q(\sqrt{13})$ (Section 9.3; quadratic form $3\ell_z^2+7\ell_z\ell_x+3\ell_x^2$). An explicit identification with the Elkies–Kumar $D=13$ family would give geometric meaning to everything above.
 - A Lean formalisation, starting with Theorem A.
