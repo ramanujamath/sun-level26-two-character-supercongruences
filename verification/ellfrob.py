@@ -126,6 +126,21 @@ say("Z(X(q)) = h/sqrt(g) (Z = F|_C/(1+2t), the holomorphic period of V_3 along C
 say("  => periods of omega on H_1^perp are (1+2t) (h/sqrt g)(1,tau,tau^2) and those of omega_E^2 are (2 pi i)^2 h (1,tau,tau^2):")
 say("     iota(omega_E^2) = c sqrt(g)/(1+2t) omega is horizontal.")
 
+# Lemma 7.7(5): (eta(t)eta(2t)eta(13t)eta(26t)/h)^24 = t^42/g^12, so N(delta) = 2^12 13^12 t^42/g^12
+Pq = [1]+[0]*(N-1)
+for n_ in range(1, N):
+    for m_ in (n_, 2*n_, 13*n_, 26*n_):
+        if m_ < N:
+            t_ = [0]*N; t_[0] = 1; t_[m_] = -1; Pq = mul(Pq, t_)
+r_ = mul(Pq, inv(h)); U = [1]+[0]*(N-1)
+for _ in range(24): U = mul(U, r_)                      # U = (eta-product/h)^24 / q^42
+g12 = [1]+[0]*(N-1)
+for _ in range(12): g12 = mul(g12, gX)
+t42 = [1]+[0]*(N-1)
+for _ in range(42): t42 = mul(t42, Xq)                    # (t/q)^42
+lhs_ = mul(U, g12)
+say("Lemma 7.7(5): (eta-product/h)^24 * g^12 = t^42, coefficients q^0..q^%d agree:" % (N-3),
+    [Fr(a) for a in lhs_[:N-2]] == [Fr(a) for a in t42[:N-2]])
 # ---------------------------------------------------------------- mpmath evaluation
 def qq(tau): return mp.exp(2j*mp.pi*tau)
 def w_an(tau, M=None):

@@ -11,6 +11,7 @@ w q w'/y = -1/2 f_26a + 1/2 f_26b : True
 Z(X(q)) = h/sqrt(g) (Z = F|_C/(1+2t), the holomorphic period of V_3 along C) to order q^30: True
   => periods of omega on H_1^perp are (1+2t) (h/sqrt g)(1,tau,tau^2) and those of omega_E^2 are (2 pi i)^2 h (1,tau,tau^2):
      iota(omega_E^2) = c sqrt(g)/(1+2t) omega is horizontal.
+Lemma 7.7(5): (eta-product/h)^24 * g^12 = t^42, coefficients q^0..q^77 agree: True
 
 == (a) Atkin-Lehner structure and the cusps
 W_2 = (-12, 1, -26, 2): det 2; W_2 = A.diag(2,1) with A = (-6, 1, -13, 2) in SL_2(Z): True

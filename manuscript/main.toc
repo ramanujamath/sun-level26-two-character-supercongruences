@@ -30,13 +30,13 @@
 \contentsline {subsection}{\tocsubsection {}{7.3}{The Frobenius constants along the curve}}{26}{subsection.7.3}%
 \contentsline {subsection}{\tocsubsection {}{7.4}{The elliptic family over $X_0(26)$}}{27}{subsection.7.4}%
 \contentsline {subsection}{\tocsubsection {}{7.5}{Second proof of Theorem\nonbreakingspace B, along the curve}}{30}{subsection.7.5}%
-\contentsline {subsection}{\tocsubsection {}{7.6}{The four-dimensional first row}}{35}{subsection.7.6}%
-\contentsline {section}{\tocsection {}{8}{The point $t=-1$}}{36}{section.8}%
-\contentsline {section}{\tocsection {}{9}{Numerical evidence and further structure}}{37}{section.9}%
-\contentsline {subsection}{\tocsubsection {}{9.1}{Seven points}}{37}{subsection.9.1}%
-\contentsline {subsection}{\tocsubsection {}{9.2}{The K3 family}}{37}{subsection.9.2}%
-\contentsline {subsection}{\tocsubsection {}{9.3}{The two-parameter Picard--Fuchs system and $\mathbb {Q}(\sqrt {13})$}}{38}{subsection.9.3}%
-\contentsline {subsection}{\tocsubsection {}{9.4}{The CM character and $X_0(26)$}}{39}{subsection.9.4}%
-\contentsline {subsection}{\tocsubsection {}{9.5}{Fixed-$x$ Frobenius matrices}}{39}{subsection.9.5}%
-\contentsline {subsection}{\tocsubsection {}{}{Verification}}{39}{section*.3}%
-\contentsline {section}{\tocsection {}{}{References}}{39}{section*.4}%
+\contentsline {subsection}{\tocsubsection {}{7.6}{The four-dimensional first row}}{37}{subsection.7.6}%
+\contentsline {section}{\tocsection {}{8}{The point $t=-1$}}{38}{section.8}%
+\contentsline {section}{\tocsection {}{9}{Numerical evidence and further structure}}{39}{section.9}%
+\contentsline {subsection}{\tocsubsection {}{9.1}{Seven points}}{39}{subsection.9.1}%
+\contentsline {subsection}{\tocsubsection {}{9.2}{The K3 family}}{39}{subsection.9.2}%
+\contentsline {subsection}{\tocsubsection {}{9.3}{The two-parameter Picard--Fuchs system and $\mathbb {Q}(\sqrt {13})$}}{40}{subsection.9.3}%
+\contentsline {subsection}{\tocsubsection {}{9.4}{The CM character and $X_0(26)$}}{40}{subsection.9.4}%
+\contentsline {subsection}{\tocsubsection {}{9.5}{Fixed-$x$ Frobenius matrices}}{41}{subsection.9.5}%
+\contentsline {subsection}{\tocsubsection {}{}{Verification}}{41}{section*.3}%
+\contentsline {section}{\tocsection {}{}{References}}{41}{section*.4}%

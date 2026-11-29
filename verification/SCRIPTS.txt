@@ -139,7 +139,8 @@ smallp.py  (Theorem B, small primes)  direct check of Sun's congruences at p=5,7
 
 ellfrob.py  (Section 7.4, Lemma 7.13, Proposition 7.14; needs mpmath and cypari2; about 2 minutes)  output ellfrob_out.txt
     (0) exact q-series: X, h = qX'/X, E4/h^2, E6/h^3, Delta/h^6 integral; hyperelliptic model y^2 = w^6-8w^5+...+1 with
-        y = q w'/f, f = (f_26a+f_26b)/2; sqrt(g) in Q(X_0(26)); Z(X(q)) = h/sqrt(g) for Z = F|_C/(1+2t).
+        y = q w'/f, f = (f_26a+f_26b)/2; sqrt(g) in Q(X_0(26)); Z(X(q)) = h/sqrt(g) for Z = F|_C/(1+2t);
+        Lemma 7.7(5): (eta(t)eta(2t)eta(13t)eta(26t)/h)^24 g^12 = t^42, i.e. N(Delta/h^6) = 2^12 13^12 t^42/g^12.
     (a) W_d = A_d diag(d,1); X invariant under W_2, W_13, W_26; action on (w,y); E4/h^2 and E6/h^3 at W_d tau
         = d^2 E4(d tau)/h^2, d^3 E6(d tau)/h^3, so the Tate parameter at the cusp W_d(inf) is q^d (descent character trivial).
     (b) fibres over t0 = 1/9, 1/16: fields F = Q(sqrt13, sqrt26), Q(sqrt5, sqrt13); j-values = roots of polclass(-312), (-520).

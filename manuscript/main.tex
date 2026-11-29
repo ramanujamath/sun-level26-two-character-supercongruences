@@ -1619,19 +1619,46 @@ points of $W_2$, $W_{13}$ and $W_{26}$ respectively). The four cusps of $C'$ all
 in $\mathfrak H$ are the elliptic points of $\Gamma_0(26)^+$ and its poles are the points over $t=\infty$.
 \item The holomorphic period of $\mathcal V_3$ along $C$ is $Z=y_0|_C/(1+2t)$, and $Z(X(\tau))=\mathsf h(\tau)/\sqrt{g(X(\tau))}$.
 In the notation of Proposition~\ref{prop:hodge}, $\Phi=\mathsf h/\sqrt g$.
+\item The norm of $\delta=\Delta/\mathsf h^6$ from $C'$ to $C$ is $2^{12}13^{12}\,t^{42}/g(t)^{12}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 (1) follows from the transformation of $\eta$ under $W_d$, which permutes the four factors
-$\eta(\tau),\eta(2\tau),\eta(13\tau),\eta(26\tau)$ up to the automorphy factor. (2) The hyperelliptic model of $X_0(26)$ in
-this coordinate is classical~\cite{Gonzalez}. The identities $\theta_qw/y=f$ and $w\,\theta_qw/y=\frac12(f_{26b}-f_{26a})$
-are identities of $q$-expansions, checked to $q^{80}$. The action of $G$ on $y$ follows from the Atkin--Lehner signs
-($f_{26a}$: $\epsilon_2=+1,\epsilon_{13}=-1$; $f_{26b}$: $\epsilon_2=-1,\epsilon_{13}=+1$) and is confirmed numerically to
-$80$ digits. Since $(1-w)^6k\bigl(w/(1-w)^2\bigr)=y^2$ and $1+4t=(1+w)^2/(1-w)^2$, the stated square roots lie in $\Q(C')$.
-They generate a degree-$4$ extension of $\Q(t)$, which is $\Q(C')$ by (1). (3) Differentiate $X(W_d\tau)=X(\tau)$. The map
-$\mathfrak H\to C$ ramifies exactly at the elliptic points of $\Gamma_0(26)^+$. (4) is~\cite[Prop.~4.1]{Jha26} together
-with Proposition~\ref{prop:hodge}(2); the $q$-expansions agree to $q^{30}$.
+$\eta(\tau),\eta(2\tau),\eta(13\tau),\eta(26\tau)$ up to the automorphy factor.
+
+(2) Since $w$ is a modular function for $\Gamma_0(26)$ and $f\in S_2(\Gamma_0(26))$, $y=\theta_qw/f$ is a quotient of two
+meromorphic forms of weight $2$, so $y\in\Q(C')$. Put $S(w)=w^6-8w^5+8w^4-18w^3+8w^2-8w+1$ and
+$\mathcal G=(\theta_qw)^2-S(w)f^2$, a meromorphic form of weight $4$ on $\Gamma_0(26)$. It is holomorphic on $\mathfrak H$, since $w$
+is an $\eta$-quotient. At the cusps $\infty$ and $0=W_{26}\infty$, $w$ has a simple zero, so $\mathcal G$ is holomorphic there. At
+the cusps $W_2\infty$ and $W_{13}\infty$, $w$ has a simple pole in the local parameter (by (1)), $\theta_qw$ has a pole of
+order $1$ and $f$ a zero of order $\ge1$, so $\mathcal G$ has a pole of order at most $4$ at each. If $\mathcal G\ne0$, the
+valence formula on $X_0(26)$ (index $42$, weight $4$) gives
+$\operatorname{ord}_\infty\mathcal G\le\frac{4\cdot42}{12}+4+4=22$. But the $q$-expansion of $\mathcal G$ vanishes to order
+$80$ (\texttt{ellfrob.py}), so $\mathcal G=0$ and $y^2=S(w)$. Next, $f_{26a}$ and $f_{26b}$ are newforms with $a_2=-1,+1$ and
+$a_{13}=+1,-1$, so their Atkin--Lehner eigenvalues are $\epsilon_\ell=-a_\ell$: $f_{26a}$ has $(\epsilon_2,\epsilon_{13})=(+1,-1)$ and
+$f_{26b}$ has $(-1,+1)$. With $\theta_q(1/w)=-\theta_qw/w^2$ and the identity $w\,\theta_qw/y=\frac12(f_{26b}-f_{26a})$ (proved in
+the same way), this gives the stated action of $G$ on $y$; it is also confirmed numerically to $80$ digits. Since
+$(1-w)^6k\bigl(w/(1-w)^2\bigr)=S(w)$ and $1+4t=(1+w)^2/(1-w)^2$, the stated square roots lie in $\Q(C')$. They generate a
+degree-$4$ extension of $\Q(t)$, which is $\Q(C')$ by (1). (The model agrees with the classical one~\cite{Gonzalez}.)
+
+(3) Differentiate $X(W_d\tau)=X(\tau)$. The map $\mathfrak H\to C$ ramifies exactly at the elliptic points of $\Gamma_0(26)^+$.
+
+(4) By Proposition~\ref{prop:hodge}(2) and its proof, the restrictions of the periods are $(1+2t)$ times the solutions of
+$LZ=0$, which are spanned by $\Phi(1,\tau,\tau^2)$ with $\Phi=\mathsf h/\sqrt g$~\cite[Prop.~4.1]{Jha26}. The operator $L$ has
+maximal unipotent monodromy at $t=0$, so it has a unique solution in $1+t\Q[[t]]$. Both $y_0|_C/(1+2t)$ and $\Phi$ are such
+solutions, so they are equal. (The $q$-expansions agree to $q^{30}$.)
+
+(5) With $\delta=\Delta/\mathsf h^6$ we claim
+\[
+\prod_{d\mid26}\delta(W_d\tau)=2^{12}13^{12}\,\frac{t^{42}}{g(t)^{12}} .
+\]
+Indeed, the left side is $\prod_dd^6\Delta(d\tau)/\mathsf h^{24}=2^{12}13^{12}u$ with
+$u=(\eta(\tau)\eta(2\tau)\eta(13\tau)\eta(26\tau)/\mathsf h)^{24}$, by Lemma~\ref{lem:Eh}(3) below. Now $u$ is invariant under
+$\Gamma_0(26)^+$, so $u\in\Q(t)$. Its zeros and poles lie over the zeros and poles of $\mathsf h$ and the cusps, that is, at
+$t\in\{0,\infty,-\frac14\}$ and at the zeros of $k$. Since $k$ is irreducible over $\Q$, $u=c\,t^a(1+4t)^bk^e$. The
+$q$-expansion gives $c=1$, $a=42$ and, from the coefficients of $q$ and $q^2$ of $\theta_q\log u$, $b=e=-12$. The resulting
+identity holds to $q^{77}$ (\texttt{ellfrob.py}).
 \end{proof}
 
 Let $E_{\mathsf h}$ be the elliptic curve over $\Q(C')$
@@ -1709,7 +1736,9 @@ $\iota,\iota^{-1}$ are regular outside $S$.
 Frobenius lift $\sigma'$ lifting $t\mapsto t^p$; it exists and is unique because $\pi$ is \'etale there. The crystalline
 Frobenius $F$ of $E_{\mathsf h}$ gives the Frobenius structure $\Phi_E=pF^{-1}$ on $H^1(E_{\mathsf h})$. It is overconvergent: $E_{\mathsf h}$ is an
 abelian scheme over the weakly complete ring, and its first relative crystalline cohomology is an overconvergent
-$F$-isocrystal~\cite{Etesse}; for elliptic curves this goes back to Dwork and Katz~\cite{Katz73}. Put
+$F$-isocrystal~\cite{Etesse}; for elliptic curves this goes back to Dwork and Katz~\cite{Katz73}. Concretely, $E_{\mathsf h}$ is
+a Weierstrass family over a smooth weakly complete $\Z_p$-algebra with a Frobenius lift, and its $H^1$ is the relative
+Monsky--Washnitzer cohomology of the affine curve $E_{\mathsf h}\setminus\{O\}$. Put
 $\Phi'=\iota\,(\operatorname{Sym}^2\Phi_E)\,(\iota^{\sigma'})^{-1}$. Its constant matrix in the cycle basis does not depend
 on the lift (Dwork's change of lift, as in Proposition~\ref{prop:L01L02}). So we may compute it on the residue disc of the
 cusp $\infty$ with the lift $q\mapsto q^p$, where $q=X^{-1}(t)$. There $E_{\mathsf h}\cong\mathrm{Tate}(q)$ with
@@ -1719,7 +1748,9 @@ $(\omega_{\rm can},\nabla_{\theta_q}\omega_{\rm can})$, with $F(\omega_{\rm can}
 $F(\nabla_{\theta_q}\omega_{\rm can})=\nabla_{\theta_q}\omega_{\rm can}$. The periods of $\omega_{\rm can}$ are $(1,\log q)$, so
 the constant matrix of $\Phi_E$ on the cycle side is $\operatorname{diag}(1,p)$, with no off-diagonal term. Hence the
 constant matrix of $\Phi'$ in the basis $(Z,ZL,ZL^2)$, where $L=\log q$ by Remark~\ref{rem:hilbertF1}, is exactly
-$\operatorname{diag}(1,p,p^2)$. Constant factors in $\iota$ cancel.
+$\operatorname{diag}(1,p,p^2)$. Constant factors in $\iota$ cancel. Only the diagonality of Katz's matrix matters
+here, not its sign: if the constant matrix of $\Phi_E$ were $c\operatorname{diag}(1,p)$ with $c=\pm1$, its symmetric square
+would still be $c^2\operatorname{diag}(1,p,p^2)=\operatorname{diag}(1,p,p^2)$.
 
 \emph{Step 3: uniqueness.} $\Phi_C$ and $\Phi'$ are Frobenius structures, for the same lift, on the module $\mathcal V_3$
 pulled back to $C'$. They are defined on the complement of finitely many residue discs. The operator $L$ is irreducible
@@ -1799,9 +1830,9 @@ and each is defined over $F=\Q\bigl(\sqrt{1+4t_0},\sqrt{k(t_0)}\bigr)$, i.e.\ $\
 $\Q(\sqrt5,\sqrt{13})$. Also $F=\Q(j(\tau_0))$, and $j(d\tau_0)$, $d\mid26$, are the four roots of the class polynomial
 $H_{-312}$, resp.\ $H_{-520}$.
 \item The curve $E'=E_{\mathsf h,P'}$ over $F$ has complex multiplication by $\mathcal O_K$, which is $\Z[\sqrt{-78}]$,
-resp.\ $\Z[\sqrt{-130}]$, and good reduction at every prime of $F$ above $p\notin S^E_{t_0}$: the norm of $\delta(P')$ is $3^{12}/(2^{48}13^{12})$,
-resp.\ $1/(2^{84}5^{12})$. The value $s(P')$ equals $\frac9{11}\sqrt{1+4t_0}\sqrt{k(t_0)}$, resp.\
-$\frac89\sqrt{1+4t_0}\sqrt{k(t_0)}$, a unit away from $S^E_{t_0}$.
+resp.\ $\Z[\sqrt{-130}]$, and good reduction at every prime of $F$ above $p\notin S^E_{t_0}$. The norm of $\delta(P')$ is
+$2^{12}13^{12}t_0^{42}/g(t_0)^{12}$, which equals $3^{12}/(2^{48}13^{12})$, resp.\ $1/(2^{84}5^{12})$. The value $s(P')$ is
+$\pm\sqrt{g(t_0)}/(1+2t_0)$, a unit away from $S^E_{t_0}$.
 \item For $p\notin S^E_{t_0}$ the residue disc of $t_0$ lies in $\mathcal U$ and avoids the branch points of $\pi$, and $F$ is
 unramified at $p$.
 \end{enumerate}
@@ -1813,13 +1844,48 @@ choices. Since $1+4t_0=13/9$, $k(1/9)=2^5\cdot13/3^6$, resp.\ $1+4t_0=5/4$, $k(1
 product is a square, so the four points are conjugate and generate $F$. The statements about $j$ are computed numerically
 to $50$ digits and compared with \texttt{polclass} (\texttt{ellfrob.py}); they also follow from $j(W_d\tau)=j(d\tau)$
 (Lemma~\ref{lem:Eh}(3)), since $d\tau_0$ runs through the forms $3x^2+26y^2$, $6x^2+13y^2$, $2x^2+39y^2$, $x^2+78y^2$ of
-discriminant $-312$, resp.\ $5x^2+26y^2$, $10x^2+13y^2$, $2x^2+65y^2$, $x^2+130y^2$ of discriminant $-520$. (2) $j(E')=j(\tau_0)$
-and $\tau_0$ has discriminant $-312=4\cdot(-78)$, resp.\ $-520$, which are fundamental. The values of $a_4,a_6,\delta,s$ at
-$P'$ were recognised as elements of $F$ by an integer-relation search at $80$ digits, and the recognised values reproduce
-the values at the other three points of the fibre to $75$ digits (\texttt{ellfrob\_out.txt}). The norms are then computed
-exactly. Since $\delta(P')$ is the discriminant of the model, whose coefficients $a_4/12$, $a_6/216$ are integral away from
-$S^E_{t_0}$, $E'$ has good reduction away from $S^E_{t_0}$. (3) $t_0$, $1+2t_0$, $1+4t_0$, $k(t_0)$ and $g(t_0)$ are $p$-adic units for
+discriminant $-312$, resp.\ $5x^2+26y^2$, $10x^2+13y^2$, $2x^2+65y^2$, $x^2+130y^2$ of discriminant $-520$. (2) $j(E')=j(\tau_0)$, and $\tau_0$ has discriminant $-312=4\cdot(-78)$, resp.\ $-520$, both fundamental. The norm of
+$\delta(P')$ is the value at $t_0$ of the norm function of Lemma~\ref{lem:X026}(5), since the four points of the fibre are the
+conjugates of $P'$. For $p\notin S^E_{t_0}$ the point $P'$ lies in the integral model $\mathcal U'$ of Step~1 of the proof of
+Proposition~\ref{prop:EFrob} below, on which $a_4/12$, $a_6/216$ and $\delta$ are regular. So these values are integral at
+every prime above $p$. Since the norm of $\delta(P')$ is a $p$-adic unit, $\delta(P')$ is a unit at every prime above $p$, and
+$E'$ has good reduction there. The values of $a_4$, $a_6$, $\delta$ and $s$ at $P'$ were also recognised as explicit elements of
+$F$ by an integer-relation search, as a cross-check (\texttt{ellfrob\_out.txt}); the proof does not use this.
+(3) $t_0$, $1+2t_0$, $1+4t_0$, $k(t_0)$ and $g(t_0)$ are $p$-adic units for
 $p\notin S^E_{t_0}$; $F$ is ramified only at $2,13$, resp.\ $5,13$.
+\end{proof}
+
+\begin{lemma}[Atkin--Lehner isogenies]\label{lem:ALisog}
+Let $d\in\{1,2,13,26\}$, $W_1=1$, and let $\epsilon_d\in\{\pm1\}$ be the sign with $W_d^*\sqrt g=\epsilon_d\sqrt g$, so that
+$(\epsilon_1,\epsilon_2,\epsilon_{13},\epsilon_{26})=(1,1,-1,-1)$ by Lemma~\ref{lem:X026}(2). There is an isogeny
+$\phi_d:W_d^*E_{\mathsf h}\to E_{\mathsf h}$ of degree $d$, defined over a finite extension of $\Q(C')$, with
+$\phi_d^*\omega_E=\sqrt d\,\omega_{W_d^*E}$. The map $\operatorname{Sym}^2\phi_d^*:\operatorname{Sym}^2H^1_{\rm dR}(E_{\mathsf h})\to
+\operatorname{Sym}^2H^1_{\rm dR}(W_d^*E_{\mathsf h})$ is defined over $\Q(C')$, is horizontal, commutes with the Frobenius
+structures, and satisfies
+\[
+(W_d^*\iota)\circ\operatorname{Sym}^2\phi_d^*=d\,\epsilon_d\,\iota .
+\]
+\end{lemma}
+
+\begin{proof}
+At the point $\tau$, $E_{\mathsf h}$ is $\C/\Lambda_\tau$ with $\Lambda_\tau=2\pi i\,\mathsf h(\tau)^{1/2}(\Z+\Z\tau)$ and
+$\omega_E=dz$ (Lemma~\ref{lem:Eh}(2)). The fibre of $W_d^*E_{\mathsf h}$ at $\tau$ is the fibre of $E_{\mathsf h}$ at $W_d\tau$.
+By Lemma~\ref{lem:X026}(3) and $W_d=A_d\,\mathrm{diag}(d,1)$, its period lattice is
+\[
+2\pi i\,\mathsf h(W_d\tau)^{1/2}(\Z+\Z W_d\tau)=2\pi i\,(\mathsf h(\tau)/d)^{1/2}\bigl(\Z(c\tau+d')+\Z(a\tau+b)\bigr)
+=2\pi i\,(\mathsf h(\tau)/d)^{1/2}(\Z+\Z d\tau),
+\]
+where $W_d=\begin{psmallmatrix}a&b\\c&d'\end{psmallmatrix}$; the last step holds because
+$(a\tau+b,c\tau+d')^{\mathsf T}=A_d(d\tau,1)^{\mathsf T}$ with $A_d\in\mathrm{SL}_2(\Z)$. Multiplication by $\sqrt d$ maps this lattice into
+$2\pi i\,\mathsf h^{1/2}(\Z+\Z d\tau)\subset\Lambda_\tau$, with index $d$. This is $\phi_d$, and $\phi_d^*(dz)=\sqrt d\,dz$. It is
+algebraic over a finite extension of $\Q(C')$, since an analytic family of isogenies between algebraic families of elliptic
+curves is algebraic. On $\operatorname{Sym}^2$ the factor $\sqrt d$ becomes $d$. So $\operatorname{Sym}^2\phi_d^*$ sends
+$\omega_E^2$ to $d\,\omega_{W_d^*E}^2$, and it is the unique horizontal map doing so. Both sides are invariant under the Galois
+group of the field of definition of $\phi_d$ over $\Q(C')$, so $\operatorname{Sym}^2\phi_d^*$ is defined over $\Q(C')$. It
+commutes with the Frobenius structures because crystalline cohomology is functorial for isogenies of abelian schemes (after
+the finite \'etale base change over which $\phi_d$ is defined). Finally, both sides of the displayed identity are horizontal,
+and both send $\omega_E^2$ to $d\,\epsilon_d\,s\,\omega$, since $(W_d^*\iota)(\omega_{W_d^*E}^2)=(W_d^*s)\omega=\epsilon_ds\,\omega$.
+Since $\omega_E^2$ generates $\operatorname{Sym}^2H^1_{\rm dR}(E_{\mathsf h})$ as a module with connection, the two sides agree.
 \end{proof}
 
 \begin{proposition}[the elliptic Frobenius structure]\label{prop:EFrob}
@@ -1843,7 +1909,8 @@ has a smooth projective model over $\Z_p$ with geometrically irreducible special
 $a_4,a_6,\delta^{\pm1},s^{\pm1},t$ are regular on the generic fibre of $\mathcal U'$ by Lemmas~\ref{lem:X026}--\ref{lem:iota},
 since all their zeros and poles lie over $t\in\{0,\infty,-\frac12,-\frac14\}$ or over a zero of $k$, and these points are
 removed. Their $q$-expansions at $\infty$ are integral with unit leading coefficient, so they have no vertical zeros or
-poles (the special fibre is irreducible). Hence $E_{\mathsf h}$ is an elliptic curve over the integral model of $\mathcal U'$,
+poles: the special fibre is irreducible, and a rational function on the normal model with integral $q$-expansion is
+regular along it (the $q$-expansion principle~\cite[\S1.6]{Katz73},~\cite{DR}). Hence $E_{\mathsf h}$ is an elliptic curve over the integral model of $\mathcal U'$,
 the frame $(\omega_E,\nabla_{\theta_t}\omega_E)$ is a basis of its de Rham cohomology (Lemma~\ref{lem:Eh}(2)), and the
 matrix of $\iota$ and its inverse are integral (Lemma~\ref{lem:iota}). The map $\pi:\mathcal U'\to\mathcal U^\times$ is
 finite \'etale with group $G$ (Lemma~\ref{lem:X026}(2)), so $t\mapsto t^p$ lifts uniquely to $\sigma'$ on
@@ -1855,8 +1922,11 @@ $\Phi'=\iota\,(\operatorname{Sym}^2\Phi_E)\,(\iota^{\sigma'})^{-1}$ is one on $\
 constant matrix on the disc of the cusp $\infty$ is $\operatorname{diag}(1,p,p^2)$.
 
 \emph{Step 3: descent.} Let $\gamma\in G$. Then $\gamma^*\Phi'$ is again a Frobenius structure on
-$\gamma^*\pi^*\mathcal V_3=\pi^*\mathcal V_3$ for $\gamma^{-1}\sigma'\gamma=\sigma'$. The space $\mathcal U'$ is connected and
-$\pi^*\mathcal V_3$ is irreducible (Step~3 of the proof of Theorem~\ref{thm:L01zero}), so by Dwork's uniqueness theorem
+$\gamma^*\pi^*\mathcal V_3=\pi^*\mathcal V_3$ for $\gamma^{-1}\sigma'\gamma=\sigma'$. The space $\mathcal U'$ is connected, since its special fibre is $X_0(26)_{\F_p}$ minus finitely many points. The module
+$\pi^*\mathcal V_3$ is irreducible over $\bar\Q(C')$: its monodromy group is the image in $\mathrm{SO}_3$ of a finite-index
+subgroup of $\Gamma_0(26)^+$, which is Zariski dense in $\mathrm{PSL}_2(\mathbb R)$ by Borel density~\cite{Borel}, and the
+symmetric square of the standard representation is irreducible. It has regular singularities and rational exponents. So by
+Dwork's uniqueness theorem
 $\gamma^*\Phi'=\lambda_\gamma\Phi'$ for a constant $\lambda_\gamma$. To find $\lambda_\gamma$, compare the two sides on the disc
 $D_\infty$ of the cusp $\infty$. The automorphism $\gamma$ maps $D_\infty$ isomorphically onto the disc $D_{\gamma\infty}$ of the
 cusp $\gamma\infty$, compatibly with the coordinate $t$. So the constant matrix of $\gamma^*\Phi'$ on $D_\infty$ is that of
@@ -1869,44 +1939,83 @@ Its entries are $G$-invariant integral overconvergent functions on $\mathcal U'$
 finite \'etale Galois with group $G$. This proves (1), and (2) is Step~2.
 
 \emph{Step 4: the fibre at $P_0$ as a summand of an abelian variety.} Let $p\notin S^E_{t_0}$. By
-Lemma~\ref{lem:CMfibre}(3), $P_0\in\mathcal U^\times$ and $\pi$ is \'etale above it. The Weil restriction
-$\mathcal B=\operatorname{Res}_{\mathcal U'/\mathcal U^\times}(E_{\mathsf h}\times_{\mathcal U'}E_{\mathsf h})$ is an abelian scheme over $\mathcal U^\times$, with
-$H^1(\mathcal B)=\pi_*\bigl(H^1(E_{\mathsf h})^{\oplus2}\bigr)$. Its fibre at $P_0$ is the abelian variety
-$B_0=\operatorname{Res}_{F/\Q}(E'\times E')$ over $\Q$, which has good reduction at $p$ (Lemma~\ref{lem:CMfibre}(2),(3)). The
-module $\pi_*\operatorname{Sym}^2H^1(E_{\mathsf h})$ is a direct summand of $H^2(\mathcal B)$ through the K\"unneth component
-$H^1\otimes H^1$ of $E_{\mathsf h}\times E_{\mathsf h}$, compatibly with connections and with the Frobenius structures. Since $\pi$ is
-finite \'etale, $\pi_*$ is both left and right adjoint to $\pi^*$. The maps
+Lemma~\ref{lem:CMfibre}(3), $P_0\in\mathcal U^\times$ and $\pi$ is \'etale above it. Number the fibre as $P_\gamma=\gamma P'$,
+$\gamma\in G$. Each $P_\gamma$ is defined over $F$, and $\operatorname{Gal}(\bar\Q/\Q)$ permutes the $P_\gamma$ through the
+isomorphism $\operatorname{Gal}(F/\Q)\cong G$ of Lemma~\ref{lem:CMfibre}(1). Put $E_\gamma=E_{\mathsf h,P_\gamma}$; since
+$E_{\mathsf h}$ is defined over $\Q(C')$, we have $E_\gamma=E'^{\,\sigma}$ when $\sigma P'=P_\gamma$. Let $B=\operatorname{Res}_{F/\Q}E'$,
+an abelian fourfold over $\Q$ with $B_{\bar\Q}=\prod_\gamma E_\gamma$. It has good reduction at $p$, by
+Lemma~\ref{lem:CMfibre}(2),(3). Let
 \[
-a:\mathcal V_3\to\pi_*\operatorname{Sym}^2H^1(E_{\mathsf h}),\qquad b:\pi_*\operatorname{Sym}^2H^1(E_{\mathsf h})\to\mathcal V_3
+M=\bigoplus_{\gamma\in G}\operatorname{Sym}^2H^1(E_\gamma)\subset H^1(B)\otimes H^1(B)\subset H^2(B\times B)
 \]
-adjoint to $\iota^{-1}$ and to $\iota$ satisfy $b\circ a=\sum_{\gamma\in G}\gamma^*(\iota\iota^{-1})=4$. They are horizontal,
-and they commute with the Frobenius structures, because $\Phi^{\rm ell}$ was defined by $\pi^*\Phi^{\rm ell}=\iota(\operatorname{Sym}^2\Phi_E)
-(\iota^{\sigma'})^{-1}$. So $(\mathcal V_3,\Phi^{\rm ell})$ is a direct summand of $(H^2(\mathcal B),p^2F^{-1})$, cut out by the
-idempotent $e=\frac14 a\circ b$. By the base change theorem for crystalline cohomology~\cite{BO}, $\Phi^{\rm ell}(P_0)T_{P_0}$ is
-$p^2$ times the inverse of the crystalline Frobenius of $B_0$ at $p$, restricted to the summand $e\,H^2_{\rm crys}(B_0)$.
+in any of the de Rham, $\ell$-adic or crystalline realisations. It is the image of an idempotent algebraic correspondence on
+$B\times B$ defined over $\Q$: the K\"unneth projector to $H^1\otimes H^1$, the projectors to the diagonal blocks $\gamma=\delta$,
+and the symmetrisation. So $M$ is stable under $\operatorname{Gal}(\bar\Q/\Q)$ and under crystalline Frobenius at $p$, and the
+de Rham, $\ell$-adic and crystalline versions correspond under the comparison isomorphisms.
 
-The idempotent $e$ at $P_0$ comes from an algebraic correspondence on $B_0$ defined over $\Q$. Indeed, its components
-$\iota_{\gamma P'}^{-1}\iota_{\delta P'}:\operatorname{Sym}^2H^1(E_{\mathsf h,\delta P'})\to\operatorname{Sym}^2H^1(E_{\mathsf h,\gamma P'})$
-are, by Schur's lemma applied to the irreducible module $\pi^*\mathcal V_3$, rational multiples of
-$\operatorname{Sym}^2$ of the Atkin--Lehner isogeny between the two fibres. (That isogeny is induced by
-$\tau\mapsto W_d\tau$, i.e.\ by $\C/(\Z+\Z\tau)\to\C/(\Z+\Z d\tau)$ up to scaling, and is defined over $F$.) The
-correspondence is defined over $\Q$ because $e$ is.
+The fibre at $P_0$ of $\pi_*\operatorname{Sym}^2H^1(E_{\mathsf h})$ is the de Rham realisation of $M$, as a $\Q$-vector space
+with its $\operatorname{Gal}(\bar\Q/\Q)$-semilinear structure over $\bar\Q$. Its Frobenius structure $\pi_*(\operatorname{Sym}^2\Phi_E)$
+at $P_0$, followed by Taylor transport, is $p^2$ times the inverse of the crystalline Frobenius of $B\times B$ on $M$. This is
+the base change theorem~\cite{BO} for the abelian scheme $\operatorname{Res}_{\mathcal U'/\mathcal U^\times}E_{\mathsf h}$ over
+$\mathcal U^\times$, whose $H^1$ is $\pi_*H^1(E_{\mathsf h})$ and whose fibre at $P_0$ is $B$.
 
-\emph{Step 5: the CM line.} Let $\alpha=\sqrt{-78}$, resp.\ $\sqrt{-130}$, in $\operatorname{End}(E'_{\bar\Q})$. The class of its
-graph in $H^1(E')\otimes H^1(E')$ is the class of a traceless endomorphism, so it lies in $\operatorname{Sym}^2H^1(E')$
-(the alternating part is spanned by the polarisation, which corresponds to the identity). It has Hodge type $(1,1)$, and
-$\sigma\in\operatorname{Gal}(\bar\Q/F)$ maps it to $\chi_K(\sigma)$ times itself, because $\sigma(\alpha)=\chi_K(\sigma)\alpha$.
-The map $\iota_{P'}$ is horizontal, preserves the Hodge filtration (it maps $\omega_E^2$ to a multiple of $\omega$), and maps
-the rational structure to a constant multiple of the rational structure (Lemma~\ref{lem:iota} and
-Proposition~\ref{prop:hodge}(2)). So it maps the $(1,1)$ line of $\operatorname{Sym}^2H^1(E')$ to the $(1,1)$ line of
-$\mathcal V_3(P_0)$, which is spanned by $\lambda$ (Proposition~\ref{prop:alg}(2)). Thus $\lambda$ spans the image under $e$ of an
-algebraic cycle class on $B_{0,\bar\Q}$. Its $\ell$-adic counterpart spans a $\operatorname{Gal}(\bar\Q/\Q)$-stable line in
-$e\,H^2_{\rm et}(B_{0,\bar\Q},\Q_\ell(1))$: Galois preserves the summand, which is defined over $\Q$, and it preserves the
-algebraic classes in it, which form this line. Galois acts on the line through a character $\psi$ with values in
-$\Q^\times$ of finite order, so $\psi$ is quadratic. Since $B_0$ has good reduction at $p$, $\psi$ is unramified at $p$, and
-the crystalline Frobenius acts on the cycle class by $p\,\psi(p)$~\cite{KM}, as in Proposition~\ref{prop:alg}(1). Hence
-$\Phi^{\rm ell}(P_0)T_{P_0}$ acts on $\lambda$ by $p^2/(p\psi(p))=p\,\psi(p)$. Finally, $\psi|_{\operatorname{Gal}(\bar\Q/F)}=\chi_K$ by
-the computation over $F$ above, so $\psi\chi_K$ factors through $\operatorname{Gal}(F/\Q)$. This proves (3).
+Let $a:\mathcal V_3\to\pi_*\operatorname{Sym}^2H^1(E_{\mathsf h})$ and $b:\pi_*\operatorname{Sym}^2H^1(E_{\mathsf h})\to\mathcal V_3$ be the
+maps adjoint to $\iota^{-1}$ and $\iota$; since $\pi$ is finite \'etale, $\pi_*$ is left and right adjoint to $\pi^*$. At
+$P_0$ they are $a(v)=(\iota_{P_\gamma}^{-1}v)_\gamma$ and $b((x_\gamma)_\gamma)=\sum_\gamma\iota_{P_\gamma}(x_\gamma)$, so $b\circ a=4$. They are
+horizontal. They commute with the Frobenius structures, because $\pi^*\Phi^{\rm ell}=\iota\,(\operatorname{Sym}^2\Phi_E)\,
+(\iota^{\sigma'})^{-1}$ and adjunction is compatible with pull-back of Frobenius structures. So $e=\frac14a\circ b$ is a
+Frobenius-equivariant idempotent on $M_{\rm dR}$ with image $a(\mathcal V_3(P_0))$, and $a$ identifies $\mathcal V_3(P_0)$ with
+its Frobenius $\Phi^{\rm ell}(P_0)T_{P_0}$ with $eM$ with $p^2$ times the inverse crystalline Frobenius.
+
+The idempotent $e$ is an algebraic correspondence defined over $\Q$. Its $(\delta,\gamma)$ block is
+$\frac14\iota_{P_\delta}^{-1}\iota_{P_\gamma}$. By Lemma~\ref{lem:ALisog}, applied at the point $P_\gamma$ with $\delta=W_d\gamma$,
+$\iota_{P_\delta}\circ\operatorname{Sym}^2\phi_d^*=d\,\epsilon_d\,\iota_{P_\gamma}$. So $\iota_{P_\delta}^{-1}\iota_{P_\gamma}=(d\epsilon_d)^{-1}
+\operatorname{Sym}^2\phi_d^*$, where $\phi_d:E_\delta\to E_\gamma$ is an isogeny. Hence each block is a rational multiple of the
+action of the graph of an isogeny, restricted to $M$. The correspondence is defined over $\Q$ because $e$ is the fibre at the
+rational point $P_0$ of a morphism of modules over $C$.
+
+\emph{Step 5: the CM class and its Frobenius eigenvalue.} The line $\Q\lambda\subset\mathcal V_3(P_0)$ is the $(1,1)$ part of
+$\mathcal V_3(P_0)$ (Proposition~\ref{prop:alg}(2)). For each $\gamma$, $\iota_{P_\gamma}$ is horizontal, preserves the Hodge
+filtration (it maps $\omega_E^2$ to a multiple of $\omega$), and maps the rational Betti structure to a constant multiple of
+the rational Betti structure (Lemma~\ref{lem:iota} and Proposition~\ref{prop:hodge}(2)). So it maps the $(1,1)$ line of
+$\operatorname{Sym}^2H^1(E_\gamma)$ onto $\C\lambda$. For an elliptic curve with complex multiplication by
+$\alpha=\sqrt{-78}$, resp.\ $\sqrt{-130}$, that line is spanned by the $H^1\otimes H^1$ component $\mathrm{cl}(\Gamma_\alpha)$ of the
+class of the graph of $\alpha$. This component corresponds to the traceless endomorphism $\alpha^*$, so it lies in
+$\operatorname{Sym}^2$; the alternating part is spanned by the polarisation, which corresponds to the identity. It is of type
+$(1,1)$. Hence $a(\lambda)=\sum_\gamma c_\gamma\,\mathrm{cl}(\Gamma_{\alpha,\gamma})$ with $c_\gamma\in\bar\Q^\times$, and the $(1,1)$ part
+of $eM_{\rm dR}\otimes\C$ is the line spanned by $a(\lambda)$.
+
+Let $N\subset\operatorname{NS}\bigl((B\times B)_{\bar\Q}\bigr)\otimes\Q$ be the space of divisor classes whose cohomology class
+lies in $eM$. Its image in $eM\otimes\C$ consists of Hodge classes, so $N$ has dimension at most $1$. It has dimension
+exactly $1$, because $e(\mathrm{cl}(\Gamma_{\alpha,1}))=\frac14a(\iota_{P'}\mathrm{cl}(\Gamma_{\alpha,1}))$ is a nonzero algebraic class. Here $e$
+acts on divisor classes through the correspondence of Step~4. Let $Z$ span $N$; then $\mathrm{cl}_{\rm dR}(Z)=\mu\,a(\lambda)$ for some
+$\mu\in\bar\Q^\times$. The group $\operatorname{Gal}(\bar\Q/\Q)$ acts on $\operatorname{NS}$ and commutes with $e$, so it acts on
+$N$ through a character $\psi$ with values in $\Q^\times$. This character has finite order, because it factors through the
+Galois group of a field of definition of $Z$; so $\psi$ is quadratic. Replacing $Z$ by $\sum_\sigma\psi(\sigma)\sigma(Z)$ over the
+Galois group of such a field, we may assume that $\sigma(Z)=\psi(\sigma)Z$ as cycles. Then $Z$ is defined over the field
+$\Q_\psi$ cut out by $\psi$.
+
+$\psi$ is unramified at $p$. Inertia at $p$ acts trivially on $H^2_{\rm et}((B\times B)_{\bar\Q},\Q_\ell(1))$ by the smooth and
+proper base change theorem~\cite[Cor.~VI.4.2]{Milne}, and the cycle class map on $N$ is injective, $\ell\ne p$.
+
+We now compute the Frobenius eigenvalue. Let $W=W(\F_{p^2})$, which contains the ring of integers of $\Q_\psi\otimes\Q_p$, and
+let $\sigma$ be its Frobenius. On $H^2_{\rm crys}((B\times B)_{\F_{p^2}}/W)=H^2_{\rm crys}((B\times B)_{\F_p}/\Z_p)\otimes W$ the crystalline
+Frobenius $F$ is $\sigma$-semilinear. It is induced by the absolute Frobenius of $(B\times B)_{\F_{p^2}}$, which pulls back every
+Cartier divisor $D$ to $pD$. So $F(\mathrm{cl}_{\rm crys}\bar Z)=p\,\mathrm{cl}_{\rm crys}\bar Z$ for the reduction $\bar Z$ of $Z$, by the
+compatibility of the crystalline cycle class with Frobenius~\cite{BO,KM}. Under the comparison isomorphism, $\mathrm{cl}_{\rm crys}\bar Z$
+corresponds to $\mathrm{cl}_{\rm dR}Z=\mu\,a(\lambda)$~\cite{BO}. Since $a(\lambda)$ is $\Q$-rational and $\sigma(Z)=\psi(\sigma)Z$, we get
+$\sigma(\mu)=\psi(\mathrm{Frob}_p)\mu$. Hence
+\[
+F(a(\lambda))=\sigma(\mu)^{-1}F(\mu\,a(\lambda))=\sigma(\mu)^{-1}p\,\mu\,a(\lambda)=p\,\psi(p)\,a(\lambda),
+\]
+using $\psi(p)=\pm1$. Since $a$ intertwines $\Phi^{\rm ell}(P_0)T_{P_0}$ with $p^2F^{-1}$, the vector $\lambda$ is an eigenvector of
+$\Phi^{\rm ell}(P_0)T_{P_0}$ with eigenvalue $p^2/(p\psi(p))=p\,\psi(p)$.
+
+Finally, let $\sigma\in\operatorname{Gal}(\bar\Q/F)$. It fixes $P'$, so it maps $\Gamma_{\alpha,1}$ to the graph of $\sigma(\alpha)$ on
+$E'$. The $H^1\otimes H^1$ component of a graph class is additive in the endomorphism, and $\sigma(\alpha)=\chi_K(\sigma)\alpha$, so
+$\sigma$ acts on $\mathrm{cl}(\Gamma_{\alpha,1})$ by $\chi_K(\sigma)$. Applying $e$, which is defined over $\Q$, shows that
+$\psi(\sigma)=\chi_K(\sigma)$. So $\psi\chi_K$ is trivial on $\operatorname{Gal}(\bar\Q/F)$ and factors through $\operatorname{Gal}(F/\Q)$.
+This proves (3).
 \end{proof}
 
 \begin{remark}\label{rem:EFrob}
@@ -2422,6 +2531,7 @@ algebraic geometry (Kobe/Kyoto, 1997), World Scientific, 1998, 412--452; arXiv:a
 
 \bibitem{DworkUniq} B.~Dwork, On the uniqueness of Frobenius operator on differential equations, in \emph{Algebraic Number Theory (in honor of K.~Iwasawa)}, Adv.\ Stud.\ Pure Math.\ 17, 1989, 89--96.
 
+\bibitem{DR} P.~Deligne and M.~Rapoport, \emph{Les sch\'emas de modules de courbes elliptiques}, in: Modular functions of one variable II, Lecture Notes in Math.\ 349, Springer, 1973, 143--316.
 \bibitem{Etesse} J.-Y.~\'Etesse, \emph{Descente \'etale des $F$-isocristaux surconvergents et rationalit\'e des fonctions $L$ de sch\'emas ab\'eliens}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{35} (2002), 575--603.
 \bibitem{Gonzalez} J.~Gonz\'alez, \emph{Equations of hyperelliptic modular curves}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{41} (1991), 779--795.
 \bibitem{Katz73} N.~M. Katz, $p$-adic properties of modular schemes and modular forms, in \emph{Modular Functions of One Variable III}, Lecture Notes in Math.\ 350, Springer, 1973, 69--190.
