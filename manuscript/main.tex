@@ -848,7 +848,7 @@ $N_zy_3=\beta y_1+\gamma y_2$, $N_xy_3=\gamma y_1+\delta y_2$, where $q=\beta\el
 (We let matrices act on columns: the $j$th column of $N$ lists the coordinates of $Ny_j$.)
 
 \begin{proposition}\label{prop:Lambda}
-Assume (F1)--(F3). Then $\Lambda=U^{-1}\Phi\,U^\sigma$ is a constant matrix of the form
+Assume (F1)--(F2). Then $\Lambda=U^{-1}\Phi\,U^\sigma$ is a constant matrix of the form
 \[
 \Lambda=\begin{pmatrix}\Lambda_{00}&\Lambda_{01}&\Lambda_{02}&\Lambda_{03}\\0&p\Lambda_{00}&0&\Lambda_{13}\\
 0&0&p\Lambda_{00}&\Lambda_{23}\\0&0&0&p^2\Lambda_{00}\end{pmatrix},\qquad \Lambda_{00}^2=1 .
@@ -896,6 +896,41 @@ $p^2$ that we use. (On the cycle side this is visible in Proposition~\ref{prop:L
 $\Lambda_{13}=p(\beta\Lambda_{01}+\gamma\Lambda_{02})$ and $\Lambda_{23}=p(\gamma\Lambda_{01}+\delta\Lambda_{02})$,
 which are divisible by $p^2$.) Their vanishing, which we expect, would matter for refinements modulo $p^3$; see
 Remark~\ref{rem:constants}.
+
+\begin{proposition}[the two constants are equal]\label{prop:L01L02}
+Assume (F1)--(F2). Then $\Lambda_{01}=\Lambda_{02}$.
+\end{proposition}
+
+\begin{proof}
+Let $C$ be the level-$26$ curve $x=t/(1+2t)$, $z=t$, which passes through the point of maximal unipotent monodromy, and
+let $H_1$ be the rational line of Proposition~\ref{prop:hodge}(1). Write $m=(m_0,m_1,m_2,m_3)$ for its coordinates in
+the basis $(y_0,\dots,y_3)$, so that $\sum m_jy_j$ vanishes on $C$. On $C$ we have $\ell_x=\ell_z-\log(1+2t)$ and
+$\ell_z=\log t$. The coefficient of $\log^2t$ in $\sum m_jy_j|_C$ is $\frac12m_3\,q(1,1)F=\frac{13}2m_3F$, so $m_3=0$. The
+coefficient of $\log t$ is $(m_1+m_2)F$, so $m_2=-m_1$. The value at $t=0$ of the remaining log-free part is
+$m_0F(0)=m_0$, since $\cA$, $\cG$ and $\log(1+2t)$ vanish there; so $m_0=0$. Hence $H_1$ is spanned by $(0,1,-1,0)$.
+(Script \texttt{h1check.py} confirms that $y_1-y_2$ vanishes on $C$.)
+
+The Poincar\'e dual $v_I$ of $H_1$ is rational and orthogonal to $\omega$ and $\bar\omega$ along $C$, so it has type
+$(1,1)$ at every point of $C$. By the Lefschetz $(1,1)$ theorem, and because the N\'eron--Severi group of the generic
+fibre over $C$ is finitely generated with Galois acting through a finite quotient, $v_I$ is the class of a relative
+divisor $\mathcal D$ over a finite cover $C'\to C$. The crystalline class of $\mathcal D$ is horizontal, and Frobenius
+maps it to $\pm p$ times itself; the sign comes from the Galois action of $C'/C$. Hence at every point $P\in C$ over
+$W(\F_q)$ of good reduction, $p^2\mathrm{Frob}^{-1}$ preserves the line $\mathcal L_I$ of $v_I$ and its orthogonal
+complement, which is $\mathcal V_3=\langle\omega,\nabla_{\theta_t}\omega,\nabla_{\theta_t}^2\omega\rangle$ by
+Proposition~\ref{prop:hodge}(3).
+
+Let $\sigma_C(t)=t^p$ be the Frobenius lift on $C$, and $\Phi_C=\Phi\cdot T$, where $T$ is the Taylor transport from
+$\sigma(P)$ to $\sigma_C(P)$ (Dwork's change of lift). Both points lie in the residue disc of $P$. By~(F2), $c\mapsto
+c\,\Phi_C(P)$ is the Frobenius of the fibre composed with transport inside $C$, so it maps $\mathcal V_3(P)$ into
+$\mathcal V_3(\sigma_C(P))$. This is the vanishing of certain entries of $\Phi_C$ in a frame adapted to $\mathcal V_3$. It
+holds at all points of $C$ over the rings $W(\F_q)$ in the tube of the good locus, hence identically, and by analytic
+continuation also on $C\cap\mathcal A_\rho$. There $U$ converges, and the transport satisfies
+$T\,U^\sigma=U^{\sigma_C}$ (logarithms continued inside the disc), so $\Phi_CU^{\sigma_C}=U\Lambda$ with the same constant
+matrix $\Lambda$. For $c\in\mathcal V_3(P)$ we get $c\,U(P)\,\Lambda m=c\,\Phi_C\,U(\sigma_C(P))\,m=0$, since $m$
+annihilates $\mathcal V_3$ at $\sigma_C(P)\in C$. As the annihilator of $\mathcal V_3(P)$ in the cycle space is the line
+$H_1$, $\Lambda m$ is a multiple of $m$. By Proposition~\ref{prop:Lambda},
+$\Lambda m=(\Lambda_{01}-\Lambda_{02})e_0+p(e_1-e_2)$, so $\Lambda_{01}=\Lambda_{02}$.
+\end{proof}
 
 \subsection{The first row}
 
@@ -1373,7 +1408,7 @@ checked directly (\texttt{IItest.py}). Finally, by~\eqref{eq:reduce} and Lemma~\
 \end{proof}
 
 \begin{remark}[the constants $\Lambda_{01},\Lambda_{02}$]\label{rem:constants}
-We expect $\Lambda_{01}=\Lambda_{02}=0$. They are the two-parameter analogues of the constant $\alpha_1$ of Beukers and
+By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant. We expect it to vanish. They are the two-parameter analogues of the constant $\alpha_1$ of Beukers and
 Vlasenko~\cite{BV4,BV5}: for one-parameter families $f=1-tg$ with a completely symmetric $g$ they prove
 $\alpha_1=p^{-1}\log_p(\gamma^{p-1}/v(0))$, where $\gamma$ is the vertex coefficient of $g$ and $t^\sigma=t^pv$; this
 vanishes for the lift $t\mapsto t^p$ when $\gamma=\pm1$~\cite[Prop.~7.7]{BV3}. The vertex coefficients of $\Lambda_x$
