@@ -162,7 +162,9 @@ congruences~\eqref{eq:sun1} and~\eqref{eq:sun2} hold for all primes $p\notin S_{
 
 Hypothesis~\ref{hyp:F} collects properties that crystalline Frobenius is expected to have in this situation:
 \begin{itemize}
-\item the normalisation at the point of maximal unipotent monodromy;
+\item the vanishing modulo $p^2$ of two constants of the Frobenius at the point of maximal unipotent monodromy
+(Proposition~\ref{prop:Lambda} shows that, given the other three properties, nothing else about the normalisation
+there needs to be assumed);
 \item Mazur's divisibility in an integral frame adapted to the Hodge filtration;
 \item compatibility with the Frobenius of the fibres;
 \item polynomiality of the first row modulo $p^2$.
@@ -597,21 +599,30 @@ U^{\mathsf T}JU=J_0
 for a constant matrix $J_0$. Maximal unipotent monodromy forces $\langle y_0,y_k\rangle_{J_0}=0$ for $k<3$, so
 $(J_0^{-1})_{3m}=0$ for $m\ne0$. We write $a=(J_0)_{03}\ne0$.
 
-Let $\sigma(x,z)=(x^p,z^p)$, and let $R^\dagger$ be the ring of overconvergent functions on a strict neighbourhood of
-the good-reduction locus near the curve~\eqref{eq:curve}.
+Let $\sigma(x,z)=(x^p,z^p)$. Let $U_p\subset\mathbb A^2_{\F_p}$ be the open set of $(x,z)$ with $xz\ne0$ over which the
+family has good reduction, and let $R^\dagger$ be the ring of overconvergent functions on it: functions on a strict
+neighbourhood of its tube in the closed unit polydisc. In particular every element of $R^\dagger$ converges on an
+annulus
+\[
+\mathcal A_\rho=\{\rho<|x|<1,\ \rho<|z|<1\}
+\]
+for some $\rho<1$; this region lies in the residue disc of the point of maximal unipotent monodromy.
 
 \begin{hypothesis}[Frobenius structure at $p$]\label{hyp:F}
 There are an adapted frame as above with entries and $j$ integral and invertible over $R^\dagger$, and a matrix
 $\Phi\in M_4(R^\dagger\otimes\Q)$ with the following properties.
 \begin{enumerate}[label=\textup{(F\arabic*)}]
-\item \emph{Normalisation.} $\Phi\,U^\sigma=U\Lambda$ with $\Lambda=\operatorname{diag}(1,p,p,p^2)$ in the basis
-$(y_0,y_1,y_2,y_3)$.
+\item \emph{Normalisation at the point of maximal unipotent monodromy.} The power series $\Phi_{01}$ and $\Phi_{02}$
+of~(F4) have constant terms divisible by $p^2$.
 \item \emph{Divisibility.} $\Phi=\Phi'\operatorname{diag}(1,p,p,p^2)$ with $\Phi'\in M_4(R^\dagger)$.
 \item \emph{Specialisation.} At a point $P$ of good reduction, with $T_P$ the Taylor transport from $\sigma(P)$ to $P$,
 the map $c\mapsto c\,\Phi(P)T_P$ on row vectors of coordinates is $p^2$ times the inverse of the crystalline
-Frobenius of the fibre $X_P$ on $\mathcal V_P$.
-\item \emph{Polynomiality.} The first row of $\Phi$ is congruent modulo $p^2$ to a row of polynomials in $(x,z)$ of
-$z$-degree less than $p^2$.
+Frobenius of the fibre $X_P$ on $\mathcal V_P$; the same holds for points of good reduction over the rings $W(\F_q)$,
+with $\sigma$ the corresponding Frobenius. In particular, by crystalline Poincar\'e duality, $\Phi$ multiplies the cup
+product by $p^2$: $\Phi^{\mathsf T}J\,\Phi=p^2J^\sigma$.
+\item \emph{Polynomiality.} On $\mathcal A_\rho$ the entries of the first row of $\Phi$ are power series, that is,
+elements of $\Z_p[[x,z]]$, and the first row is congruent modulo $p^2\Z_p[[x,z]]$ to a row of polynomials in $(x,z)$
+of $z$-degree less than $p^2$.
 \end{enumerate}
 \end{hypothesis}
 
@@ -624,14 +635,23 @@ the Hodge filtration: $e_0$ spans $\mathrm{Fil}^2$ and $e_0,e_1,e_2$ span $\math
 matrix factors as $\operatorname{diag}(p^2,p,p,1)$ times an integral matrix of unit determinant, and $\Phi$, its
 scaled inverse, has the stated form.
 
-The normalisation~(F1) at a point of maximal unipotent monodromy is the K3 analogue of the computations of Shapiro
-and Vologodsky~\cite{Shapiro,Vologodsky} for one-parameter families of Calabi--Yau threefolds, and of Candelas, de la
-Ossa and Kuusela~\cite{CdlOK} for several parameters. There the only off-diagonal constant is a multiple of
-$\zeta_p(3)$; for weight two no such constant can occur, since the even $p$-adic zeta values vanish. We have not
-found a reference that covers the present two-parameter K3 family, so we keep~(F1) as a hypothesis. Beukers and
-Vlasenko~\cite{BV4} proved the analogous normalisation, with $p$-adic zeta values as the only off-diagonal
-constants, for the simplicial and hyperoctahedral families of Calabi--Yau hypersurfaces, using the Dwork crystals
-of~\cite{BV1,BV3}. The Laurent polynomial $\Lambda_x$ is of neither type, but their method is the natural route to~(F1).
+The normalisation~(F1) is much weaker than it looks. Proposition~\ref{prop:Lambda} below shows that, given
+(F2)--(F4), the matrix $\Lambda=U^{-1}\Phi U^\sigma$ is automatically constant, triangular with diagonal
+$(1,p,p,p^2)$, and that the only constants relevant to us are $\Lambda_{01}$ and $\Lambda_{02}$. Condition~(F1) says
+exactly that these vanish modulo $p^2$. They are the two-parameter analogues of the constant $\alpha_1$ of Beukers and
+Vlasenko~\cite{BV4,BV5}: for one-parameter families $f=1-tg$ with a completely symmetric $g$ they prove
+$\alpha_1=p^{-1}\log_p(\gamma^{p-1}/v(0))$, where $\gamma$ is the vertex coefficient of $g$ and $t^\sigma=t^pv$; this
+vanishes for the lift $t\mapsto t^p$ when $\gamma=\pm1$~\cite[Prop.~7.7]{BV3}. The vertex coefficients of
+$\Lambda_x$ are the monomials $1$, $x$ and $x^2$, and for the lift $x\mapsto x^p$ the analogous quantity
+$\gamma^p/\gamma^\sigma$ equals $1$. Their argument compares the coefficients of $\mathbf x^{p^{s-1}\mathbf v}$ at a
+vertex $\mathbf v$ in the Cartier congruence modulo $p^2\mathcal F_2$; carrying it out here needs the second
+Hasse--Witt decomposition of the Dwork crystal of $\Lambda_x$ over $\Z_p[[x,z]]$, which we have not done. There is also
+a conceptual reason to expect~(F1): the limit at the point of maximal unipotent monodromy should be a mixed Tate
+motive over $\Z$, and $\operatorname{Ext}^1(\Q(0),\Q(1))=\Z^\times\otimes\Q=0$ there. The complex realisation of the
+relevant extension classes is the constant term of $Y_1/F-\log z$ and $Y_x/(2F)-\log x$, which is $0$ by our
+normalisation of $\cA$ and $\cG$. (For Calabi--Yau threefolds the first nonzero constant sits in
+$\operatorname{Ext}^1(\Q(0),\Q(3))=K_5(\Z)\otimes\Q$, which is the source of $\zeta_p(3)$; for K3 surfaces the
+corresponding group $K_3(\Z)\otimes\Q$ vanishes.)
 
 Polynomiality~(F4) is what one expects from an ``excellent'' lift in the sense of~\cite{BV3}. It is consistent with
 the conclusion of Proposition~\ref{prop:row}, which shows that the row is in fact the polynomial row $\ell_p$.
@@ -641,6 +661,74 @@ In Section~\ref{sec:numerics} we report fixed-$x$ computations of $\Phi$ at ten 
 quotients predicted by transporting~(F1).
 \end{remark}
 
+\subsection{The constant matrix}
+
+In the basis $(y_0,y_1,y_2,y_3)$ the logarithms enter through $y_1=F\ell_z+\cA$, $y_2=F\ell_x+\frac12\cG$ and
+$y_3=\frac12F\,q(\ell_z,\ell_x)+\cdots$, where $\ell_z=\log z$, $\ell_x=\log x$ and $q$ is a nonzero binary quadratic
+form. We treat $\ell_z,\ell_x$ as independent variables with $\theta_z\ell_z=1$, $\theta_x\ell_x=1$,
+$\theta_z\ell_x=\theta_x\ell_z=0$ and $\sigma(\ell_z)=p\ell_z$, $\sigma(\ell_x)=p\ell_x$. Then $U=\widetilde Ue^{L}$ with
+$L=N_z\ell_z+N_x\ell_x$, where $\widetilde U$ has power-series entries convergent on the open unit polydisc, and
+$N_z,N_x$ are the commuting nilpotent matrices given by $N_zy_1=y_0$, $N_zy_2=0$, $N_xy_2=y_0$, $N_xy_1=0$,
+$N_\bullet y_0=0$, and $N_zy_3=\beta y_1+\gamma y_2$, $N_xy_3=\gamma y_1+\delta y_2$, where
+$q=\beta\ell_z^2+2\gamma\ell_z\ell_x+\delta\ell_x^2$. (We let matrices act on columns: the $j$th column of $N$ lists
+the coordinates of $Ny_j$.)
+
+\begin{proposition}\label{prop:Lambda}
+Assume (F2)--(F4). Then $\Lambda=U^{-1}\Phi\,U^\sigma$ is a constant matrix, and
+\[
+\Lambda=\begin{pmatrix}1&\Lambda_{01}&\Lambda_{02}&\Lambda_{03}\\0&p&0&\Lambda_{13}\\0&0&p&\Lambda_{23}\\0&0&0&p^2\end{pmatrix},
+\qquad \Lambda_{01}\equiv\Phi_{01}(0,0),\quad\Lambda_{02}\equiv\Phi_{02}(0,0)\pmod{p^2},
+\]
+where $\Phi_{0k}(0,0)$ is the constant term of the power series of~(F4). If also (F1) holds, then for $j=0,1,2$,
+\begin{equation}\label{eq:F1used}
+\Phi\,u_j^\sigma\equiv p^{d_j}u_j\pmod{p^2},\qquad (d_0,d_1,d_2)=(0,1,1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Constancy.} On $\mathcal A_\rho$ the entries of $\Phi$ are analytic, and $U$ has entries in
+$\mathcal O(\mathcal A_\rho)[\ell_z,\ell_x]$. Its determinant is, up to a unit of $R^\dagger$, the Wronskian of the
+system, which by Abel's formula is a monomial times a power of the discriminant; this is a unit on $\mathcal A_\rho$.
+So $\Lambda$ has entries in $\mathcal O(\mathcal A_\rho)[\ell_z,\ell_x]$. Both $\Phi U^\sigma$ and $U$ are fundamental
+matrices of the connection, by horizontality of $\Phi$, so $\theta_z\Lambda=\theta_x\Lambda=0$. If
+$g=\sum_ag_a\ell_z^a$ with $g_a\in\mathcal O(\mathcal A_\rho)[\ell_x]$ satisfies $\theta_zg=0$, then
+$\theta_zg_a=-(a+1)g_{a+1}$ for all $a$. For the top index $a$ this says $\theta_zg_a=0$; for $a\ge1$ the next equation
+says $a\,g_a=-\theta_zg_{a-1}$, which has no $z^0$ term in its Laurent expansion while $g_a$ is independent of $z$, so
+$g_a=0$. Hence $g$ is free of $\ell_z$ and independent of $z$; similarly in $x$. So $\Lambda$ is constant.
+
+\emph{Shape.} Write $U^\sigma=\widetilde U^\sigma e^{pL}$. Then $\Lambda=e^{-L}Ge^{pL}$ with
+$G=\widetilde U^{-1}\Phi\widetilde U^\sigma$ free of logarithms. Differentiating in $\ell_z$ and $\ell_x$ (which are
+independent of everything else) gives $G=\Lambda$ and
+\[
+N_z\Lambda=p\Lambda N_z,\qquad N_x\Lambda=p\Lambda N_x .
+\]
+Compare entries. Column $0$: row $0$ of $N_z\Lambda$ gives $\Lambda_{10}=0$, the same for $N_x$ gives $\Lambda_{20}=0$,
+and rows $1,2$ give $\beta\Lambda_{30}=\gamma\Lambda_{30}=\delta\Lambda_{30}=0$, so $\Lambda_{30}=0$ since $q\ne0$.
+Column $1$: row $0$ of the $N_z$-relation gives $\Lambda_{11}=p\Lambda_{00}$; row $0$ of the $N_x$-relation gives
+$\Lambda_{21}=0$; rows $1,2$ give $\Lambda_{31}=0$. Column $2$ is symmetric: $\Lambda_{22}=p\Lambda_{00}$ and
+$\Lambda_{12}=\Lambda_{32}=0$. Column $3$, rows $1,2$: $\beta\Lambda_{33}=p(\beta\Lambda_{11}+\gamma\Lambda_{21})
+=p^2\beta\Lambda_{00}$ and similarly with $\gamma,\delta$, so $\Lambda_{33}=p^2\Lambda_{00}$.
+
+\emph{$\Lambda_{00}=1$.} By~(F3) and~\eqref{eq:UJU},
+$\Lambda^{\mathsf T}J_0\Lambda=(U^\sigma)^{\mathsf T}\Phi^{\mathsf T}J\Phi U^\sigma=p^2(U^\sigma)^{\mathsf T}J^\sigma U^\sigma=p^2J_0$.
+The entry $(0,3)$ reads $\Lambda_{00}\Lambda_{33}(J_0)_{03}=p^2(J_0)_{03}$, because $(J_0)_{0k}=0$ for $k<3$ and the
+column $0$ of $\Lambda$ is $\Lambda_{00}e_0$. Hence $\Lambda_{00}^2=1$. Next compare constant terms. Take the first row of
+$\Phi u_0^\sigma=\Lambda_{00}u_0$. By~(F4) its left side is a sum of products of power series, and the column $u_0^\sigma$
+has constant terms $(1,0,0,\kappa_0)$ for some $\kappa_0$. So $\Lambda_{00}=\Phi_{00}(0,0)+\kappa_0\Phi_{03}(0,0)$, and
+$\Phi_{03}\equiv0\pmod{p^2}$ by~(F2). Finally $\Phi_{00}\equiv F_p\pmod p$. Indeed, at a point $P$ of good reduction over
+$W(\F_q)$, $(\Phi(P)T_P)_{00}\equiv\Phi_{00}(P)\pmod p$ (the other entries of the first row are divisible by $p$, and
+$T_P\equiv1$ in its first column modulo $p$). By~(F3) this is the action of $p^2\mathrm{Frob}^{-1}$ on
+$\mathrm{Fil}^2=\langle\omega\rangle$ modulo $p$, which is multiplication by the Hasse--Witt invariant
+$\mathrm{CT}(f^{p-1})\equiv F_p(P)$~\cite[XXII]{SGA7}. By~(F4), $\Phi_{00}-F_p$ is a polynomial modulo $p$ that vanishes on
+a Zariski dense set, so it vanishes. Hence $\Lambda_{00}\equiv F_p(0,0)=1\pmod p$, and $\Lambda_{00}=1$ since $p>2$.
+
+\emph{$\Lambda_{01},\Lambda_{02}$.} The same comparison applied to the first row of $\Phi u_1^\sigma=p\,u_1+\Lambda_{01}u_0$,
+in the part free of logarithms, gives $\Lambda_{01}\equiv\Phi_{01}(0,0)\pmod{p^2}$. Here the log-free part of
+$u_1^\sigma$ has constant terms $(\cA(0),1+\theta_z\cA(0),\theta_x\cA(0),\kappa_1)=(0,1,0,\kappa_1)$, and the right side
+has constant term $p\,\cA(0)+\Lambda_{01}=\Lambda_{01}$. Similarly $\Lambda_{02}\equiv\Phi_{02}(0,0)$, using
+$\cG(x,0)=0$. Under~(F1) both are $\equiv0\pmod{p^2}$, and~\eqref{eq:F1used} follows from the first three columns of $\Lambda$.
+\end{proof}
+
 \subsection{The first row}
 
 \begin{proposition}\label{prop:row}
@@ -649,8 +737,8 @@ $\ell_p=(F_p,\ pA_p,\ pB_p,\ 0)$.
 \end{proposition}
 
 \begin{proof}
-Let $\phi$ be the first row of $\Phi$ and $d=\phi-\ell_p$. Write $u_j$ for column $j$ of $U$. By~(F1),
-$\phi\,u_j^\sigma=p^{d_j}y_j$ with $(d_0,d_1,d_2,d_3)=(0,1,1,2)$. By~\eqref{eq:ellrel}, $\ell_p$ satisfies the same
+Let $\phi$ be the first row of $\Phi$ and $d=\phi-\ell_p$. Write $u_j$ for column $j$ of $U$. By
+Proposition~\ref{prop:Lambda}, $\phi\,u_j^\sigma\equiv p^{d_j}y_j\pmod{p^2}$ for $j=0,1,2$, with $(d_0,d_1,d_2)=(0,1,1)$. By~\eqref{eq:ellrel}, $\ell_p$ satisfies the same
 relations modulo $p^2$ for $j=0,1,2$, below $z^{p^2}$. The fourth entry of $\ell_p$ is $0$, so the entry $U_{3j}$ does
 not enter. Hence $d\,u_j^\sigma\equiv0$ for $j=0,1,2$.
 
@@ -1139,6 +1227,8 @@ Duke Math.\ J.\ \textbf{69} (1993), 349--409.
 \bibitem{BV3} F.~Beukers and M.~Vlasenko, \emph{Dwork crystals III: from excellent Frobenius lifts towards supercongruences},
 arXiv:2105.14841.
 \bibitem{BV4} F.~Beukers and M.~Vlasenko, \emph{Frobenius structure and $p$-adic zeta values}, arXiv:2302.09603.
+\bibitem{BV5} F.~Beukers and M.~Vlasenko, \emph{On $p$-integrality of instanton numbers}, Pure Appl.\ Math.\ Q.,
+to appear; arXiv:2109.10427.
 \bibitem{Borel} A.~Borel, \emph{Density properties for certain subgroups of semi-simple groups without compact
 components}, Ann.\ of Math.\ (2) \textbf{72} (1960), 179--188.
 \bibitem{CdlOK} P.~Candelas, X.~de la Ossa and P.~Kuusela, \emph{Local zeta functions of multiparameter Calabi--Yau
@@ -1162,6 +1252,9 @@ fields}, Invent.\ Math.\ \textbf{23} (1974), 73--77.
 (1973), 58--95.
 \bibitem{Milne} J.~S.~Milne, \emph{\'Etale cohomology}, Princeton University Press, Princeton, 1980.
 \bibitem{Mir} R.~Miranda, \emph{The basic theory of elliptic surfaces}, ETS Editrice, Pisa, 1989.
+\bibitem{SGA7} P.~Deligne and N.~Katz, \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique (SGA 7 II)},
+Lecture Notes in Math.\ \textbf{340}, Springer, Berlin, 1973; Expos\'e XXII (N.~Katz, \emph{Une formule de congruence
+pour la fonction $\zeta$}).
 \bibitem{Shapiro} I.~Shapiro, \emph{Frobenius map for quintic threefolds}, arXiv:0809.3742.
 \bibitem{Sti98} J.~Stienstra, \emph{Resonant hypergeometric systems and mirror symmetry}, in: Integrable systems and
 algebraic geometry (Kobe/Kyoto, 1997), World Scientific, 1998, 412--452; arXiv:alg-geom/9711002.

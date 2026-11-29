@@ -46,7 +46,7 @@ cd manuscript && latexmk -pdf main.tex
 
 ## Open points
 
-- A proof of the MUM normalisation (F1) for this two-parameter K3 family. Beukers–Vlasenko (arXiv:2302.09603) prove the analogue for simplicial and hyperoctahedral families via Dwork crystals; $\Lambda_x$ is of neither type.
+- The normalisation (F1). Proposition 5.3 shows that, given (F2)–(F4), the matrix $\Lambda=U^{-1}\Phi U^\sigma$ is automatically constant and triangular with diagonal $(1,p,p,p^2)$; $\Lambda_{00}=1$ follows from the pairing and the Hasse–Witt congruence. What remains is two constants: the constant terms of $\Phi_{01},\Phi_{02}$ must vanish mod $p^2$. These are the two-parameter analogues of the $\alpha_1$ of Beukers–Vlasenko (arXiv:2109.10427, Dwork crystals III Prop. 7.7), whose vertex-coefficient argument would give $0$ here, since all vertex coefficients of $\Lambda_x$ are the monomials $1,x,x^2$. Carrying it out needs the second Hasse–Witt decomposition of the Dwork crystal over $\mathbb Z_p[[x,z]]$.
 - The polynomiality (F4) of the first Frobenius row mod $p^2$.
 - A Lean formalisation, starting with Theorem A.
 
