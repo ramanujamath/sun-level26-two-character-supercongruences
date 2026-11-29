@@ -1076,8 +1076,8 @@ $p$. (At the CM points, $\delta(1/11,1/9)$ and $\delta(1/18,1/16)$ have the extr
 So, by Theorem~\ref{thm:mirror} and Proposition~\ref{prop:ext}, Hypothesis~(F3) is implied by two statements: that
 the $\theta$-frame is an integral basis of the crystal near the point of maximal unipotent monodromy (an integrality
 statement for the canonical log-extension; on each Teichm\"uller line $x=\omega$ compare the case $\lambda_i=0$ of the
-bound of Kedlaya and Tuitman~\cite[Thm.~2.1]{KT}), and the normalisation $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$
-discussed in Remark~\ref{rem:constants}. Conversely, by the formula of Proposition~\ref{prop:F3}, if the constants do not vanish
+bound of Kedlaya and Tuitman~\cite[Thm.~2.1]{KT}), and the normalisation $\Lambda_{01}\equiv\Lambda_{02}\equiv0\pmod{p^2}$.
+The second is proved in Theorem~\ref{thm:L01zero} for $p\notin S_0$, so (F3) is reduced to the first. Conversely, by the formula of Proposition~\ref{prop:F3}, if the constants do not vanish
 modulo $p^2$, then the first row of Frobenius differs from $\ell_p$ modulo $p^2$ by an explicit power series built from
 the mirror maps.
 
@@ -1408,7 +1408,8 @@ checked directly (\texttt{IItest.py}). Finally, by~\eqref{eq:reduce} and Lemma~\
 \end{proof}
 
 \begin{remark}[the constants $\Lambda_{01},\Lambda_{02}$]\label{rem:constants}
-By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant. We expect it to vanish. It is the two-parameter analogue of the constant $\alpha_1$ of Beukers and
+By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant, and by
+Theorem~\ref{thm:L01zero} it vanishes for $p\notin S_0$. It is the two-parameter analogue of the constant $\alpha_1$ of Beukers and
 Vlasenko~\cite{BV4,BV5}: for one-parameter families $f=1-tg$ with a completely symmetric $g$ they prove
 $\alpha_1=p^{-1}\log_p(\gamma^{p-1}/v(0))$, where $\gamma$ is the vertex coefficient of $g$ and $t^\sigma=t^pv$; this
 vanishes for the lift $t\mapsto t^p$ when $\gamma=\pm1$~\cite[Prop.~7.7]{BV3}. The vertex coefficients of $\Lambda_x$
@@ -1418,6 +1419,64 @@ Hauptmodul, $t\exp(\cA/F)|_{\text{curve}}=X^{-1}(t)=t+4t^3+4t^4+42t^5+92t^6+634t
 so $Y_1=2\pi i\tau\,F$ on the curve with no additive constant. Conceptually, the limit at the point of maximal
 unipotent monodromy should be a mixed Tate motive over $\Z$, and $\operatorname{Ext}^1(\Q(0),\Q(1))=\Z^\times\otimes\Q=0$
 there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop:F3}.
+\end{remark}
+
+\begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
+There is a finite set $S_0$ of primes, depending only on the auxiliary data $(C'',E,\iota,r)$ of the proof, such that
+for $p\notin S_0$ satisfying (F1)--(F2) we have $\Lambda_{01}=\Lambda_{02}=0$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:L01L02} it suffices to show $a=\Lambda_{01}=0$. By the proof of Proposition~\ref{prop:L01red},
+$a$ is the $(0,1)$ entry of the constant matrix $\Lambda_C=\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$
+of the Frobenius structure $\Phi_C$ of $\mathcal V_3$ along $C$, in the cycle basis $(Z,ZL,ZL^2)$ with
+$L=\log X^{-1}(t)$. We compare $\Phi_C$ with a second Frobenius structure on the same differential module, built from
+an elliptic curve.
+
+\emph{Step 1: an elliptic curve with the same connection.} Let $C'=X_0(26)\to C=X_0(26)^+$ be the quotient by the
+Fricke involution, so $C'\to C$ is finite and \'etale over the cusp $t=0$, which is the image of $\infty$. Over
+$\Q(C')$ choose an elliptic curve $E$ with $j(E)=j(\tau)$, for instance $y^2=4x^3-\frac{27j}{j-1728}(x+1)$, and let
+$\omega_E$ be its invariant differential. Its periods are $\Omega(\tau)(1,\tau)$ with $\Omega^4=\kappa\cdot E_4(\tau)^{-1}$
+for an algebraic function $\kappa\in\overline{\Q(C')}$; this is the classical relation between $c_4$ and $E_4$. By
+Proposition~\ref{prop:hodge}(2) and~\cite[Prop.~4.1]{Jha26}, the solutions of $\mathcal V_3$ are $\Phi(1,\tau,\tau^2)$
+with $\Phi=q\,X'(q)/(X\sqrt{g(X)})$. This is a meromorphic modular form of weight~$2$ times an algebraic function of
+$t$, so $r=\Phi/\Omega^2$ is algebraic over $\Q(t)$, because $r^2$ is a weight-$0$ function for a finite-index
+subgroup. Hence, over a finite cover $C''$ of $C'$, the map sending $\Omega^2(1,\tau,\tau^2)$ to
+$\Phi(1,\tau,\tau^2)$ is a horizontal isomorphism $\iota:\operatorname{Sym}^2H^1_{\rm dR}(E)\otimes\mathcal R\to
+\mathcal V_3$. Here $\mathcal R$ is the rank-one connection with solution $r$. Its matrix in algebraic frames has
+algebraic entries. Let $S$ be the finite set of points of $C''$ where $\iota$ or $\iota^{-1}$ has a pole, where $E$ or
+$\mathcal R$ is singular, or which lie over a singular point of $\mathcal V_3$.
+
+\emph{Step 2: the second Frobenius structure and its constant.} On $C''$ minus the residue discs of $S$, with a
+Frobenius lift $\sigma$, the crystalline Frobenius of $E$ gives $\Phi_E$ on $H^1(E)$ (Berthelot--Ogus). The rank-one
+module $\mathcal R$ has the Frobenius structure $r/r^\sigma$, which is overconvergent because $r$ is algebraic. Put
+$\Phi'=\iota\,(\operatorname{Sym}^2\Phi_E\otimes r/r^\sigma)\,(\iota^\sigma)^{-1}$. Its constant matrix in the cycle
+basis is independent of the lift (Dwork's change of lift, as in Proposition~\ref{prop:L01L02}). (For $p\notin S_0$ all these objects have good reduction away from $S$.) So we may compute it
+on the residue disc of the cusp $\infty$ with the lift $q\mapsto q^p$, where $q=X^{-1}(t)$. Over $\Q_p((q))$ the curve
+$E$ is a quadratic twist of the Tate curve $\mathrm{Tate}(Q)$ with $j(\mathrm{Tate}(Q))=j(E)$. This forces $Q=q$,
+because $j(\tau)=1/q+744+\cdots$ in the parameter $q=e^{2\pi i\tau}$ of the width-one cusp~$\infty$ of $X_0(26)$. A
+quadratic twist does not change $\operatorname{Sym}^2$ up to a rank-one factor, which we absorb into $\mathcal R$. For
+the Tate curve with the lift $q\mapsto q^p$, Katz~\cite{Katz73} shows that the Frobenius is diagonal in the basis
+$(\omega_{\rm can},\nabla_{\theta_q}\omega_{\rm can})$, with eigenvalues $p$ and $1$. The periods of $\omega_{\rm can}$
+are $(1,\log q)$, so the constant matrix on the cycle side is $\operatorname{diag}(1,p)$, with no off-diagonal term.
+Hence the constant matrix of $\Phi'$ in the basis $(Z,ZL,ZL^2)$, where $L=\log q$ by Remark~\ref{rem:hilbertF1}, is
+$c\cdot\operatorname{diag}(1,p,p^2)$ for a constant $c\ne0$.
+
+\emph{Step 3: uniqueness.} $\Phi_C$ and $\Phi'$ are Frobenius structures, for the same lift, on the module $\mathcal V_3$
+pulled back to $C''$. They are defined on the complement of finitely many residue discs. The operator $L$ is irreducible
+over $\overline{\Q}(t)$: its monodromy is Zariski dense (proof of Proposition~\ref{prop:hodge}), and irreducibility is
+preserved by passing to the finite cover $C''$, since the monodromy of a finite-index subgroup is still Zariski dense.
+By Dwork's uniqueness theorem~\cite{DworkUniq}, $\Phi_C=\lambda\Phi'$ for a constant $\lambda$. Therefore
+$\Lambda_C=\lambda c\,\operatorname{diag}(1,p,p^2)$, and $a=0$.
+\end{proof}
+
+\begin{remark}
+The argument uses only standard facts beyond (F1)--(F2): the period relation $\Omega^4\propto E_4^{-1}$, Katz's
+description of Frobenius on the Tate curve, and Dwork's theorem that a Frobenius structure on an irreducible
+differential equation is unique up to a constant. The exact vanishing of the complex constant in
+Remark~\ref{rem:hilbertF1}, i.e.\ $L=\log X^{-1}(t)$ with no additive term, is what makes the Tate parameter equal to
+$q$. Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} give an independent numerical confirmation for
+$5\le p<200$, including any primes of $S_0$ in that range.
 \end{remark}
 
 \begin{proposition}[reduction of input~2 to the curve]\label{prop:L01red}
@@ -1648,9 +1707,8 @@ t\exp\bigl(\cA/F\bigr)\big|_{x=t/(1+2t)}=X^{-1}(t)=t+4t^3+4t^4+42t^5+92t^6+634t^
 checked to $t^{15}$ (script \texttt{mirrorcurve.py}). This follows from Proposition~\ref{prop:hodge}(2): $Y_1/F$
 restricted to the curve is an affine function of $\tau$ equal to $\log t+O(t)$, and $X=q+O(q^2)$, so it equals
 $2\pi i\tau$ exactly. Thus the complex extension constant at the point of maximal unipotent monodromy vanishes in the
-direction of the curve. If the identification with the Elkies--Kumar family were made explicit, the Frobenius structure
-of the Mumford--Tate degeneration at the cusp would give the $p$-adic statement $\Lambda_{01}=\Lambda_{02}=0$ of
-Remark~\ref{rem:constants}; Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} confirm $\Lambda_{01}\equiv0\pmod{p^2}$ numerically
+direction of the curve. This is the input that makes the Tate parameter in the proof of Theorem~\ref{thm:L01zero}
+equal to $X^{-1}(t)$, giving the $p$-adic statement $\Lambda_{01}=\Lambda_{02}=0$; Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} confirm $\Lambda_{01}\equiv0\pmod{p^2}$ numerically
 for $5\le p<200$.
 \end{remark}
 
@@ -1735,6 +1793,8 @@ algebraic geometry (Kobe/Kyoto, 1997), World Scientific, 1998, 412--452; arXiv:a
 \bibitem{Sun25} Z.-W.~Sun, \emph{A family of polynomials and related congruences and series}, arXiv:2505.02767.
 \bibitem{Vologodsky} V.~Vologodsky, \emph{Integrality of instanton numbers}, arXiv:0707.4617.
 \bibitem{Zud09} W.~Zudilin, \emph{Ramanujan-type supercongruences}, J.\ Number Theory \textbf{129} (2009), 1848--1857.
+\bibitem{DworkUniq} B.~Dwork, On the uniqueness of Frobenius operator on differential equations, in \emph{Algebraic Number Theory (in honor of K.~Iwasawa)}, Adv.\ Stud.\ Pure Math.\ 17, 1989, 89--96.
+
 \bibitem{Katz73} N.~M. Katz, $p$-adic properties of modular schemes and modular forms, in \emph{Modular Functions of One Variable III}, Lecture Notes in Math.\ 350, Springer, 1973, 69--190.
 
 \bibitem{Morrison} D.~R. Morrison, On K3 surfaces with large Picard number, \emph{Invent.\ Math.} 75 (1984), 105--121.
