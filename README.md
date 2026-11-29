@@ -31,13 +31,13 @@ The proof works along the level-26 curve, on the rank-3 crystal $\mathcal V_3$ t
 2. **The curve congruence (Theorem 7.12).** The Frobenius first row along the curve is then the symmetric square of an explicit integral rank-2 row. Restricting the all-order Lucas congruences (Proposition 3.3) and the mirror congruences (Theorem 3.6) to the curve, with transport between the two Frobenius lifts, shows that its first entry is $\equiv T_0=\sum_{k<p}S_k(t/(1+2t))t^k\pmod{p^2}$.
 3. **Evaluation (Proposition 7.10).** An identity principle for overconvergent functions modulo $p^k$ carries this to the CM point. This gives $c_1T_0+\kappa\Theta\equiv p\psi(p)c_1\pmod{p^2}$, and a finite check gives $\psi=\chi_{\rm CM}$.
 
-The manuscript also keeps a first proof through the four-dimensional Frobenius matrix (Section 7.2). It assumes Hypothesis 5.1, including the polynomiality (F3), and is no longer needed.
+The manuscript also keeps a first proof through the four-dimensional Frobenius matrix (Section 7.2). It was written under Hypothesis 5.1, but Theorem 7.14 proves the polynomiality (F3) from (F2), so it too needs only (F2).
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `manuscript/main.tex`, `manuscript/main.pdf` | **The manuscript** (35 pp.): complete arguments and references. |
+| `manuscript/main.tex`, `manuscript/main.pdf` | **The manuscript** (37 pp.): complete arguments and references. |
 | `paper/main.tex`, `paper/main.pdf` | Earlier working draft (24 pp.). It keeps experimental observations not in the manuscript: Frobenius-matrix fits, point counts, Atkin–Lehner signs, and further conjectural CM points. |
 | `verification/` | Python scripts. Most use only the standard library; the point counts use numpy. |
 | `verification/SCRIPTS.txt` | Which script checks which statement, and the run order. |
@@ -46,6 +46,7 @@ The manuscript also keeps a first proof through the four-dimensional Frobenius m
 | `verification/goodred.py` | Proposition 7.1: the Weierstrass model, its discriminant, the primes where the fibre configuration can change, a Jacobian check by point counts, and the character covering for the enlarged bad set. Uses `upoly.py`. |
 | `verification/verify_cert.py`, `certificates.txt` | Proposition 2.2: exact verification of the creative-telescoping certificates for the Picard–Fuchs operators $P_1,P_2$. `checkY.py` checks $P_iF=P_iY_1=P_iY_x=0$ to order $z^{14}$, which covers the small cases. |
 | `verification/curvecong.py`, `curve_r0.py`, `curvechain.py` | Theorem 7.12 (the curve congruence (C)) and each step of its proof. |
+| `verification/row4.py` | Theorem 7.14: the four-dimensional first row modulo $p^2$. |
 | `verification/lam01b.py`, `polyrow.py` | Independent numerical determination of the Frobenius constant along the curve (Remark 7.9). |
 | `verification/exactid2.py` | Checks the exact log-solution identities modulo $2^{61}-1$ to order 150. |
 | `verification/testprimes/`, `*.pkl` | Cached data: test-prime runs, Frobenius rows, point counts. |
@@ -57,10 +58,24 @@ The manuscript also keeps a first proof through the four-dimensional Frobenius m
 cd manuscript && latexmk -pdf main.tex
 ```
 
+## The four-dimensional Frobenius row (Theorem 7.14)
+
+Assuming only the specialisation property (F2) for $\Phi$ in the algebraic θ-frame, the constant matrix at the MUM point is exactly $\Lambda=\mathrm{diag}(1,p,p,p^2)$ in the basis $(y_0,y_1,y_2,y_3)$ with $y_3=\tfrac12F\,q(\log q_z,\log q_x)$, and the first row is
+$$\phi\equiv\ell_p=(F_p,\ pA_p,\ pB_p,\ 0)\pmod{p^2\mathbb Z_p[[x,z]]}.$$
+So (F3) is a theorem, and Hypothesis 5.1 reduces to (F2). The proof has five steps:
+
+1. **$y_3$ is a period.** The Riemann bilinear relation gives $y_3\in V$, with $2y_0y_3=q(y_1,y_2)$, so $(J_0)_{33}=0$.
+2. **$\Lambda$ is diagonal.** The $N$-relations give $\Lambda_{13}=\Lambda_{23}=0$, because $\Lambda_{01}=\Lambda_{02}=0$. Duality then gives $\Lambda_{03}=0$.
+3. **An exact first-order row.** An operator $\Psi=r_0\sigma^*+r_1\sigma^*\theta_z+r_2\sigma^*\theta_x$, built from the mirror maps, maps $y_0,y_1,y_2$ exactly to $y_0,py_1,py_2$. It maps $y_3$ to $p^2y_3-\tfrac12y_0q(\Delta_1,\Delta_2)$, where $\Delta_k=\log(q_k^p/q_k^\sigma)\in p\mathbb Z_p[[x,z]]$.
+4. **The correction is divisible by $p^2$.** It is $\tfrac12y_0q(\Delta)$ times an integral dual row, built from the mirror-coordinate derivation and the Picard–Fuchs operators $P_1,P_2$.
+5. **Comparison with $\ell_p$.** The mirror congruences (Theorem 3.6) and the second-order Lucas congruence (Prop. 3.3) give $(r_0,r_1,r_2)\equiv(F_p,pA_p,pB_p)$.
+
+`verification/row4.py` checks the congruence on all coefficients $x^iz^j$ with $i,j\le3p+4$, for $5\le p\le23$.
+
 ## Open points
 
-- **The four-dimensional Frobenius.** (F3), equivalently the integrality of the θ-frame $(\omega,\theta_z\omega,\theta_x\omega,\theta_z^2\omega)$ at the MUM point, is no longer needed for Theorem B. It would give the full first row $\phi\equiv\ell_p=(F_p,pA_p,pB_p,0)\pmod{p^2}$ of the two-parameter family. Possible routes: Beukers–Vlasenko's $k$-th Hasse–Witt decomposition (ordinary primes only), or pole-order bounds of Kedlaya–Tuitman.
 - **A Lean formalisation,** starting with Theorem A and the certificates of Proposition 2.2.
+- **Refinements modulo $p^3$.** With $\Lambda$ diagonal and the explicit correction term $\tfrac12y_0q(\Delta)\rho$, the first row is known exactly. This should give the next term of Sun's congruences.
 
 ## History of the hypotheses
 
@@ -68,4 +83,4 @@ cd manuscript && latexmk -pdf main.tex
 - The MUM normalisation: replaced by Propositions 5.3–5.4 and Theorem 7.7.
 - All-order Lucas congruences for $F$ and the mirror maps: Proposition 3.3 and Theorem 3.6.
 - The period lemma (formerly cited from GKZ theory): Lemma 2.3.
-- (F1), (F3) and the θ-frame: no longer used for Theorem B (Corollary 7.13).
+- (F1), (F3) and the θ-frame: no longer used for Theorem B (Corollary 7.13); (F3) is now proved from (F2) (Theorem 7.14).

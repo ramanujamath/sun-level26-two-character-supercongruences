@@ -177,10 +177,11 @@ congruences of Section~\ref{sec:lucas} to the curve shows that it is congruent m
 \item An identity principle for overconvergent functions carries this congruence to the CM point
 (Proposition~\ref{prop:curveB}).
 \end{enumerate}
-We also give a first proof through the four-dimensional Frobenius matrix. It assumes Hypothesis~\ref{hyp:F}: Mazur's
-divisibility in an integral frame adapted to the Hodge filtration, compatibility with the Frobenius of the fibres, and
-polynomiality of the first row modulo $p^2$. No normalisation at the point of maximal unipotent monodromy is assumed
-there either (Propositions~\ref{prop:Lambda} and~\ref{prop:L01L02}). The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
+We also give a first proof through the four-dimensional Frobenius matrix, under Hypothesis~\ref{hyp:F}: Mazur's
+divisibility, compatibility with the Frobenius of the fibres, and polynomiality of the first row modulo $p^2$. The same
+method then proves that the full first row is explicit (Theorem~\ref{thm:row4}): modulo $p^2$ it is the truncated row
+$\ell_p=(F_p,pA_p,pB_p,0)$, assuming only the specialisation property. So Hypothesis~\ref{hyp:F} reduces to that
+property as well. The rest of the proof uses the Lefschetz $(1,1)$ theorem, the
 Katz--Messing compatibility of cycle classes, Borel density, and the modularity and the evaluation of $\theta Z$ at
 the CM points proved in~\cite{Jha26}. Good reduction of the CM fibres outside $S'_{t_0}$ is proved in
 Proposition~\ref{prop:goodred}, from an explicit Weierstrass model. The CM character is not assumed: it is forced by
@@ -944,7 +945,8 @@ of~\cite{BV3}; Proposition~\ref{prop:row} shows that the row is then explicit mo
 
 In Section~\ref{sec:numerics} we report fixed-$x$ computations of $\Phi$ at ten primes for $x=1/11$ and eight for
 $x=1/18$. These are consistent with (F1)--(F3) in detail. The second proof of Theorem~B (Section~\ref{sec:proofB}) uses only the
-restriction (F2$_C$) of (F2) to the level-$26$ curve; (F1) and (F3) are not needed there.
+restriction (F2$_C$) of (F2) to the level-$26$ curve. Theorem~\ref{thm:row4} proves (F3), and the part of (F1) that is
+used, from (F2) alone.
 \end{remark}
 
 \subsection{The constant matrix}
@@ -1861,6 +1863,87 @@ Combine Proposition~\ref{prop:curveB} with Theorem~\ref{thm:curveC}. For $t_0=1/
 directly, as in the first proof. The reduction of~\eqref{eq:II} to Sun's congruences is Lemma~\ref{lem:split} and
 Theorem~A.
 \end{proof}
+
+\subsection{The four-dimensional first row}
+The method of Theorem~\ref{thm:curveC} also determines the first row of the four-dimensional Frobenius matrix, and so
+proves (F3). Work in the $\theta$-frame $(\omega,\theta_z\omega,\theta_x\omega,\theta_z^2\omega)$ with the lift
+$(x,z)\mapsto(x^p,z^p)$. Assume the analogue (F2$_4$) of (F2$_C$): $\Phi$ is an overconvergent Frobenius structure in this
+algebraic frame, with bounded $p$-denominators, that specialises to the Frobenius of the fibres and is compatible with
+the cup product. No integrality of the frame is assumed. Put $L_z=\log q_z=y_1/y_0$, $L_x=\log q_x=y_2/y_0$,
+$\Delta_k=pL_k-L_k^\sigma=\log(q_k^p/q_k^\sigma)$, and $q(u,v)=3u^2+7uv+3v^2$.
+
+\begin{theorem}[the first row modulo $p^2$]\label{thm:row4}
+Let $p\ge5$, $p\ne13$, and assume (F2$_4$). Take $y_3=\frac12F\,q(L_z,L_x)$. Then $y_3\in V$, $\Lambda=U^{-1}\Phi U^\sigma=
+\operatorname{diag}(1,p,p,p^2)$, and the first row $\phi$ of $\Phi$ satisfies
+\[
+\phi\equiv\ell_p=(F_p,\;pA_p,\;pB_p,\;0)\pmod{p^2\Z_p[[x,z]]}.
+\]
+In particular (F3) holds: the clause about the $e_3$-row follows from Theorem~\ref{thm:mirror}, as in the proof of
+Proposition~\ref{prop:ext}. Proposition~\ref{prop:row} holds without assuming (F1) or (F3).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $y_3\in V$, and the form $J_0$.} By Lemma~\ref{lem:periods} and its proof, $V$ has a basis
+$(F,Y_1,Y_x/2,v)$ in which the $\ell^2$-part of $v$ is a multiple of $Fq(\ell)$. The cup product of $\omega$ with itself
+vanishes, so the periods satisfy the quadratic relation $\Pi J_0^{-1}\Pi^{\mathsf T}=0$. Comparing the coefficients of
+$\ell^4$ and $\ell^3$, the entries of $J_0^{-1}$ pairing $v$ with $v$, $Y_1$ and $Y_x$ vanish. The relation therefore
+solves for $v$ as $q(y_1,y_2)/(2y_0)$, up to a nonzero factor, plus a combination of $y_0,y_1,y_2$. Hence
+$y_3=\frac12F\,q(L)=q(y_1,y_2)/(2y_0)$ lies in $V$. In the basis $(y_0,y_1,y_2,y_3)$, the relation is
+$2y_0y_3=q(y_1,y_2)$. Here $L_z,L_x$ are polynomials in independent logarithms with log-free coefficients, so comparing
+coefficients again shows that $J_0^{-1}$, and hence $J_0$, pairs $e_0$ only with $e_3$, and $(J_0)_{33}=0$.
+
+\emph{Step 2: $\Lambda$ is diagonal.} Proposition~\ref{prop:Lambda}, whose proof uses only constancy, horizontality and
+the duality of (F2$_4$), gives the triangular shape. With this $y_3$ we have $N_zy_3=3y_1+\frac72y_2$ and
+$N_xy_3=\frac72y_1+3y_2$ exactly, and the column relations give $\Lambda_{12}=0$,
+$\Lambda_{13}=p(3\Lambda_{01}+\frac72\Lambda_{02})$ and $\Lambda_{23}=p(\frac72\Lambda_{01}+3\Lambda_{02})$. By
+Proposition~\ref{prop:L01L02} and Theorem~\ref{thm:L01zero}, whose proofs use only (F2), $\Lambda_{01}=\Lambda_{02}=\Lambda_C(0,1)=0$, so
+$\Lambda_{13}=\Lambda_{23}=0$. The $(3,3)$ entry of $\Lambda^{\mathsf T}J_0\Lambda=p^2J_0$ now reads
+$2p^2\Lambda_{03}(J_0)_{03}=0$, so $\Lambda_{03}=0$. Finally $\Lambda_{00}=\Lambda_C(0,0)=1$ by the sign argument in
+the proof of Proposition~\ref{prop:curveB}. So on $\mathcal A_\rho$ the first row of $\Phi$ is the unique row $\phi$ with
+\[
+\phi\,u_0^\sigma=y_0,\qquad\phi\,u_1^\sigma=py_1,\qquad\phi\,u_2^\sigma=py_2,\qquad\phi\,u_3^\sigma=p^2y_3 .
+\]
+
+\emph{Step 3: an exact first-order row.} Let $a_k=(\theta_z\log q_k)^\sigma$ and $b_k=(\theta_x\log q_k)^\sigma$
+($q_1=q_z$, $q_2=q_x$). By Theorem~\ref{thm:mirror} these lie in $\Z_p[[x,z]]$, and $a_1b_2-a_2b_1\in1+(x,z)\Z_p[[x,z]]$.
+Define $r_1,r_2$ by $r_1a_k+r_2b_k=(y_0/y_0^\sigma)\Delta_k$ for $k=1,2$, and
+$r_0=\bigl(y_0-r_1(\theta_zy_0)^\sigma-r_2(\theta_xy_0)^\sigma\bigr)/y_0^\sigma$. These are in $\Z_p[[x,z]]$, and
+$r_1,r_2\in p\Z_p[[x,z]]$ because $\Delta_k\in p\Z_p[[x,z]]$. The operator $\Psi(g)=r_0g^\sigma+r_1(\theta_zg)^\sigma+
+r_2(\theta_xg)^\sigma$ satisfies $\Psi(y_0)=y_0$. For any $G$, $\Psi(y_0G)=G^\sigma y_0+y_0^\sigma\bigl(r_1(\theta_zG)^\sigma
++r_2(\theta_xG)^\sigma\bigr)$. Taking $G=L_k$ gives $\Psi(y_k)=y_0(L_k^\sigma+\Delta_k)=py_k$. Taking $G=L_iL_j$ gives
+\[
+\Psi(y_0L_iL_j)=y_0\bigl(L_i^\sigma L_j^\sigma+L_i^\sigma\Delta_j+L_j^\sigma\Delta_i\bigr)=y_0\bigl(p^2L_iL_j-\Delta_i\Delta_j\bigr),
+\]
+so $\Psi(y_3)=p^2y_3-\frac12y_0\,q(\Delta_1,\Delta_2)$.
+
+\emph{Step 4: the correction.} Let $D_1,D_2$ be the derivations dual to $\log q_z,\log q_x$, so $D_i\log q_j=\delta_{ij}$;
+their coefficients in $\theta_z,\theta_x$ are in $\Z_p[[x,z]]$. For $g\in V$ put $O(g)=\frac13\bigl(D_1^2(g/y_0)\bigr)^\sigma$.
+Then $O(y_0)=O(y_1)=O(y_2)=0$ and $O(y_3)=1$. Expanding $D_1^2$ and reducing $\theta_z\theta_x$ and $\theta_x^2$ by
+$P_1,P_2$ (Proposition~\ref{prop:PF}) writes $O$ as a row $\rho$ in the $\theta$-frame. Its coefficients lie in
+$\Z_p[[x,z]]$: the reduction divides only by the symbol determinant $\delta$, with $\delta(0,0)=3$, and by $8$ and
+$104$, and $p\ge5$, $p\ne13$. Therefore
+\[
+\phi=(r_0,r_1,r_2,0)+\tfrac12y_0\,q(\Delta_1,\Delta_2)\,\rho ,
+\]
+since the right side satisfies the four column relations of Step~2. As $\Delta_k\in p\Z_p[[x,z]]$, we get
+$\phi\equiv(r_0,r_1,r_2,0)\pmod{p^2}$.
+
+\emph{Step 5: comparison with $\ell_p$.} By Corollary~\ref{cor:lucas1}, $y_0/y_0^\sigma\equiv F_p\pmod p$, so
+$r_1a_k+r_2b_k\equiv F_p\Delta_k\pmod{p^2}$. By Theorem~\ref{thm:mirror}, $F_p\Delta_k\equiv p(A_pa_k+B_pb_k)\pmod{p^2}$.
+As the Jacobian is a unit, $r_1\equiv pA_p$ and $r_2\equiv pB_p\pmod{p^2}$. Then Proposition~\ref{prop:lucas2} gives
+$r_0y_0^\sigma\equiv y_0-p\bigl(A_p(\theta_zF)^\sigma+B_p(\theta_xF)^\sigma\bigr)\equiv F_pF^\sigma$, so $r_0\equiv F_p$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:row4} is checked numerically by \texttt{row4.py}. For $p\in\{5,7,11,13,17,19,23\}$ the row
+$(y_0,py_1,py_2,p^2y_3)(\widetilde U^\sigma)^{-1}$ is congruent to $\ell_p$ modulo $p^2$ on all coefficients
+$x^iz^j$ with $i,j\le3p+4$. The control $\Lambda_{01}=p$ fails at most coefficients. The theorem also gives
+$\phi_k\equiv0\pmod p$ for $k\ge1$ and $\phi_3\equiv0\pmod{p^2}$, which is the part of (F1) used in
+Proposition~\ref{prop:point}. With Theorem~\ref{thm:row4}, the first proof of Theorem~B also needs only (F2$_4$).
+Changing $e_3$ by an integral combination of $e_0,e_1,e_2$ does not change $\phi$ modulo $p^2$, because
+$\phi_3\equiv0\pmod{p^2}$.
+\end{remark}
+
 
 
 

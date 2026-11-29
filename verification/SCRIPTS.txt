@@ -127,3 +127,7 @@ verify_cert.py  (Proposition prop:PF)  python3 verify_cert.py pfexact.pkl
     rational functions in (n,s,i). Certificates in P1_R.pkl, P2_R.pkl; human-readable form in certificates.txt.
 checkY.py  (Proposition prop:PF, small cases)
     P_i F = P_i Y_1 = P_i Y_x = 0 for i = 1,2, on all coefficients with z-degree <= 14.
+
+row4.py  (Theorem thm:row4)  python3 row4.py p D
+    Four-dimensional first row with Lambda = diag(1,p,p,p^2), y3 = F q(log q_z, log q_x)/2, theta-frame, lift
+    (x,z)->(x^p,z^p): checks phi = (F_p, pA_p, pB_p, 0) mod p^2 on all x^i z^j with i,j <= D; includes a control.
