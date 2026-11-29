@@ -1420,36 +1420,67 @@ unipotent monodromy should be a mixed Tate motive over $\Z$, and $\operatorname{
 there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop:F3}.
 \end{remark}
 
-\begin{remark}[a numerical determination of $\Lambda_{01}$ modulo $p^2$]\label{rem:L01num}
-Along the level-$26$ curve $C$ the constant can be computed from the rank-$3$ crystal $\mathcal V_3$ alone. Take the
-lift $t\mapsto t^p$ and the algebraic frame $(\omega,\nabla_{\theta_t}\omega,\nabla_{\theta_t}^2\omega)$. By
-Proposition~\ref{prop:hodge}(2) and Remark~\ref{rem:hilbertF1} the solutions are $Z,ZL,ZL^2$ with $Z=y_0|_C/(1+2t)$,
-$L=\log X^{-1}(t)$. By the proof of Proposition~\ref{prop:L01L02}, the cycle-side matrix on $H/H_1$ is
-$\Lambda_C=\begin{psmallmatrix}1&a&b\\0&p&c\\0&0&p^2\end{psmallmatrix}$ with $a=\Lambda_{01}$. The relation
-$N\Lambda_C=p\Lambda_CN$ gives $c=2pa$, and the duality (F2) gives $b=a^2$, so $\Lambda_C=\operatorname{Sym}^2
-\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$. Write $U=W\,T(\log t)$ with $W$ free of logarithms and
-$w=(Z,Zh,Zh^2)$ its first row, $h=\log(X^{-1}(t)/t)$. Then the first row of the Frobenius matrix is
+\begin{proposition}[reduction of input~2 to the curve]\label{prop:L01red}
+Assume (F1)--(F2) and let $C$ be the level-$26$ curve with the lift $t\mapsto t^p$. Let $Z=y_0|_C/(1+2t)$,
+$h=\log(X^{-1}(t)/t)$ and $w=(Z,Zh,Zh^2)$. Let $W$ be the matrix with rows $r_0=w$, $r_{i+1}=\theta_tr_i+r_iN$, where
+$N=\begin{psmallmatrix}0&1&0\\0&0&2\\0&0&0\end{psmallmatrix}$. For $a\in\Q_p$ put
 \[
-\varphi_a=\bigl(w_0,\;aw_0+pw_1,\;a^2w_0+2apw_1+p^2w_2\bigr)\,(W^\sigma)^{-1},
+\varphi_a=\bigl(w_0,\;aw_0+pw_1,\;a^2w_0+2apw_1+p^2w_2\bigr)\,(W^\sigma)^{-1}=\varphi_0+a\alpha+a^2\beta .
 \]
-a power series in $t$. For the true value of $a$ it is overconvergent, so its reduction modulo $p^2$ is a rational
-function with poles only on the singular locus. Since $\varphi_a$ is affine in $a/p$ modulo $p^2$, at most one class of
-$a$ modulo $p^2$ can make it rational, unless the coefficient of $a/p$ is itself rational. The script
-\texttt{lam01.py} computes $\varphi_a$ modulo $p^2$ and the Berlekamp--Massey linear complexity of both $p$-adic
-digits of each entry. For $5\le p\le37$, $p\ne13$, the result is the same:
+Suppose that $\alpha$ and $\beta$ have $p$-integral coefficients, and that
+\begin{enumerate}
+\item[(i)] $\varphi_0$ is congruent modulo $p^2$ to a rational function with poles only at the zeros of $g(t)(1+2t)$;
+\item[(ii)] some entry of $\alpha$ is not congruent modulo $p$ to a rational function with poles only there.
+\end{enumerate}
+Then $\Lambda_{01}\equiv0\pmod{p^2}$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:hodge}(2) and Remark~\ref{rem:hilbertF1}, the solutions of $\mathcal V_3$ along $C$ are $Z$,
+$ZL$, $ZL^2$ with $L=\log t+h$. Write $U=W\,T(\log t)$ with $T(\ell)=\exp(\ell N)$; then $W$ is free of logarithms,
+because $\theta_t(YT)=(\theta_tY+YN)T$. As in the proof of Proposition~\ref{prop:L01L02}, the Frobenius matrix $\Phi_C$
+of $\mathcal V_3$ in the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ satisfies
+$\Phi_CU^\sigma=U\Lambda_C$, where $\Lambda_C$ is the action of $\Lambda$ on $H/H_1$ in the basis $(e_0,\bar e_1,e_3)$.
+Its first row is $(1,a,b)$ with $a=\Lambda_{01}$. The relation $N\Lambda_C=p\Lambda_CN$, which is $T(\ell)\Lambda_C=
+\Lambda_CT(p\ell)$, gives $(\Lambda_C)_{12}=2pa$. The duality of (F2) restricted to $H/H_1$ gives $\Lambda_C^TQ\Lambda_C=
+p^2Q$ for the induced form $Q$. This form is proportional to $\begin{psmallmatrix}0&0&2\\0&-1&0\\2&0&0\end{psmallmatrix}$,
+because the period vector satisfies $Z\cdot ZL^2=(ZL)^2$. The $(2,2)$ entry then gives $b=a^2$. So $\Lambda_C=
+\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$, and $T(\ell)\Lambda_C=\Lambda_CT(p\ell)$ gives
+$\Phi_CW^\sigma=W\Lambda_C$. The first row of $\Phi_C$ is therefore $\varphi_a$ with $a=\Lambda_{01}$.
+
+The frame is algebraic, and its Wronskian is a unit multiple of a power of $g$, so $\Phi_C$ has entries in the
+overconvergent ring of $C$ minus the residue discs of the zeros of $tg(t)(1+2t)$ and of $\infty$. Modulo $p^2$ such
+an element is a rational function with poles only there. The entries are power series at $t=0$, so there is no pole at
+$t=0$. At $t=0$ we have $w(0)=(1,0,0)$ and $W(0)=\operatorname{diag}(1,1,2)$, so $\varphi_a(0)=(1,a,a^2/2)$. The frame
+is adapted to the Hodge filtration ($\nabla_{\theta_t}\omega\in\mathrm{Fil}^1$), so by~(F1) the second entry of the
+first row is divisible by $p$; evaluating at $t=0$ gives $a\in p\Z_p$, without using (F3). Hence $a^2\beta\equiv0$
+and $\varphi_a\equiv\varphi_0+a\alpha\pmod{p^2}$.
+Write $a=pk$. If $k\not\equiv0\pmod p$, then $pk\alpha\equiv\varphi_a-\varphi_0$ is congruent modulo $p^2$ to a
+rational function $R$ of the stated kind, by (i) and the previous paragraph. As $R\equiv0\pmod p$ as a power series,
+its numerator is divisible by $p$, so $k\alpha\equiv R/p\pmod p$ is rational, and so is $\alpha$; this contradicts (ii). So $k\equiv0$, i.e.\ $\Lambda_{01}\equiv0\pmod{p^2}$.
+\end{proof}
+
+\begin{remark}[the conditions of Proposition~\ref{prop:L01red} for $p<200$]\label{rem:L01num}
+The scripts \texttt{lam01b.py}, \texttt{polyrow.py} and \texttt{ab.py} compute $\varphi_0$, $\alpha$ and $\beta$ modulo
+$p^2$ to $5p+70$ terms. They use exact recurrences for $Z$ and $Zh$ from the Frobenius method on $L$; this is
+independent of the series reversion of $X$ in \texttt{lam01.py}, which gives the same results. For every prime
+$5\le p<200$, $p\ne13$, the output is as follows (\texttt{polyrow\_out.txt}).
 \begin{itemize}
-\item for $a\equiv0$ every digit has linear complexity at most $2p$ (e.g.\ $9,13,21,33$ for $p=5,7,11,17$), stable as
-the number of terms grows, and the third entry vanishes modulo $p^2$;
-\item for $a\equiv p$ the second digits of $\varphi_0,\varphi_1$ have linear complexity about half the number of terms
-used, the generic value for a non-rational series.
+\item $\alpha$ and $\beta$ are $p$-integral.
+\item $\varphi_0$ is a polynomial modulo $p^2$, of degree exactly $2p-2$ in the second entry. The third entry vanishes
+modulo $p^2$.
+\item The second entry of $\alpha$ modulo $p$ has Berlekamp--Massey linear complexity equal to half the number of terms
+used, plus one. This is the generic value, and it keeps growing with the number of terms: for $p=5,7,11,37$ it is
+$562,744,742,729$ with $1500$ terms.
 \end{itemize}
-So, granting a degree bound of order $p$ for the overconvergent entries modulo $p^2$ (which the data satisfy with a wide
-margin), $\Lambda_{01}\equiv0\pmod{p^2}$ for these primes. This is the numerical form of input~2. A proof for all $p$
-would follow from Katz's computation of Frobenius on the Tate curve~\cite{Katz73}, applied to an elliptic curve
-$E\to C'$ over a finite cover with $\mathcal V_3\cong\operatorname{Sym}^2H^1(E)$ as $F$-crystals and Tate parameter
-$X^{-1}(t)$ at the cusp, since then $a=0$ exactly. Such $E$ should come from the Shioda--Inose structure on the
-Picard-rank-$19$ fibres over $C$~\cite{Morrison}, with $E$ the universal curve over $X_0(26)$; making the
-crystalline compatibility precise is what remains.
+These are finite checks of (i) and (ii). They become proofs for a given $p$ once one has a bound, of order $p$, for the
+degree of the overconvergent entries modulo $p^2$. The polynomiality in~(i) is the analogue on $C$ of (F3), with the
+sharp degree $2p-2$. A proof of~(i) for all $p$ is a Dwork-type congruence for the rank-$3$ symmetric-square system
+with polynomial multipliers. Such a congruence would follow from Katz's computation of Frobenius on the Tate
+curve~\cite{Katz73}, given an elliptic curve $E$ over a finite cover of $C$ with $\mathcal V_3\cong\operatorname{Sym}^2
+H^1(E)$ as $F$-crystals and Tate parameter $X^{-1}(t)$ at the cusp. Such an $E$ should come from the Shioda--Inose
+structure on the Picard-rank-$19$ fibres over $C$~\cite{Morrison}, with $E$ the universal curve over $X_0(26)$. With
+$E$ in hand, $\Lambda_{01}=0$ exactly.
 \end{remark}
 
 \begin{remark}
@@ -1619,8 +1650,8 @@ restricted to the curve is an affine function of $\tau$ equal to $\log t+O(t)$, 
 $2\pi i\tau$ exactly. Thus the complex extension constant at the point of maximal unipotent monodromy vanishes in the
 direction of the curve. If the identification with the Elkies--Kumar family were made explicit, the Frobenius structure
 of the Mumford--Tate degeneration at the cusp would give the $p$-adic statement $\Lambda_{01}=\Lambda_{02}=0$ of
-Remark~\ref{rem:constants}; Remark~\ref{rem:L01num} confirms $\Lambda_{01}\equiv0\pmod{p^2}$ numerically for
-$5\le p\le37$.
+Remark~\ref{rem:constants}; Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} confirm $\Lambda_{01}\equiv0\pmod{p^2}$ numerically
+for $5\le p<200$.
 \end{remark}
 
 \subsection{The CM character and $X_0(26)$}

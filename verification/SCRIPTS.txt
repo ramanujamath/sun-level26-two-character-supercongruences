@@ -101,3 +101,12 @@ lam01.py  (Remark rem:L01num)
     omega, theta omega, theta^2 omega) for trial a = Lambda_01; Berlekamp-Massey complexity of its p-adic digits.
     a = 0: rational (complexity <= 2p); a = p: not rational (complexity ~ half the terms). Run for 5 <= p <= 37,
     p != 13, with N = 7p+60:  python3 lam01.py p N 0 1
+
+lam01b.py  (Proposition prop:L01red, Remark rem:L01num)
+    Same computation as lam01.py, with Z and Z*h from the Frobenius method on L (exact recurrences), no reversion.
+    python3 lam01b.py p N : LC of (phi_{kp})_1/p mod p for k=0,1,2 on three prefixes.
+polyrow.py  (conditions (i), (ii) of Proposition prop:L01red; needs lam01b.py)
+    python3 polyrow.py p N kmax : degrees of phi_0 mod p^2 (= [.., 2p-2, -1]) and LC of the alpha-part for k=1..kmax.
+    polyrow_out.txt : output for all 5 <= p < 200, p != 13, N = 5p+80.
+ab.py  (integrality hypothesis of Proposition prop:L01red)
+    python3 ab.py p N : minimal p-adic valuations of the entries of alpha and beta (all >= 0).
