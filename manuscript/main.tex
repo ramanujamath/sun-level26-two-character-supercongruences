@@ -160,32 +160,31 @@ $p\notin\{2,3,5,7,11,13\}$, resp.\ $p\notin\{2,3,5,13,17\}$; the excluded primes
 defined are checked directly.
 \end{theoremB}
 
-Earlier versions of this paper proved Theorem~B assuming a specialisation property (F2$_C$) of the crystalline Frobenius
-of the K3 family along the level-$26$ curve. That assumption is no longer needed. The proof (Corollary~\ref{cor:Bonly})
-works along the level-$26$ curve, in four steps.
+The proof works along the level-$26$ curve, in four steps.
 \begin{enumerate}
-\item The rank-$3$ crystal $\mathcal V_3$ along the curve is the symmetric square of $H^1$ of an explicit elliptic curve
-$E_{\mathsf h}$ over $X_0(26)$, with no twist (Lemmas~\ref{lem:X026}--\ref{lem:iota}). The Frobenius structure of this
-abelian scheme is classical (Dwork, Katz, \'Etesse). Katz's Tate curve shows that its constant matrix at every cusp is
-$\operatorname{diag}(1,p,p^2)$, so by Dwork's uniqueness theorem it descends from $X_0(26)$ to the $t$-line
+\item Along the curve, the rank-$3$ crystal $\mathcal V_3$ that contains the CM class is the symmetric square of $H^1$ of an
+explicit elliptic curve $E_{\mathsf h}$ over $X_0(26)$, with no twist (Section~\ref{sec:ellfacts}). The Frobenius structure of
+this abelian scheme is classical (Dwork, Katz, \'Etesse). Katz's Tate curve shows that its constant matrix at every cusp
+is $\operatorname{diag}(1,p,p^2)$. So, by Dwork's uniqueness theorem, it descends from $X_0(26)$ to the $t$-line
 $X_0(26)/\langle W_2,W_{13}\rangle$ (Proposition~\ref{prop:EFrob}).
-\item The first row of this Frobenius structure along the curve is then an explicit power series. Restricting the
-all-order Lucas congruences of Section~\ref{sec:lucas} to the curve shows that it is congruent modulo $p^2$ to the
-truncated sum (Theorem~\ref{thm:curveC}).
+\item The first row of this Frobenius structure near the cusp is an explicit power series. Restricting the all-order
+Lucas congruences of Section~\ref{sec:lucas} to the curve shows that it is congruent modulo $p^2$ to the truncated sum
+(Theorem~\ref{thm:curveC}).
 \item An identity principle for overconvergent functions carries this congruence to the CM point
 (Proposition~\ref{prop:curveB}).
-\item At the CM point the Frobenius structure is the crystalline Frobenius of a summand of an abelian variety
-$\operatorname{Res}_{F/\Q}(E'\times E')$, where $E'$ has CM by $\Q(\sqrt{-78})$, resp.\ $\Q(\sqrt{-130})$. It acts on the
-CM class by $p\psi(p)$, with $\psi$ one of four explicit quadratic characters. Seven, resp.\ twelve, computed values
+\item At the CM point the Frobenius structure is the crystalline Frobenius of a summand of
+$H^2(B\times B)$, where $B=\operatorname{Res}_{F/\Q}E'$ and $E'$ has CM by $\Q(\sqrt{-78})$, resp.\ $\Q(\sqrt{-130})$. It acts on
+the CM class by $p\psi(p)$, with $\psi$ one of four explicit quadratic characters. A few computed values
 of~\eqref{eq:II} single out $\psi=\leg{-39}{\cdot}$, resp.\ $\leg{-2}{\cdot}$.
 \end{enumerate}
-We also give a first proof through the four-dimensional Frobenius matrix, under Hypothesis~\ref{hyp:F}: Mazur's
-divisibility, compatibility with the Frobenius of the fibres, and polynomiality of the first row modulo $p^2$. The same
-method then proves that the full first row is explicit (Theorem~\ref{thm:row4}): modulo $p^2$ it is the truncated row
-$\ell_p=(F_p,pA_p,pB_p,0)$, assuming only the specialisation property. These results about the four-dimensional
-structure remain conditional on that property; Theorem~B does not depend on them. The rest of the proof uses the
-Lefschetz $(1,1)$ theorem, the Katz--Messing compatibility of cycle classes, Borel density, and the modularity and the
-evaluation of $\theta Z$ at the CM points proved in~\cite{Jha26}.
+Besides classical facts about crystalline cohomology and modular curves, the proof uses the Lefschetz $(1,1)$ theorem,
+Borel density, and the modularity and the evaluation of $\theta Z$ at the CM points proved in~\cite{Jha26}.
+
+Section~\ref{sec:four} gives a second, conditional route to Theorem~B, through the four-dimensional Frobenius matrix of the
+two-parameter family. It assumes Hypothesis~\ref{hyp:F}: Mazur's divisibility, compatibility with the Frobenius of the
+fibres, and polynomiality of the first row modulo $p^2$. Under the specialisation property alone, the same method shows
+that the full first row is explicit: modulo $p^2$ it is the truncated row $\ell_p=(F_p,pA_p,pB_p,0)$
+(Theorem~\ref{thm:row4}).
 
 \begin{theoremC}
 For every prime $p>3$,
@@ -206,11 +205,12 @@ and proves the period lemma from two certified Picard--Fuchs operators.
 \item Section~\ref{sec:lucas} proves second-order Lucas congruences for $F(x,z)=\sum S_n(x)z^n$ and for its two
 logarithmic solutions.
 \item Section~\ref{sec:proofA} proves Theorem~A.
-\item Section~\ref{sec:frob} sets up the four-dimensional Frobenius structure and its constant matrix at the point of
-maximal unipotent monodromy.
-\item Section~\ref{sec:cm} constructs the CM divisor.
-\item Section~\ref{sec:proofB} proves Theorem~B: good reduction, a first proof under Hypothesis~\ref{hyp:F}, the vanishing
-of the Frobenius constants, and the second proof along the curve.
+\item Section~\ref{sec:frob} sets up Frobenius structures for the two-parameter family and the facts about them that hold
+without any hypothesis, and states Hypothesis~\ref{hyp:F}.
+\item Section~\ref{sec:cm} constructs the CM divisor and its de Rham class.
+\item Section~\ref{sec:ell} studies the elliptic family over $X_0(26)$ and its Frobenius structure at the CM points.
+\item Section~\ref{sec:proofB} proves Theorem~B.
+\item Section~\ref{sec:four} treats the four-dimensional Frobenius structure under Hypothesis~\ref{hyp:F}.
 \item Section~\ref{sec:tm1} proves Theorem~C.
 \item Section~\ref{sec:numerics} collects the numerical evidence.
 \end{itemize}
@@ -881,7 +881,13 @@ sums were found numerically first; they are now consequences.
 \end{remark}
 
 %======================================================================
-\section{The Frobenius structure}\label{sec:frob}
+\section{Frobenius structures}\label{sec:frob}
+This section sets up Frobenius structures on the rank-four local system of the two-parameter family. It also proves
+the facts about them that need no hypothesis: the shape of the constant matrix at the point of maximal unipotent
+monodromy, and the computations at a point (Sections~\ref{sec:frobconst} and~\ref{sec:frobpoint}). The existence and
+the properties of a Frobenius structure with integral first row are collected in Hypothesis~\ref{hyp:F}. That hypothesis
+is used only in Section~\ref{sec:four}; the proof of Theorem~B in Section~\ref{sec:proofB} uses instead the elliptic
+Frobenius structure of Section~\ref{sec:ell}, which is unconditional.
 
 \subsection{Setting}
 Fix a prime $p\ge5$. Let $V$ be the local system of Lemma~\ref{lem:periods}. In the basis
@@ -929,8 +935,7 @@ in the row of $e_3$ are $p$-integral below $z^{p^2}$ (as they are for the other 
 \end{enumerate}
 \end{hypothesis}
 
-Earlier versions of this paper also assumed a normalisation of $\Phi$ at the point of maximal unipotent monodromy, namely
-$U^{-1}\Phi U^\sigma=\operatorname{diag}(1,p,p,p^2)$. This is not needed: Proposition~\ref{prop:Lambda} derives
+We do not assume a normalisation of $\Phi$ at the point of maximal unipotent monodromy, such as $U^{-1}\Phi U^\sigma=\operatorname{diag}(1,p,p,p^2)$; Proposition~\ref{prop:Lambda} derives
 everything about $U^{-1}\Phi U^\sigma$ that matters modulo $p^2$.
 
 \begin{remark}[status of Hypothesis~\ref{hyp:F}]\label{rem:hypF}
@@ -944,15 +949,14 @@ scaled inverse, has the stated form. Polynomiality~(F3) is what one expects from
 of~\cite{BV3}; Proposition~\ref{prop:row} shows that the row is then explicit modulo $p^2$.
 
 In Section~\ref{sec:numerics} we report fixed-$x$ computations of $\Phi$ at ten primes for $x=1/11$ and eight for
-$x=1/18$. These are consistent with (F1)--(F3) in detail. The second proof of Theorem~B (Section~\ref{sec:proofB}) uses none of
-(F1)--(F3): it uses the Frobenius structure of an elliptic family instead (Proposition~\ref{prop:EFrob}). We write (F2$_C$) for the restriction of (F2) to the level-$26$ curve $C$: the rank-$3$ crystal $\mathcal V_3$ along $C$,
+$x=1/18$. These are consistent with (F1)--(F3) in detail. The proof of Theorem~B (Section~\ref{sec:proofB}) uses none of (F1)--(F3): it uses the Frobenius structure of an elliptic family instead (Proposition~\ref{prop:EFrob}); Hypothesis~\ref{hyp:F} is used only in Section~\ref{sec:four}. We write (F2$_C$) for the restriction of (F2) to the level-$26$ curve $C$: the rank-$3$ crystal $\mathcal V_3$ along $C$,
 with the lift $t\mapsto t^p$, carries an overconvergent Frobenius structure $\Phi_C$ which at every point of good
 reduction, followed by Taylor transport, is $p^2$ times the inverse of the crystalline Frobenius of the fibre. Only
 Theorem~\ref{thm:L01zero} (its second statement) and Remark~\ref{rem:L01num} refer to it. Theorem~\ref{thm:row4} proves (F3), and the part of (F1) that is
 used, from (F2) alone.
 \end{remark}
 
-\subsection{The constant matrix}
+\subsection{The constant matrix}\label{sec:frobconst}
 
 In the basis $(y_0,y_1,y_2,y_3)$ the logarithms enter through $y_1=F\ell_z+\cA$, $y_2=F\ell_x+\frac12\cG$ and
 $y_3=\frac12F\,q(\ell_z,\ell_x)+\cdots$, where $\ell_z=\log z$, $\ell_x=\log x$ and $q$ is a nonzero binary quadratic
@@ -1198,7 +1202,7 @@ The second is proved in Theorem~\ref{thm:L01zero} for $p\ge5$, $p\ne13$, so (F3)
 modulo $p^2$, then the first row of Frobenius differs from $\ell_p$ modulo $p^2$ by an explicit power series built from
 the mirror maps.
 
-\subsection{Consequences at a point}
+\subsection{Consequences at a point}\label{sec:frobpoint}
 
 \begin{proposition}\label{prop:point}
 Assume Hypothesis~\ref{hyp:F} at $p$. Let $P_0=(x_0,t_0)$ be a point of the curve of good reduction, with
@@ -1367,230 +1371,15 @@ We also checked the value of $\delta$ numerically from the eta-product formula f
 to ten digits (script \texttt{deltacheck.py}).
 
 %======================================================================
-\section{Proof of Theorem B}\label{sec:proofB}
+\section{The elliptic family over $X_0(26)$}\label{sec:ell}
+This section supplies the Frobenius structure used in the proof of Theorem~B. Along the level-$26$ curve the
+rank-$3$ crystal $\mathcal V_3$ of Section~\ref{sec:cm} is the symmetric square of $H^1$ of an explicit elliptic curve over
+$X_0(26)$ (Section~\ref{sec:ellfacts}). The Frobenius structure of that elliptic curve is classical. We show that it
+descends to the $t$-line and that, at the CM points, it acts on the CM class through an explicit quadratic character
+(Section~\ref{sec:EFrobsec}). Nothing in this section uses Hypothesis~\ref{hyp:F}.
 
-\subsection{Good reduction of the CM fibres}\label{sec:goodred}
-Let $S_{t_0}=\{2,3,5,7,11,13\}$ for $t_0=1/9$ and $S_{t_0}=\{2,3,5,7,13\}$ for $t_0=1/16$, and let $S'_{t_0}=S_{t_0}$,
-resp.\ $S'_{t_0}=S_{t_0}\cup\{11,17\}$. These sets are used in this subsection and in the first proof of Theorem~B; the
-second proof uses the sets $S^E_{t_0}$ of Section~\ref{sec:EFrobsec}.
-Let $P_0=(x_0,t_0)$ be $(1/11,1/9)$ or $(1/18,1/16)$, and recall $z_0=t_0$. For fixed $w$ the equation
-$z_0\Lambda_{x_0}(u,v,w)=1$ is the curve
-\[
-E_w:\ z_0(1+u)(u+\alpha)(1+v)(v+\beta)=uv,\qquad \alpha=x_0(1+w),\quad \beta=x_0(1+w^{-1}).
-\]
-Write $P(u)=(1+u)(u+\alpha)$. Completing the square in $v$ (as a quadratic equation in $v$), the substitution
-$y=w\bigl(2z_0P(u)v+z_0P(u)(1+\beta)-u\bigr)$ turns $E_w$ into $y^2=D_w(u)$, where
-\[
-D_w(u)=\bigl(z_0P(u)(w+x_0+x_0w)-uw\bigr)^2-4z_0^2x_0\,w(1+w)\,P(u)^2
-\]
-is a quartic in $u$ with coefficients in $\Q[w]$. For a quartic $g=au^4+bu^3+cu^2+du+e$ let
-$I=12ae-3bd+c^2$ and $J=72ace+9bcd-27ad^2-27b^2e-2c^3$ be its classical invariants. Let $I(w),J(w)$ be the invariants
-of $D_w$, and let $W$ be the Weierstrass surface
-\[
-W:\ Y^2=X^3+a_4(w)X+a_6(w),\qquad a_4=-27\lambda^4I(w),\quad a_6=-27\lambda^6J(w),
-\]
-with $\lambda=3^2\cdot11^2$ for $t_0=1/9$ and $\lambda=2^6\cdot3^4$ for $t_0=1/16$, chosen so that
-$a_4,a_6\in\Z[w]$. Put $\Delta=4a_4^3+27a_6^2$.
-
-\begin{proposition}\label{prop:goodred}
-\begin{enumerate}
-\item $\deg a_4=8$, $\deg a_6=12$, and
-\[
-\Delta=c\,Q(w)\,(w^2-mw+1)^2(w+1)^4w^6,
-\]
-where $c\in\Z$ has all prime factors in $\{2,3,11\}$, resp.\ $\{2,3\}$; $m=119$, resp.\ $322$; and
-\begin{align*}
-Q&=625w^4-203200w^3+3340446w^2-203200w+625\qquad(t_0=\tfrac19),\\
-Q&=83521w^4-65772932w^3+5182697094w^2-65772932w+83521\qquad(t_0=\tfrac1{16}).
-\end{align*}
-\item The minimal resolution $\widetilde W\to\mathbb P^1_w$ has four fibres of type $I_1$ (at the roots of $Q$), two of
-type $I_2$ (at the roots of $w^2-mw+1$), one of type $I_4$ (at $w=-1$) and two of type $I_6$ (at $w=0,\infty$), and
-no other singular fibres. $\widetilde W$ is a K3 surface birational to the surface $z_0\Lambda_{x_0}=1$. We write
-$X_{P_0}$ for $\widetilde W$; it is the unique smooth projective minimal model of that surface.
-\item $X_{P_0}$ has good reduction at every prime $p\notin S'_{t_0}$: there is a smooth projective scheme over
-$\Z_{(p)}$ with generic fibre $X_{P_0}$.
-\end{enumerate}
-\end{proposition}
-
-The roots of $w^2-mw+1$ satisfy $w+w^{-1}=(1+4t_0+2t_0^2)/t_0^2$, so these are the two $I_2$ fibres, conjugate over
-$\Q(\sqrt{1+4t_0})$, that carry the second character (Section~\ref{sec:numerics}).
-
-\begin{lemma}\label{lem:goodred}
-Let $p\ge5$ and let $a_4,a_6\in\Z_{(p)}[w_0,w_1]$ be binary forms of degrees $8$ and $12$, with $w=w_0/w_1$. Suppose
-that $\Delta=4a_4^3+27a_6^2=c\prod_if_i^{n_i}$ with $c\in\Z_{(p)}^\times$ and binary forms $f_i\in\Z_{(p)}[w_0,w_1]$
-such that the reduction $\bar R$ of $R=\prod_if_i$ is squarefree of degree $\deg R$, and $\bar a_4$ has no zero in common
-with $\bar R$ over $\bar\F_p$. Then the minimal resolution of the Weierstrass surface $W_\Q$ extends to a smooth
-projective scheme over $\Z_{(p)}$, whose special fibre is the minimal resolution of $W_{\F_p}$.
-\end{lemma}
-
-\begin{proof}
-Let $W\subset\mathbb P(\mathcal O\oplus\mathcal O(4)\oplus\mathcal O(6))$ be the Weierstrass model over
-$\mathbb P^1_{\Z_{(p)}}$; it is projective and flat over $\Z_{(p)}$. Let $Q\in W$ be a point at which
-$W\to\operatorname{Spec}\Z_{(p)}$ is not smooth, lying over $\zeta\in\mathbb P^1$. If $\Delta(\zeta)\ne0$ the fibre of
-$W\to\mathbb P^1$ through $Q$ is a smooth cubic, so $W\to\mathbb P^1$ is smooth at $Q$, and so is
-$W\to\operatorname{Spec}\Z_{(p)}$. Hence $\zeta$ is a zero of some $f_i$. Since $\bar R$ is squarefree, the zero
-schemes $Z_i$ of the $f_i$ are finite \'etale over $\Z_{(p)}$ and pairwise disjoint.
-
-Pass to a finite \'etale extension $\mathcal O$ of $\Z_{(p)}$ (localised at a prime) over which $\zeta$ is a section
-$w=\vartheta$, and let $s=w-\vartheta$ (in the affine chart containing $\vartheta$). Since $\Delta(\vartheta)=0$ and
-$a_4(\vartheta)$ is a unit, the cubic $h=X^3+a_4X+a_6$ reduces at $s=0$ to $(X-r)^2(X+2r)$ with $a_4(\vartheta)=-3r^2$, so
-$r$ is a unit and $r\not\equiv-2r$ because $p\ne3$. By Hensel's lemma in $\mathcal O[[s]]$, $h=(X-\rho)q$ with
-$q=(X-r(s))^2-\delta(s)$, after completing the square ($p\ne2$). Since
-$\Delta=-\operatorname{disc}(h)=-\operatorname{disc}(q)\operatorname{Res}(q,X-\rho)^2$ and $\operatorname{Res}(q,X-\rho)$ is a
-unit, $\delta=\varepsilon\Delta$ with $\varepsilon\in\mathcal O[[s]]^\times$. The only $f_j$ that vanishes at
-$\vartheta$ modulo $p$ is $f_i$, and it vanishes simply there. Hence $\Delta=s^{n_i}\cdot(\text{unit})$ in
-$\mathcal O[[s]]$, and so $\delta=s^{n_i}\varepsilon'$ with $\varepsilon'$ a unit. After a further \'etale extension
-(to extract a square root of the unit $X-\rho$ at the point), the completed local ring of $W$ at the node of the fibre
-over $\vartheta$ is
-\[
-\mathcal O[[s,\xi,\eta]]/(\xi\eta-s^{n_i}).
-\]
-For $n_i=1$ this is smooth over $\mathcal O$. So the non-smooth locus of $W$ over $\Z_{(p)}$ is the disjoint union of
-the sections $\Sigma_i\cong Z_i$ (the nodes of the fibres over $Z_i$) with $n_i\ge2$, each finite \'etale over
-$\Z_{(p)}$.
-
-Blow up $W$ along the reduced subscheme $\bigcup\Sigma_i$. In the local model, the blow-up of $(\xi,\eta,s)$ in
-$\xi\eta=s^n$ is covered by two charts that are smooth over $\mathcal O$ and one chart
-$\xi_1\eta_1=s^{n-2}$. The local model and its Rees algebra are base changes of the corresponding objects over $\Z$,
-which are free $\Z$-modules on monomials. So the blow-up commutes with every base change on $\mathcal O$, in particular
-with passage to the two fibres, and (blow-up commuting with flat base change) it is described \'etale-locally by the
-local model. Repeating $\lfloor n_i/2\rfloor$ times gives a projective scheme $\widetilde W$ over $\Z_{(p)}$ that is smooth
-over $\Z_{(p)}$. On each fibre we have performed the iterated blow-up of the $A_{n_i-1}$ singular points, whose
-exceptional curves are $(-2)$-curves; this is the minimal resolution~\cite[III.7]{BHPV}.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:goodred}]
-(1) This is a direct computation with exact rational arithmetic (script \texttt{goodred.py}).
-
-(2) The form $a_4$ does not vanish at any root of $\Delta$, nor at $w=\infty$ (its leading coefficient is nonzero). So
-every singular fibre is multiplicative, of type $I_n$ with $n$ the order of $\Delta$, and $W$ is minimal at every place.
-As a binary form $\Delta$ has degree $24$, so $\operatorname{ord}_\infty\Delta=24-18=6$. The Euler numbers add up to
-$4+2\cdot2+4+6+6=24$. With $\deg a_4\le8$ and $\deg a_6\le12$ and $j$ nonconstant, $\widetilde W$ is a K3
-surface~\cite[III.4]{Mir}. The point $(u,v)=(0,-1)$ lies on every $E_w$, and $E_w$ is smooth there: the
-$v$-derivative of $z_0P(u)(1+v)(v+\beta)-uv$ at that point is $z_0x_0(1+w)(\beta-1)\ne0$. So the generic fibre $E_w$
-is an elliptic curve over $\Q(w)$, isomorphic to its Jacobian. The Jacobian of $y^2=g(u)$ is
-$Y^2=X^3-27IX-27J$~\cite{Cremona,AKMMMP}, and the rescaling by $\lambda$ is an isomorphism. Since $E_w$ is the generic
-fibre of the projection $(u,v,w)\mapsto w$ of the surface $z_0\Lambda_{x_0}=1$, that surface is birational to
-$\widetilde W$. A K3 surface is the unique minimal model in its birational class~\cite[VI.1]{BHPV}. As an
-independent check of the Jacobian formula, $\#E_w(\F_p)=\#W_w(\F_p)$ at $93$ smooth fibres with $p\in\{23,29,31,37\}$.
-
-(3) Apply Lemma~\ref{lem:goodred} with $f_i$ the homogenisations of $Q$, $w^2-mw+1$, $w+1$, $w_0$ and $w_1$. The
-hypotheses fail only at primes dividing $6\,c\cdot\mathrm{lc}(a_4)\cdot\mathrm{lc}(R)\cdot\operatorname{disc}(R)\cdot
-\operatorname{Res}(a_4,R)$, where $R=Q\,(w^2-mw+1)(w+1)w$. Here $\mathrm{lc}(R)=5^4$, resp.\ $17^4$, and the other
-factors have all their prime factors in $\{2,3,5,7,11,13\}$, resp.\ $\{2,3,5,7,11,13,17\}$ (\texttt{goodred.py}). This is
-$S'_{t_0}$.
-\end{proof}
-
-\begin{remark}
-At $t_0=1/16$ the two extra primes are genuinely special for this model. At $p=17$ two of the $I_1$ fibres move into the
-$I_6$ fibres at $0$ and $\infty$; at $p=11$ two $I_1$ fibres merge at $w=1$. At $t_0=1/9$, $p=5$ behaves like $17$
-for the other point; this is why the point-count formula of Section~\ref{sec:numerics} fails there. We do not need to
-decide whether $X_{P_0}$ has good reduction at these primes, because Theorem~B treats them by direct computation.
-\end{remark}
-
-\subsection{First proof, through the four-dimensional Frobenius matrix}
-
-\begin{proof}[First proof of Theorem~B, assuming Hypothesis~\ref{hyp:F}]
-Fix $t_0$ and a prime $p\notin S'_{t_0}$; then $p\nmid 2c_1$ (indeed $c_1=35/26$, resp.\ $221=13\cdot17$), and
-$X_{P_0}$ has good reduction at $p$ by Proposition~\ref{prop:goodred}. By Proposition~\ref{prop:alg}(2) the row $\lambda$ of
-Proposition~\ref{prop:point} is the coordinate row of a multiple of the cycle class $v$. By Hypothesis~\ref{hyp:F}(F2)
-and Proposition~\ref{prop:alg}(1),
-\[
-\lambda\,\Phi(P_0)T_{P_0}=p^2\psi(p)^{-1}p^{-1}\lambda=p\,\psi(p)\,\lambda .
-\]
-Take the first coordinate and use Proposition~\ref{prop:point}, with $\Sigma=c_1T_0+\kappa\Theta$. Modulo $p$ this gives
-$\Sigma\equiv0\pmod p$. Then $p\eta\Sigma\equiv0\pmod{p^2}$, and the congruence modulo $p^2$ becomes
-\begin{equation}\label{eq:psiII}
-c_1T_0+\kappa\Theta\equiv p\,\psi(p)\,c_1\pmod{p^2}.
-\end{equation}
-In particular the constants $\Lambda_{01},\Lambda_{02}$ of Proposition~\ref{prop:Lambda} drop out.
-
-It remains to show $\psi=\chiCM$, where $\chiCM=\leg{-39}{\cdot}$, resp.\ $\leg{-2}{\cdot}$. Both are quadratic
-characters unramified outside $S'_{t_0}$; for $\psi$ this is Propositions~\ref{prop:alg}(1)
-and~\ref{prop:goodred}. If $\psi\ne\chiCM$, then $\xi=\psi\chiCM$ is a nontrivial quadratic character unramified
-outside $S'_{t_0}$, so $\xi=\leg{d}{\cdot}$ with $d\mid\prod_{q\in S'_{t_0}}q$ up to sign. Every such $d\ne1$ satisfies
-$\leg dp=-1$ for some $p$ in the test set
-\[
-\mathcal T_{1/9}=\{17,19,23,29,31,37,41\},\qquad\mathcal T_{1/16}=\{19,23,29,\dots,67\},
-\]
-the latter being the twelve primes from $19$ to $67$.
-This is a finite check over the $2^{|S'_{t_0}|+1}-1$ candidates, $127$ and $255$ of them (scripts \texttt{testset2.py}
-and \texttt{goodred.py}). The test primes lie outside $S'_{t_0}$, so Hypothesis~\ref{hyp:F} and good reduction apply
-there. On
-the other hand, for each $p\in\mathcal T_{t_0}$ we have computed $c_1T_0+\kappa\Theta$ exactly and found
-$\equiv p\,\chiCM(p)\,c_1\pmod{p^2}$ (script \texttt{IItest.py}; it checks all good primes below $110$). Comparing
-with~\eqref{eq:psiII}, and using $p\nmid2c_1$, gives $\psi(p)=\chiCM(p)$, so $\xi(p)=1$ for all $p\in\mathcal T_{t_0}$.
-This is a contradiction. Hence $\psi=\chiCM$, and~\eqref{eq:psiII} is~\eqref{eq:II} after multiplying by
-$7/c_1$ (resp.\ $13/c_1$).
-
-For $t_0=1/16$ the two primes $p=11$ and $p=17$ of $S'_{t_0}\setminus S_{t_0}$ remain. There~\eqref{eq:II} is
-checked directly (\texttt{IItest.py}). Finally, by~\eqref{eq:reduce} and Lemma~\ref{lem:split},
-\eqref{eq:II} is equivalent to~\eqref{eq:sun1}, resp.~\eqref{eq:sun2}, given Theorem~A.
-\end{proof}
-
-\begin{remark}
-The first proof never uses the second character $\leg{1+4t_0}{\cdot}$ or the $I_2$ class. The second character enters
-only through Theorem~A, which holds at every point of the curve.
-\end{remark}
-
-\subsection{The Frobenius constants along the curve}
-
-\begin{remark}[the constants $\Lambda_{01},\Lambda_{02}$]\label{rem:constants}
-By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant, and by
-Theorem~\ref{thm:L01zero} it vanishes for $p\ge5$, $p\ne13$. It is the two-parameter analogue of the constant $\alpha_1$ of Beukers and
-Vlasenko~\cite{BV4,BV5}: for one-parameter families $f=1-tg$ with a completely symmetric $g$ they prove
-$\alpha_1=p^{-1}\log_p(\gamma^{p-1}/v(0))$, where $\gamma$ is the vertex coefficient of $g$ and $t^\sigma=t^pv$; this
-vanishes for the lift $t\mapsto t^p$ when $\gamma=\pm1$~\cite[Prop.~7.7]{BV3}. The vertex coefficients of $\Lambda_x$
-are the monomials $1$, $x$ and $x^2$, and for the lift $x\mapsto x^p$ the analogous quantity $\gamma^p/\gamma^\sigma$
-equals $1$. The complex counterpart is known exactly: along the level-$26$ curve the mirror map is the inverse of the
-Hauptmodul, $t\exp(\cA/F)|_{\text{curve}}=X^{-1}(t)=t+4t^3+4t^4+42t^5+92t^6+634t^7+\cdots$ (Section~\ref{sec:hilbert}),
-so $Y_1=2\pi i\tau\,F$ on the curve with no additive constant. Conceptually, the limit at the point of maximal
-unipotent monodromy should be a mixed Tate motive over $\Z$, and $\operatorname{Ext}^1(\Q(0),\Q(1))=\Z^\times\otimes\Q=0$
-there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop:F3}.
-\end{remark}
-
-\begin{proposition}[a criterion for $\Lambda_{01}$ along the curve]\label{prop:L01red}
-Assume (F1)--(F2) and let $C$ be the level-$26$ curve with the lift $t\mapsto t^p$. Let $Z=y_0|_C/(1+2t)$,
-$h=\log(X^{-1}(t)/t)$ and $w=(Z,Zh,Zh^2)$. Let $W$ be the matrix with rows $r_0=w$, $r_{i+1}=\theta_tr_i+r_iN$, where
-$N=\begin{psmallmatrix}0&1&0\\0&0&2\\0&0&0\end{psmallmatrix}$. For $a\in\Q_p$ put
-\[
-\varphi_a=\bigl(w_0,\;aw_0+pw_1,\;a^2w_0+2apw_1+p^2w_2\bigr)\,(W^\sigma)^{-1}=\varphi_0+a\alpha+a^2\beta .
-\]
-Suppose that $\alpha$ and $\beta$ have $p$-integral coefficients, and that
-\begin{enumerate}
-\item[(i)] $\varphi_0$ is congruent modulo $p^2$ to a rational function with poles only at the zeros of $g(t)(1+2t)$;
-\item[(ii)] some entry of $\alpha$ is not congruent modulo $p$ to a rational function with poles only there.
-\end{enumerate}
-Then $\Lambda_{01}\equiv0\pmod{p^2}$.
-\end{proposition}
-
-\begin{proof}
-By Proposition~\ref{prop:hodge}(2) and Remark~\ref{rem:hilbertF1}, the solutions of $\mathcal V_3$ along $C$ are $Z$,
-$ZL$, $ZL^2$ with $L=\log t+h$. Write $U=W\,T(\log t)$ with $T(\ell)=\exp(\ell N)$; then $W$ is free of logarithms,
-because $\theta_t(YT)=(\theta_tY+YN)T$. As in the proof of Proposition~\ref{prop:L01L02}, the Frobenius matrix $\Phi_C$
-of $\mathcal V_3$ in the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ satisfies
-$\Phi_CU^\sigma=U\Lambda_C$, where $\Lambda_C$ is the action of $\Lambda$ on $H/H_1$ in the basis $(e_0,\bar e_1,e_3)$.
-Its first row is $(1,a,b)$ with $a=\Lambda_{01}$. The relation $N\Lambda_C=p\Lambda_CN$, which is $T(\ell)\Lambda_C=
-\Lambda_CT(p\ell)$, gives $(\Lambda_C)_{12}=2pa$. The duality of (F2) restricted to $H/H_1$ gives $\Lambda_C^TQ\Lambda_C=
-p^2Q$ for the induced form $Q$. This form is proportional to $\begin{psmallmatrix}0&0&2\\0&-1&0\\2&0&0\end{psmallmatrix}$,
-because the period vector satisfies $Z\cdot ZL^2=(ZL)^2$. The $(2,2)$ entry then gives $b=a^2$. So $\Lambda_C=
-\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$, and $T(\ell)\Lambda_C=\Lambda_CT(p\ell)$ gives
-$\Phi_CW^\sigma=W\Lambda_C$. The first row of $\Phi_C$ is therefore $\varphi_a$ with $a=\Lambda_{01}$.
-
-The frame is algebraic, and its Wronskian is a unit multiple of a power of $g$, so $\Phi_C$ has entries in the
-overconvergent ring of $C$ minus the residue discs of the zeros of $tg(t)(1+2t)$ and of $\infty$. Modulo $p^2$ such
-an element is a rational function with poles only there. The entries are power series at $t=0$, so there is no pole at
-$t=0$. At $t=0$ we have $w(0)=(1,0,0)$ and $W(0)=\operatorname{diag}(1,1,2)$, so $\varphi_a(0)=(1,a,a^2/2)$. The frame
-is adapted to the Hodge filtration ($\nabla_{\theta_t}\omega\in\mathrm{Fil}^1$), so by~(F1) the second entry of the
-first row is divisible by $p$; evaluating at $t=0$ gives $a\in p\Z_p$, without using (F3). Hence $a^2\beta\equiv0$
-and $\varphi_a\equiv\varphi_0+a\alpha\pmod{p^2}$.
-Write $a=pk$. If $k\not\equiv0\pmod p$, then $pk\alpha\equiv\varphi_a-\varphi_0$ is congruent modulo $p^2$ to a
-rational function $R$ of the stated kind, by (i) and the previous paragraph. As $R\equiv0\pmod p$ as a power series,
-its numerator is divisible by $p$, so $k\alpha\equiv R/p\pmod p$ is rational, and so is $\alpha$; this contradicts (ii). So $k\equiv0$, i.e.\ $\Lambda_{01}\equiv0\pmod{p^2}$.
-\end{proof}
-
-\subsection{The elliptic family over $X_0(26)$}\label{sec:ell}
-This subsection collects the explicit facts about $X_0(26)$ used below. They are checked numerically by
+\subsection{Explicit facts about $X_0(26)$}\label{sec:ellfacts}
+We first collect the explicit facts about $X_0(26)$ that are used below. They are checked numerically by
 \texttt{ellfrob.py} (output in \texttt{ellfrob\_out.txt}). Write $\Gamma_0(26)^+$ for the extension of $\Gamma_0(26)$ by
 all its Atkin--Lehner involutions, and fix the representatives
 \[
@@ -1710,36 +1499,33 @@ equation over $\Q(C')$, and the map sending $\nabla^i\omega_E^2$ to $\nabla^i(s\
 triples are bases (Lemma~\ref{lem:Eh}(2) and Proposition~\ref{prop:hodge}(3)).
 \end{proof}
 
-\begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
-Let $p\ge5$, $p\ne13$, and assume (F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2$_C$), the
-constant matrix $\Lambda_C$ of the Frobenius structure of $\mathcal V_3$ along $C$ is a scalar multiple of
-$\operatorname{diag}(1,p,p^2)$ in the cycle basis $(Z,ZL,ZL^2)$.
-\end{theorem}
+\subsection{The Frobenius structure near the cusp}
+\begin{lemma}\label{lem:Ecusp}
+Let $p\ge5$, $p\ne13$, and let $S$ be the finite set of points of $C'$ lying over $t\in\{0,\infty,-\frac12,-\frac14\}$ or
+over a zero of $k$. On $C'$ minus the residue discs of $S$, with the Frobenius lift $\sigma'$ lifting $t\mapsto t^p$,
+\[
+\Phi'=\iota\,(\operatorname{Sym}^2\Phi_E)\,(\iota^{\sigma'})^{-1},\qquad\Phi_E=pF^{-1},
+\]
+is an overconvergent Frobenius structure on $\pi^*\mathcal V_3$, where $F$ is the crystalline Frobenius of $E_{\mathsf h}$. On
+the residue disc of the cusp $\infty$, its constant matrix in the cycle basis $(Z,ZL,ZL^2)$ is
+$\operatorname{diag}(1,p,p^2)$.
+\end{lemma}
 
 \begin{proof}
-By Proposition~\ref{prop:L01L02} it suffices to show $a=\Lambda_{01}=0$. By the proof of Proposition~\ref{prop:L01red},
-$a$ is the $(0,1)$ entry of the constant matrix $\Lambda_C=\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$
-of the Frobenius structure $\Phi_C$ of $\mathcal V_3$ along $C$, in the cycle basis $(Z,ZL,ZL^2)$ with
-$L=\log X^{-1}(t)$. We compare $\Phi_C$ with a second Frobenius structure on the same differential module, built from
-an elliptic curve.
-
-\emph{Step 1: an elliptic curve with the same connection.} Let $\pi:C'=X_0(26)\to C$ be the quotient by the
+\emph{Step 1: the isomorphism $\iota$.} Let $\pi:C'=X_0(26)\to C$ be the quotient by the
 Atkin--Lehner group (Lemma~\ref{lem:X026}). It is finite and \'etale over the cusp $t=0$. Lemma~\ref{lem:iota} gives a
 horizontal isomorphism $\iota:\operatorname{Sym}^2H^1_{\rm dR}(E_{\mathsf h})\to\pi^*\mathcal V_3$, algebraic over $\Q(C')$. No rank-one
-twist is needed, because $\sqrt g\in\Q(C')$. (An earlier version used the model $y^2=4x^3-\frac{27j}{j-1728}(x+1)$ and a
-twist with $r^2=c\,(\mathsf hE_4/E_6)^2/g$. That model is a quadratic twist of $E_{\mathsf h}$, so this is equivalent; and $r$ itself lies
-in $\Q(C')$, so the twist is trivial at every point.) Let $S$ be the finite set of points of $C'$ lying over
-$t\in\{0,\infty,-\frac12,-\frac14\}$ or over a zero of $k$. By Lemmas~\ref{lem:Eh} and~\ref{lem:iota}, $E_{\mathsf h}$ is smooth and
+twist is needed, because $\sqrt g\in\Q(C')$. By Lemmas~\ref{lem:Eh} and~\ref{lem:iota}, $E_{\mathsf h}$ is smooth and
 $\iota,\iota^{-1}$ are regular outside $S$.
 
-\emph{Step 2: the second Frobenius structure and its constant.} Work on $C'$ minus the residue discs of $S$, with the
+\emph{Step 2: the Frobenius structure and its constant at the cusp.} Work on $C'$ minus the residue discs of $S$, with the
 Frobenius lift $\sigma'$ lifting $t\mapsto t^p$; it exists and is unique because $\pi$ is \'etale there. The crystalline
 Frobenius $F$ of $E_{\mathsf h}$ gives the Frobenius structure $\Phi_E=pF^{-1}$ on $H^1(E_{\mathsf h})$. It is overconvergent: $E_{\mathsf h}$ is an
 abelian scheme over the weakly complete ring, and its first relative crystalline cohomology is an overconvergent
 $F$-isocrystal by~\cite[Th\'eor\`eme~7]{Etesse}. That theorem applies to an abelian scheme $f:X\to S$ over a smooth
 separated scheme $S$ over a field of characteristic $p$, with coefficients in a complete discrete valuation ring $V$ of
-ramification index $e\le p-1$. Here $S$ is the special fibre of $\mathcal U'$, $X=E_{\mathsf h}$ and $V=\Z_p$, so $e=1$. It gives
-an overconvergent $F$-isocrystal structure on $R^1f_{\rm rig*}$, and for the smooth affine lift $\mathcal U'$ this is
+ramification index $e\le p-1$. Here the base is the special fibre of $C'$ minus $S$, $X=E_{\mathsf h}$ and $V=\Z_p$, so $e=1$. It gives
+an overconvergent $F$-isocrystal structure on $R^1f_{\rm rig*}$, and for the smooth affine lift this is
 $H^1_{\rm dR}$ of $E_{\mathsf h}$ over the weakly complete ring with its Gauss--Manin connection. For elliptic curves this goes
 back to Dwork and Katz~\cite{Katz73}. Concretely, $E_{\mathsf h}$ is
 a Weierstrass family over a smooth weakly complete $\Z_p$-algebra with a Frobenius lift, and its $H^1$ is the relative
@@ -1757,18 +1543,7 @@ $\operatorname{diag}(1,p,p^2)$. Constant factors in $\iota$ cancel. Only the dia
 here, not its sign: if the constant matrix of $\Phi_E$ were $c\operatorname{diag}(1,p)$ with $c=\pm1$, its symmetric square
 would still be $c^2\operatorname{diag}(1,p,p^2)=\operatorname{diag}(1,p,p^2)$.
 
-\emph{Step 3: uniqueness.} $\Phi_C$ and $\Phi'$ are Frobenius structures, for the same lift, on the module $\mathcal V_3$
-pulled back to $C'$. They are defined on the complement of finitely many residue discs. The operator $L$ is irreducible
-over $\overline{\Q}(t)$: its monodromy is Zariski dense (proof of Proposition~\ref{prop:hodge}), and irreducibility is
-preserved by passing to the finite cover $C'$, since the monodromy of a finite-index subgroup is still Zariski dense.
-It is a Picard--Fuchs operator, so it has regular singularities and rational exponents. By Dwork's uniqueness
-theorem~\cite{DworkUniq} (see also~\cite[Introduction]{Crew}), a Frobenius structure on such an operator is unique up to
-a scalar, so $\Phi_C=\lambda\Phi'$ for a constant $\lambda$. Therefore
-$\Lambda_C=\lambda\operatorname{diag}(1,p,p^2)$, and $a=0$.
-
-\emph{Step 4: the primes.} We check that for $p\ge5$, $p\ne13$, the residue disc $|t|<1$ of the cusp meets none of the
-discs removed in Steps~1--3. Then the region is a connected affinoid with a strict neighbourhood of the annulus
-$\mathcal A_\rho$ in it, which is all that Steps~2--3 use. Removing further discs elsewhere is harmless.
+\emph{Step 3: the residue disc of the cusp.} We check that for $p\ge5$, $p\ne13$, the residue disc $|t|<1$ of the cusp meets none of the removed discs. Then the region is a connected affinoid containing a strict neighbourhood of an annulus $\rho<|t|<1$, which is all that Step~2 uses. Removing further discs elsewhere is harmless.
 \begin{itemize}
 \item The modular curve $X_0(26)$ and the map $C'\to C$ have good reduction for $p\nmid26$. The cusp $\infty$ has width one
 and is unramified over $C$.
@@ -1779,47 +1554,14 @@ and is unramified over $C$.
 The Wronskian of $\operatorname{Sym}^2H^1(E_{\mathsf h})$ in the frame $(\omega_E^2,\nabla\omega_E^2,\nabla^2\omega_E^2)$ is a constant
 (Lemma~\ref{lem:Eh}(2)). So $\iota$ and $\iota^{-1}$ have no poles on the disc (Lemma~\ref{lem:iota}).
 \end{itemize}
-Finally, Dwork's theorem needs only irreducibility, regular singularities and rational exponents, which do not depend
-on $p$.
 \end{proof}
 
-\begin{remark}
-The argument uses only standard facts beyond (F2): the explicit model $E_{\mathsf h}$ of Lemma~\ref{lem:Eh}, Katz's
-description of Frobenius on the Tate curve, and Dwork's theorem that a Frobenius structure on an irreducible
-differential equation is unique up to a constant. The exact vanishing of the complex constant in
-Remark~\ref{rem:hilbertF1}, i.e.\ $L=\log X^{-1}(t)$ with no additive term, is what makes the Tate parameter equal to
-$q$. Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} give an independent numerical confirmation for
-$5\le p<200$.
-\end{remark}
-
-\begin{remark}[the conditions of Proposition~\ref{prop:L01red} for $p<200$]\label{rem:L01num}
-The scripts \texttt{lam01b.py}, \texttt{polyrow.py} and \texttt{ab.py} compute $\varphi_0$, $\alpha$ and $\beta$ modulo
-$p^2$ to $5p+70$ terms. They use exact recurrences for $Z$ and $Zh$ from the Frobenius method on $L$; this is
-independent of the series reversion of $X$ in \texttt{lam01.py}, which gives the same results. For every prime
-$5\le p<200$, $p\ne13$, the output is as follows (\texttt{polyrow\_out.txt}).
-\begin{itemize}
-\item $\alpha$ and $\beta$ are $p$-integral.
-\item $\varphi_0$ is a polynomial modulo $p^2$, of degree exactly $2p-2$ in the second entry. The third entry vanishes
-modulo $p^2$.
-\item The second entry of $\alpha$ modulo $p$ has Berlekamp--Massey linear complexity equal to half the number of terms
-used, plus one. This is the generic value, and it keeps growing with the number of terms: for $p=5,7,11,37$ it is
-$562,744,742,729$ with $1500$ terms.
-\end{itemize}
-These are finite checks of (i) and (ii), and they agree with Theorem~\ref{thm:L01zero}.
-\end{remark}
-
-\subsection{Second proof of Theorem~B, along the curve}\label{sec:EFrobsec}
-Theorem~\ref{thm:L01zero} also gives a route to Theorem~B that avoids (F1), (F2), (F3) and the four-dimensional
-$\theta$-frame.
-Along $C$ use the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ of $\mathcal V_3$ and the lift
-$t\mapsto t^p$. Let $y=y_0|_C=(1+2t)Z$, $h=\log(X^{-1}(t)/t)$, and let $W_y$ be built from $w=(y,yh,yh^2)$ as in
-Proposition~\ref{prop:L01red}. Let $\mathcal U$ be the complement in the $t$-line of the residue discs of $\infty$ and
-of the zeros of $g(t)(1+2t)$; it contains the disc $|t|<1$.
-
-Earlier versions of this paper assumed here the specialisation property (F2$_C$): that the crystalline Frobenius of the
-K3 family along $C$ is overconvergent and specialises to the Frobenius of the fibres. This needs a smooth proper model of
-the family over $\mathcal U$, which we do not have. We now replace it by a Frobenius structure built from the elliptic
-family $E_{\mathsf h}$ of Section~\ref{sec:ell}, for which everything is classical.
+\subsection{The Frobenius structure at the CM points}\label{sec:EFrobsec}
+Along $C$ we use the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ of $\mathcal V_3$ and the lift
+$t\mapsto t^p$. Let $y=y_0|_C=(1+2t)Z$ and $h=\log(X^{-1}(t)/t)$, and let $W_y$ be built from $w=(y,yh,yh^2)$ as in
+Proposition~\ref{prop:L01red}. Only the construction of $W_y$ is used from there, not the hypotheses of that
+proposition. Let $\mathcal U$ be the complement in the $t$-line of the residue discs of $\infty$ and of the zeros of
+$g(t)(1+2t)$; it contains the disc $|t|<1$.
 
 Fix $t_0\in\{1/9,1/16\}$ and let $P'\in C'$ be the point $\tau_0$ over $P_0$. Put
 \[
@@ -1921,7 +1663,7 @@ matrix of $\iota$ and its inverse are integral (Lemma~\ref{lem:iota}). The map $
 finite \'etale with group $G$ (Lemma~\ref{lem:X026}(2)), so $t\mapsto t^p$ lifts uniquely to $\sigma'$ on
 $\mathcal U'$, and $\sigma'$ commutes with $G$.
 
-\emph{Step 2: the structure on $C'$.} As in Step~2 of the proof of Theorem~\ref{thm:L01zero}, $\Phi_E=pF^{-1}$ is an
+\emph{Step 2: the structure on $C'$.} By Lemma~\ref{lem:Ecusp}, $\Phi_E=pF^{-1}$ is an
 integral overconvergent Frobenius structure on $H^1(E_{\mathsf h})$~\cite{Etesse}, so
 $\Phi'=\iota\,(\operatorname{Sym}^2\Phi_E)\,(\iota^{\sigma'})^{-1}$ is one on $\pi^*\mathcal V_3$, with integral entries. Its
 constant matrix on the disc of the cusp $\infty$ is $\operatorname{diag}(1,p,p^2)$.
@@ -2026,12 +1768,19 @@ This proves (3).
 \end{proof}
 
 \begin{remark}\label{rem:EFrob}
-The twist $r^2=(\mathsf hE_4/E_6)^2/g$ of the earlier model $y^2=4x^3-\frac{27j}{j-1728}(x+1)$ has leading coefficient $1/d^2$ on the
-disc of $W_d\infty$, a square. So the descent character is trivial in that model too. Its value at $P'$ is the square of
+One can also use the model $y^2=4x^3-\frac{27j}{j-1728}(x+1)$, a quadratic twist of $E_{\mathsf h}$. It needs a rank-one twist with
+$r^2=(\mathsf hE_4/E_6)^2/g$, whose leading coefficient on the disc of $W_d\infty$ is $1/d^2$, a square. So the descent character is trivial in that model too. Its value at $P'$ is the square of
 the element $r(P')=\mathsf hE_4/(E_6\sqrt g)(P')\in F$, so the twist contributes nothing to $\psi$. Both facts are checked in
 \texttt{ellfrob.py}. The double cover $s^2=g(t)(1+2t)$ is not a subcover of $\pi$, because $1+2t$ is not a square in
 $\Q(C')$; its fibres over $t_0$ are defined over $\Q(\sqrt{22})$, resp.\ $\Q(\sqrt{130})$, which play no role.
 \end{remark}
+
+\section{Proof of Theorem B}\label{sec:proofB}
+We now prove Theorem~B. Near the cusp, the Frobenius structure $\Phi^{\rm ell}$ of Proposition~\ref{prop:EFrob} has an
+explicit first row. The all-order Lucas congruences of Section~\ref{sec:lucas}, restricted to the curve, determine that row
+modulo $p^2$ (Theorem~\ref{thm:curveC}). An identity principle carries the resulting congruence to the CM point, where
+Proposition~\ref{prop:EFrob}(3) evaluates it (Proposition~\ref{prop:curveB}). Corollary~\ref{cor:Bonly} combines the two
+and adds the finitely many primes that are checked directly.
 
 \begin{proposition}[Theorem~B along the curve]\label{prop:curveB}
 Let $t_0\in\{1/9,1/16\}$ and let $p\notin S^E_{t_0}$ with $p\nmid 2c_1$, i.e.\ $p\notin\{2,3,5,7,11,13\}$ for $t_0=1/9$ and
@@ -2083,8 +1832,7 @@ $\{2,3,13\}$, resp.\ $\{2,5,13\}$. For the primes of the test set $\mathcal T_{t
 $\Sigma\equiv p\chiCM(p)c_1\pmod{p^2}$ has been checked by exact computation (\texttt{IItest.py}), and these primes satisfy
 the hypotheses on $p$. Since $p\nmid c_1$, this gives $\psi(p)=\chiCM(p)$ for $p\in\mathcal T_{t_0}$. Among the four
 candidates only $\chiCM=\leg{-39}{\cdot}$, resp.\ $\leg{-2}{\cdot}$, has this property: $p=19$ and $p=29$ already separate
-them for $t_0=1/9$, and $p=19$, $23$ for $t_0=1/16$ (\texttt{ellfrob\_out.txt}). (The finite check of the first proof,
-over all quadratic characters unramified outside $S'_{t_0}$, gives the same conclusion.) Hence $\psi=\chiCM$, and
+them for $t_0=1/9$, and $p=19$, $23$ for $t_0=1/16$ (\texttt{ellfrob\_out.txt}). (The finite check of Section~\ref{sec:four}, over all quadratic characters unramified outside $S'_{t_0}$, gives the same conclusion.) Hence $\psi=\chiCM$, and
 multiplying by $7/c_1$, resp.\ $13/c_1$, gives~\eqref{eq:II}.
 \end{proof}
 
@@ -2185,7 +1933,7 @@ $T_0$ modulo $p^2$ if and only if~\eqref{eq:star} holds. This proves the first p
 Theorem~B holds unconditionally.
 \end{corollary}
 
-\begin{proof}[Second proof of Theorem~B]
+\begin{proof}[Proof of Theorem~B]
 Combine Proposition~\ref{prop:curveB} with Theorem~\ref{thm:curveC}. This gives~\eqref{eq:II} for all
 $p\notin\{2,3,5,7,11,13\}$ when $t_0=1/9$ and all $p\notin\{2,3,5,13,17\}$ when $t_0=1/16$. The remaining primes where
 the congruences are defined, $p=5,7$ for~\eqref{eq:sun1} and $p=5,13,17$ for~\eqref{eq:sun2}, are checked by direct
@@ -2193,6 +1941,289 @@ computation (\texttt{smallp.py}, which also covers $p=7,11$ for~\eqref{eq:sun2})
 defined, because of $x=1/11$ and the factor $1/26$. The reduction of~\eqref{eq:II} to Sun's congruences is Lemma~\ref{lem:split} and
 Theorem~A.
 \end{proof}
+
+\section{The four-dimensional Frobenius structure}\label{sec:four}
+This section is not needed for Theorems~A--C. It records what the same methods give for the full four-dimensional
+Frobenius structure of the two-parameter family, under Hypothesis~\ref{hyp:F}. We first prove good reduction of the K3
+fibres at the CM points (Section~\ref{sec:goodred}). This gives a first proof of Theorem~B, through the
+four-dimensional Frobenius matrix, assuming Hypothesis~\ref{hyp:F}. We then show, by comparison with the elliptic
+structure of Section~\ref{sec:ell}, that the constants at the point of maximal unipotent monodromy vanish, and that the
+first row is explicit modulo $p^2$ (Theorem~\ref{thm:row4}). The results of this section remain conditional on the
+specialisation property~(F2).
+
+
+
+\subsection{Good reduction of the CM fibres}\label{sec:goodred}
+Let $S_{t_0}=\{2,3,5,7,11,13\}$ for $t_0=1/9$ and $S_{t_0}=\{2,3,5,7,13\}$ for $t_0=1/16$, and let $S'_{t_0}=S_{t_0}$,
+resp.\ $S'_{t_0}=S_{t_0}\cup\{11,17\}$. These sets are used only in this section; the proof of Theorem~B in Section~\ref{sec:proofB} uses the sets $S^E_{t_0}$ of Section~\ref{sec:EFrobsec}.
+Let $P_0=(x_0,t_0)$ be $(1/11,1/9)$ or $(1/18,1/16)$, and recall $z_0=t_0$. For fixed $w$ the equation
+$z_0\Lambda_{x_0}(u,v,w)=1$ is the curve
+\[
+E_w:\ z_0(1+u)(u+\alpha)(1+v)(v+\beta)=uv,\qquad \alpha=x_0(1+w),\quad \beta=x_0(1+w^{-1}).
+\]
+Write $P(u)=(1+u)(u+\alpha)$. Completing the square in $v$ (as a quadratic equation in $v$), the substitution
+$y=w\bigl(2z_0P(u)v+z_0P(u)(1+\beta)-u\bigr)$ turns $E_w$ into $y^2=D_w(u)$, where
+\[
+D_w(u)=\bigl(z_0P(u)(w+x_0+x_0w)-uw\bigr)^2-4z_0^2x_0\,w(1+w)\,P(u)^2
+\]
+is a quartic in $u$ with coefficients in $\Q[w]$. For a quartic $g=au^4+bu^3+cu^2+du+e$ let
+$I=12ae-3bd+c^2$ and $J=72ace+9bcd-27ad^2-27b^2e-2c^3$ be its classical invariants. Let $I(w),J(w)$ be the invariants
+of $D_w$, and let $W$ be the Weierstrass surface
+\[
+W:\ Y^2=X^3+a_4(w)X+a_6(w),\qquad a_4=-27\lambda^4I(w),\quad a_6=-27\lambda^6J(w),
+\]
+with $\lambda=3^2\cdot11^2$ for $t_0=1/9$ and $\lambda=2^6\cdot3^4$ for $t_0=1/16$, chosen so that
+$a_4,a_6\in\Z[w]$. Put $\Delta=4a_4^3+27a_6^2$.
+
+\begin{proposition}\label{prop:goodred}
+\begin{enumerate}
+\item $\deg a_4=8$, $\deg a_6=12$, and
+\[
+\Delta=c\,Q(w)\,(w^2-mw+1)^2(w+1)^4w^6,
+\]
+where $c\in\Z$ has all prime factors in $\{2,3,11\}$, resp.\ $\{2,3\}$; $m=119$, resp.\ $322$; and
+\begin{align*}
+Q&=625w^4-203200w^3+3340446w^2-203200w+625\qquad(t_0=\tfrac19),\\
+Q&=83521w^4-65772932w^3+5182697094w^2-65772932w+83521\qquad(t_0=\tfrac1{16}).
+\end{align*}
+\item The minimal resolution $\widetilde W\to\mathbb P^1_w$ has four fibres of type $I_1$ (at the roots of $Q$), two of
+type $I_2$ (at the roots of $w^2-mw+1$), one of type $I_4$ (at $w=-1$) and two of type $I_6$ (at $w=0,\infty$), and
+no other singular fibres. $\widetilde W$ is a K3 surface birational to the surface $z_0\Lambda_{x_0}=1$. We write
+$X_{P_0}$ for $\widetilde W$; it is the unique smooth projective minimal model of that surface.
+\item $X_{P_0}$ has good reduction at every prime $p\notin S'_{t_0}$: there is a smooth projective scheme over
+$\Z_{(p)}$ with generic fibre $X_{P_0}$.
+\end{enumerate}
+\end{proposition}
+
+The roots of $w^2-mw+1$ satisfy $w+w^{-1}=(1+4t_0+2t_0^2)/t_0^2$, so these are the two $I_2$ fibres, conjugate over
+$\Q(\sqrt{1+4t_0})$, that carry the second character (Section~\ref{sec:numerics}).
+
+\begin{lemma}\label{lem:goodred}
+Let $p\ge5$ and let $a_4,a_6\in\Z_{(p)}[w_0,w_1]$ be binary forms of degrees $8$ and $12$, with $w=w_0/w_1$. Suppose
+that $\Delta=4a_4^3+27a_6^2=c\prod_if_i^{n_i}$ with $c\in\Z_{(p)}^\times$ and binary forms $f_i\in\Z_{(p)}[w_0,w_1]$
+such that the reduction $\bar R$ of $R=\prod_if_i$ is squarefree of degree $\deg R$, and $\bar a_4$ has no zero in common
+with $\bar R$ over $\bar\F_p$. Then the minimal resolution of the Weierstrass surface $W_\Q$ extends to a smooth
+projective scheme over $\Z_{(p)}$, whose special fibre is the minimal resolution of $W_{\F_p}$.
+\end{lemma}
+
+\begin{proof}
+Let $W\subset\mathbb P(\mathcal O\oplus\mathcal O(4)\oplus\mathcal O(6))$ be the Weierstrass model over
+$\mathbb P^1_{\Z_{(p)}}$; it is projective and flat over $\Z_{(p)}$. Let $Q\in W$ be a point at which
+$W\to\operatorname{Spec}\Z_{(p)}$ is not smooth, lying over $\zeta\in\mathbb P^1$. If $\Delta(\zeta)\ne0$ the fibre of
+$W\to\mathbb P^1$ through $Q$ is a smooth cubic, so $W\to\mathbb P^1$ is smooth at $Q$, and so is
+$W\to\operatorname{Spec}\Z_{(p)}$. Hence $\zeta$ is a zero of some $f_i$. Since $\bar R$ is squarefree, the zero
+schemes $Z_i$ of the $f_i$ are finite \'etale over $\Z_{(p)}$ and pairwise disjoint.
+
+Pass to a finite \'etale extension $\mathcal O$ of $\Z_{(p)}$ (localised at a prime) over which $\zeta$ is a section
+$w=\vartheta$, and let $s=w-\vartheta$ (in the affine chart containing $\vartheta$). Since $\Delta(\vartheta)=0$ and
+$a_4(\vartheta)$ is a unit, the cubic $h=X^3+a_4X+a_6$ reduces at $s=0$ to $(X-r)^2(X+2r)$ with $a_4(\vartheta)=-3r^2$, so
+$r$ is a unit and $r\not\equiv-2r$ because $p\ne3$. By Hensel's lemma in $\mathcal O[[s]]$, $h=(X-\rho)q$ with
+$q=(X-r(s))^2-\delta(s)$, after completing the square ($p\ne2$). Since
+$\Delta=-\operatorname{disc}(h)=-\operatorname{disc}(q)\operatorname{Res}(q,X-\rho)^2$ and $\operatorname{Res}(q,X-\rho)$ is a
+unit, $\delta=\varepsilon\Delta$ with $\varepsilon\in\mathcal O[[s]]^\times$. The only $f_j$ that vanishes at
+$\vartheta$ modulo $p$ is $f_i$, and it vanishes simply there. Hence $\Delta=s^{n_i}\cdot(\text{unit})$ in
+$\mathcal O[[s]]$, and so $\delta=s^{n_i}\varepsilon'$ with $\varepsilon'$ a unit. After a further \'etale extension
+(to extract a square root of the unit $X-\rho$ at the point), the completed local ring of $W$ at the node of the fibre
+over $\vartheta$ is
+\[
+\mathcal O[[s,\xi,\eta]]/(\xi\eta-s^{n_i}).
+\]
+For $n_i=1$ this is smooth over $\mathcal O$. So the non-smooth locus of $W$ over $\Z_{(p)}$ is the disjoint union of
+the sections $\Sigma_i\cong Z_i$ (the nodes of the fibres over $Z_i$) with $n_i\ge2$, each finite \'etale over
+$\Z_{(p)}$.
+
+Blow up $W$ along the reduced subscheme $\bigcup\Sigma_i$. In the local model, the blow-up of $(\xi,\eta,s)$ in
+$\xi\eta=s^n$ is covered by two charts that are smooth over $\mathcal O$ and one chart
+$\xi_1\eta_1=s^{n-2}$. The local model and its Rees algebra are base changes of the corresponding objects over $\Z$,
+which are free $\Z$-modules on monomials. So the blow-up commutes with every base change on $\mathcal O$, in particular
+with passage to the two fibres, and (blow-up commuting with flat base change) it is described \'etale-locally by the
+local model. Repeating $\lfloor n_i/2\rfloor$ times gives a projective scheme $\widetilde W$ over $\Z_{(p)}$ that is smooth
+over $\Z_{(p)}$. On each fibre we have performed the iterated blow-up of the $A_{n_i-1}$ singular points, whose
+exceptional curves are $(-2)$-curves; this is the minimal resolution~\cite[III.7]{BHPV}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:goodred}]
+(1) This is a direct computation with exact rational arithmetic (script \texttt{goodred.py}).
+
+(2) The form $a_4$ does not vanish at any root of $\Delta$, nor at $w=\infty$ (its leading coefficient is nonzero). So
+every singular fibre is multiplicative, of type $I_n$ with $n$ the order of $\Delta$, and $W$ is minimal at every place.
+As a binary form $\Delta$ has degree $24$, so $\operatorname{ord}_\infty\Delta=24-18=6$. The Euler numbers add up to
+$4+2\cdot2+4+6+6=24$. With $\deg a_4\le8$ and $\deg a_6\le12$ and $j$ nonconstant, $\widetilde W$ is a K3
+surface~\cite[III.4]{Mir}. The point $(u,v)=(0,-1)$ lies on every $E_w$, and $E_w$ is smooth there: the
+$v$-derivative of $z_0P(u)(1+v)(v+\beta)-uv$ at that point is $z_0x_0(1+w)(\beta-1)\ne0$. So the generic fibre $E_w$
+is an elliptic curve over $\Q(w)$, isomorphic to its Jacobian. The Jacobian of $y^2=g(u)$ is
+$Y^2=X^3-27IX-27J$~\cite{Cremona,AKMMMP}, and the rescaling by $\lambda$ is an isomorphism. Since $E_w$ is the generic
+fibre of the projection $(u,v,w)\mapsto w$ of the surface $z_0\Lambda_{x_0}=1$, that surface is birational to
+$\widetilde W$. A K3 surface is the unique minimal model in its birational class~\cite[VI.1]{BHPV}. As an
+independent check of the Jacobian formula, $\#E_w(\F_p)=\#W_w(\F_p)$ at $93$ smooth fibres with $p\in\{23,29,31,37\}$.
+
+(3) Apply Lemma~\ref{lem:goodred} with $f_i$ the homogenisations of $Q$, $w^2-mw+1$, $w+1$, $w_0$ and $w_1$. The
+hypotheses fail only at primes dividing $6\,c\cdot\mathrm{lc}(a_4)\cdot\mathrm{lc}(R)\cdot\operatorname{disc}(R)\cdot
+\operatorname{Res}(a_4,R)$, where $R=Q\,(w^2-mw+1)(w+1)w$. Here $\mathrm{lc}(R)=5^4$, resp.\ $17^4$, and the other
+factors have all their prime factors in $\{2,3,5,7,11,13\}$, resp.\ $\{2,3,5,7,11,13,17\}$ (\texttt{goodred.py}). This is
+$S'_{t_0}$.
+\end{proof}
+
+\begin{remark}
+At $t_0=1/16$ the two extra primes are genuinely special for this model. At $p=17$ two of the $I_1$ fibres move into the
+$I_6$ fibres at $0$ and $\infty$; at $p=11$ two $I_1$ fibres merge at $w=1$. At $t_0=1/9$, $p=5$ behaves like $17$
+for the other point; this is why the point-count formula of Section~\ref{sec:numerics} fails there. We do not need to
+decide whether $X_{P_0}$ has good reduction at these primes, because Theorem~B treats them by direct computation.
+\end{remark}
+
+\subsection{A first proof of Theorem~B, through the four-dimensional Frobenius matrix}
+
+\begin{proof}[Proof of Theorem~B assuming Hypothesis~\ref{hyp:F}]
+Fix $t_0$ and a prime $p\notin S'_{t_0}$; then $p\nmid 2c_1$ (indeed $c_1=35/26$, resp.\ $221=13\cdot17$), and
+$X_{P_0}$ has good reduction at $p$ by Proposition~\ref{prop:goodred}. By Proposition~\ref{prop:alg}(2) the row $\lambda$ of
+Proposition~\ref{prop:point} is the coordinate row of a multiple of the cycle class $v$. By Hypothesis~\ref{hyp:F}(F2)
+and Proposition~\ref{prop:alg}(1),
+\[
+\lambda\,\Phi(P_0)T_{P_0}=p^2\psi(p)^{-1}p^{-1}\lambda=p\,\psi(p)\,\lambda .
+\]
+Take the first coordinate and use Proposition~\ref{prop:point}, with $\Sigma=c_1T_0+\kappa\Theta$. Modulo $p$ this gives
+$\Sigma\equiv0\pmod p$. Then $p\eta\Sigma\equiv0\pmod{p^2}$, and the congruence modulo $p^2$ becomes
+\begin{equation}\label{eq:psiII}
+c_1T_0+\kappa\Theta\equiv p\,\psi(p)\,c_1\pmod{p^2}.
+\end{equation}
+In particular the constants $\Lambda_{01},\Lambda_{02}$ of Proposition~\ref{prop:Lambda} drop out.
+
+It remains to show $\psi=\chiCM$, where $\chiCM=\leg{-39}{\cdot}$, resp.\ $\leg{-2}{\cdot}$. Both are quadratic
+characters unramified outside $S'_{t_0}$; for $\psi$ this is Propositions~\ref{prop:alg}(1)
+and~\ref{prop:goodred}. If $\psi\ne\chiCM$, then $\xi=\psi\chiCM$ is a nontrivial quadratic character unramified
+outside $S'_{t_0}$, so $\xi=\leg{d}{\cdot}$ with $d\mid\prod_{q\in S'_{t_0}}q$ up to sign. Every such $d\ne1$ satisfies
+$\leg dp=-1$ for some $p$ in the test set
+\[
+\mathcal T_{1/9}=\{17,19,23,29,31,37,41\},\qquad\mathcal T_{1/16}=\{19,23,29,\dots,67\},
+\]
+the latter being the twelve primes from $19$ to $67$.
+This is a finite check over the $2^{|S'_{t_0}|+1}-1$ candidates, $127$ and $255$ of them (scripts \texttt{testset2.py}
+and \texttt{goodred.py}). The test primes lie outside $S'_{t_0}$, so Hypothesis~\ref{hyp:F} and good reduction apply
+there. On
+the other hand, for each $p\in\mathcal T_{t_0}$ we have computed $c_1T_0+\kappa\Theta$ exactly and found
+$\equiv p\,\chiCM(p)\,c_1\pmod{p^2}$ (script \texttt{IItest.py}; it checks all good primes below $110$). Comparing
+with~\eqref{eq:psiII}, and using $p\nmid2c_1$, gives $\psi(p)=\chiCM(p)$, so $\xi(p)=1$ for all $p\in\mathcal T_{t_0}$.
+This is a contradiction. Hence $\psi=\chiCM$, and~\eqref{eq:psiII} is~\eqref{eq:II} after multiplying by
+$7/c_1$ (resp.\ $13/c_1$).
+
+For $t_0=1/16$ the two primes $p=11$ and $p=17$ of $S'_{t_0}\setminus S_{t_0}$ remain. There~\eqref{eq:II} is
+checked directly (\texttt{IItest.py}). Finally, by~\eqref{eq:reduce} and Lemma~\ref{lem:split},
+\eqref{eq:II} is equivalent to~\eqref{eq:sun1}, resp.~\eqref{eq:sun2}, given Theorem~A.
+\end{proof}
+
+\begin{remark}
+The proof under Hypothesis~\ref{hyp:F} never uses the second character $\leg{1+4t_0}{\cdot}$ or the $I_2$ class. The second character enters
+only through Theorem~A, which holds at every point of the curve.
+\end{remark}
+
+\subsection{The Frobenius constants along the curve}
+
+\begin{remark}[the constants $\Lambda_{01},\Lambda_{02}$]\label{rem:constants}
+By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant, and by
+Theorem~\ref{thm:L01zero} it vanishes for $p\ge5$, $p\ne13$. It is the two-parameter analogue of the constant $\alpha_1$ of Beukers and
+Vlasenko~\cite{BV4,BV5}: for one-parameter families $f=1-tg$ with a completely symmetric $g$ they prove
+$\alpha_1=p^{-1}\log_p(\gamma^{p-1}/v(0))$, where $\gamma$ is the vertex coefficient of $g$ and $t^\sigma=t^pv$; this
+vanishes for the lift $t\mapsto t^p$ when $\gamma=\pm1$~\cite[Prop.~7.7]{BV3}. The vertex coefficients of $\Lambda_x$
+are the monomials $1$, $x$ and $x^2$, and for the lift $x\mapsto x^p$ the analogous quantity $\gamma^p/\gamma^\sigma$
+equals $1$. The complex counterpart is known exactly: along the level-$26$ curve the mirror map is the inverse of the
+Hauptmodul, $t\exp(\cA/F)|_{\text{curve}}=X^{-1}(t)=t+4t^3+4t^4+42t^5+92t^6+634t^7+\cdots$ (Section~\ref{sec:hilbert}),
+so $Y_1=2\pi i\tau\,F$ on the curve with no additive constant. Conceptually, the limit at the point of maximal
+unipotent monodromy should be a mixed Tate motive over $\Z$, and $\operatorname{Ext}^1(\Q(0),\Q(1))=\Z^\times\otimes\Q=0$
+there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop:F3}.
+\end{remark}
+
+\begin{proposition}[a criterion for $\Lambda_{01}$ along the curve]\label{prop:L01red}
+Assume (F1)--(F2) and let $C$ be the level-$26$ curve with the lift $t\mapsto t^p$. Let $Z=y_0|_C/(1+2t)$,
+$h=\log(X^{-1}(t)/t)$ and $w=(Z,Zh,Zh^2)$. Let $W$ be the matrix with rows $r_0=w$, $r_{i+1}=\theta_tr_i+r_iN$, where
+$N=\begin{psmallmatrix}0&1&0\\0&0&2\\0&0&0\end{psmallmatrix}$. For $a\in\Q_p$ put
+\[
+\varphi_a=\bigl(w_0,\;aw_0+pw_1,\;a^2w_0+2apw_1+p^2w_2\bigr)\,(W^\sigma)^{-1}=\varphi_0+a\alpha+a^2\beta .
+\]
+Suppose that $\alpha$ and $\beta$ have $p$-integral coefficients, and that
+\begin{enumerate}
+\item[(i)] $\varphi_0$ is congruent modulo $p^2$ to a rational function with poles only at the zeros of $g(t)(1+2t)$;
+\item[(ii)] some entry of $\alpha$ is not congruent modulo $p$ to a rational function with poles only there.
+\end{enumerate}
+Then $\Lambda_{01}\equiv0\pmod{p^2}$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:hodge}(2) and Remark~\ref{rem:hilbertF1}, the solutions of $\mathcal V_3$ along $C$ are $Z$,
+$ZL$, $ZL^2$ with $L=\log t+h$. Write $U=W\,T(\log t)$ with $T(\ell)=\exp(\ell N)$; then $W$ is free of logarithms,
+because $\theta_t(YT)=(\theta_tY+YN)T$. As in the proof of Proposition~\ref{prop:L01L02}, the Frobenius matrix $\Phi_C$
+of $\mathcal V_3$ in the frame $(\omega,\nabla_{\theta_t}\omega,\nabla^2_{\theta_t}\omega)$ satisfies
+$\Phi_CU^\sigma=U\Lambda_C$, where $\Lambda_C$ is the action of $\Lambda$ on $H/H_1$ in the basis $(e_0,\bar e_1,e_3)$.
+Its first row is $(1,a,b)$ with $a=\Lambda_{01}$. The relation $N\Lambda_C=p\Lambda_CN$, which is $T(\ell)\Lambda_C=
+\Lambda_CT(p\ell)$, gives $(\Lambda_C)_{12}=2pa$. The duality of (F2) restricted to $H/H_1$ gives $\Lambda_C^TQ\Lambda_C=
+p^2Q$ for the induced form $Q$. This form is proportional to $\begin{psmallmatrix}0&0&2\\0&-1&0\\2&0&0\end{psmallmatrix}$,
+because the period vector satisfies $Z\cdot ZL^2=(ZL)^2$. The $(2,2)$ entry then gives $b=a^2$. So $\Lambda_C=
+\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$, and $T(\ell)\Lambda_C=\Lambda_CT(p\ell)$ gives
+$\Phi_CW^\sigma=W\Lambda_C$. The first row of $\Phi_C$ is therefore $\varphi_a$ with $a=\Lambda_{01}$.
+
+The frame is algebraic, and its Wronskian is a unit multiple of a power of $g$, so $\Phi_C$ has entries in the
+overconvergent ring of $C$ minus the residue discs of the zeros of $tg(t)(1+2t)$ and of $\infty$. Modulo $p^2$ such
+an element is a rational function with poles only there. The entries are power series at $t=0$, so there is no pole at
+$t=0$. At $t=0$ we have $w(0)=(1,0,0)$ and $W(0)=\operatorname{diag}(1,1,2)$, so $\varphi_a(0)=(1,a,a^2/2)$. The frame
+is adapted to the Hodge filtration ($\nabla_{\theta_t}\omega\in\mathrm{Fil}^1$), so by~(F1) the second entry of the
+first row is divisible by $p$; evaluating at $t=0$ gives $a\in p\Z_p$, without using (F3). Hence $a^2\beta\equiv0$
+and $\varphi_a\equiv\varphi_0+a\alpha\pmod{p^2}$.
+Write $a=pk$. If $k\not\equiv0\pmod p$, then $pk\alpha\equiv\varphi_a-\varphi_0$ is congruent modulo $p^2$ to a
+rational function $R$ of the stated kind, by (i) and the previous paragraph. As $R\equiv0\pmod p$ as a power series,
+its numerator is divisible by $p$, so $k\alpha\equiv R/p\pmod p$ is rational, and so is $\alpha$; this contradicts (ii). So $k\equiv0$, i.e.\ $\Lambda_{01}\equiv0\pmod{p^2}$.
+\end{proof}
+
+\begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
+Let $p\ge5$, $p\ne13$, and assume (F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2$_C$), the
+constant matrix $\Lambda_C$ of the Frobenius structure of $\mathcal V_3$ along $C$ is a scalar multiple of
+$\operatorname{diag}(1,p,p^2)$ in the cycle basis $(Z,ZL,ZL^2)$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:L01L02} it suffices to show $a=\Lambda_{01}=0$. By the proof of Proposition~\ref{prop:L01red},
+$a$ is the $(0,1)$ entry of the constant matrix $\Lambda_C=\operatorname{Sym}^2\begin{psmallmatrix}1&a\\0&p\end{psmallmatrix}$
+of the Frobenius structure $\Phi_C$ of $\mathcal V_3$ along $C$, in the cycle basis $(Z,ZL,ZL^2)$ with
+$L=\log X^{-1}(t)$. We compare $\Phi_C$ with the elliptic Frobenius structure of Section~\ref{sec:ell}.
+
+Let $\Phi'$ be the Frobenius structure of Lemma~\ref{lem:Ecusp}; its constant matrix at the cusp is
+$\operatorname{diag}(1,p,p^2)$.
+
+\emph{Step 3: uniqueness.} $\Phi_C$ and $\Phi'$ are Frobenius structures, for the same lift, on the module $\mathcal V_3$
+pulled back to $C'$. They are defined on the complement of finitely many residue discs. The operator $L$ is irreducible
+over $\overline{\Q}(t)$: its monodromy is Zariski dense (proof of Proposition~\ref{prop:hodge}), and irreducibility is
+preserved by passing to the finite cover $C'$, since the monodromy of a finite-index subgroup is still Zariski dense.
+It is a Picard--Fuchs operator, so it has regular singularities and rational exponents. By Dwork's uniqueness
+theorem~\cite{DworkUniq} (see also~\cite[Introduction]{Crew}), a Frobenius structure on such an operator is unique up to
+a scalar, so $\Phi_C=\lambda\Phi'$ for a constant $\lambda$. Therefore
+$\Lambda_C=\lambda\operatorname{diag}(1,p,p^2)$, and $a=0$.
+
+Finally, Lemma~\ref{lem:Ecusp} shows that the residue disc of the cusp is not removed for $p\ge5$, $p\ne13$, and
+Dwork's theorem needs only irreducibility, regular singularities and rational exponents, which do not depend on $p$.
+\end{proof}
+
+\begin{remark}
+The argument uses only standard facts beyond (F2): the explicit model $E_{\mathsf h}$ of Lemma~\ref{lem:Eh}, Katz's
+description of Frobenius on the Tate curve, and Dwork's theorem that a Frobenius structure on an irreducible
+differential equation is unique up to a constant. The exact vanishing of the complex constant in
+Remark~\ref{rem:hilbertF1}, i.e.\ $L=\log X^{-1}(t)$ with no additive term, is what makes the Tate parameter equal to
+$q$. Proposition~\ref{prop:L01red} and Remark~\ref{rem:L01num} give an independent numerical confirmation for
+$5\le p<200$.
+\end{remark}
+
+\begin{remark}[the conditions of Proposition~\ref{prop:L01red} for $p<200$]\label{rem:L01num}
+The scripts \texttt{lam01b.py}, \texttt{polyrow.py} and \texttt{ab.py} compute $\varphi_0$, $\alpha$ and $\beta$ modulo
+$p^2$ to $5p+70$ terms. They use exact recurrences for $Z$ and $Zh$ from the Frobenius method on $L$; this is
+independent of the series reversion of $X$ in \texttt{lam01.py}, which gives the same results. For every prime
+$5\le p<200$, $p\ne13$, the output is as follows (\texttt{polyrow\_out.txt}).
+\begin{itemize}
+\item $\alpha$ and $\beta$ are $p$-integral.
+\item $\varphi_0$ is a polynomial modulo $p^2$, of degree exactly $2p-2$ in the second entry. The third entry vanishes
+modulo $p^2$.
+\item The second entry of $\alpha$ modulo $p$ has Berlekamp--Massey linear complexity equal to half the number of terms
+used, plus one. This is the generic value, and it keeps growing with the number of terms: for $p=5,7,11,37$ it is
+$562,744,742,729$ with $1500$ terms.
+\end{itemize}
+These are finite checks of (i) and (ii), and they agree with Theorem~\ref{thm:L01zero}.
+\end{remark}
 
 \subsection{The four-dimensional first row}
 The method of Theorem~\ref{thm:curveC} also determines the first row of the four-dimensional Frobenius matrix, and so
@@ -2268,7 +2299,7 @@ Theorem~\ref{thm:row4} is checked numerically by \texttt{row4.py}. For $p\in\{5,
 $(y_0,py_1,py_2,p^2y_3)(\widetilde U^\sigma)^{-1}$ is congruent to $\ell_p$ modulo $p^2$ on all coefficients
 $x^iz^j$ with $i,j\le3p+4$. The control $\Lambda_{01}=p$ fails at most coefficients. The theorem also gives
 $\phi_k\equiv0\pmod p$ for $k\ge1$ and $\phi_3\equiv0\pmod{p^2}$, which is the part of (F1) used in
-Proposition~\ref{prop:point}. With Theorem~\ref{thm:row4}, the first proof of Theorem~B also needs only (F2$_4$).
+Proposition~\ref{prop:point}. With Theorem~\ref{thm:row4}, the conditional proof of Theorem~B in Section~\ref{sec:four} needs only (F2$_4$).
 Changing $e_3$ by an integral combination of $e_0,e_1,e_2$ does not change $\phi$ modulo $p^2$, because
 $\phi_3\equiv0\pmod{p^2}$.
 \end{remark}
