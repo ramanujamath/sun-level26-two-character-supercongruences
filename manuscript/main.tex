@@ -1944,12 +1944,14 @@ Theorem~A.
 
 \section{The four-dimensional Frobenius structure}\label{sec:four}
 This section is not needed for Theorems~A--C. It records what the same methods give for the full four-dimensional
-Frobenius structure of the two-parameter family, under Hypothesis~\ref{hyp:F}. We first prove good reduction of the K3
-fibres at the CM points (Section~\ref{sec:goodred}). This gives a first proof of Theorem~B, through the
-four-dimensional Frobenius matrix, assuming Hypothesis~\ref{hyp:F}. We then show, by comparison with the elliptic
-structure of Section~\ref{sec:ell}, that the constants at the point of maximal unipotent monodromy vanish, and that the
-first row is explicit modulo $p^2$ (Theorem~\ref{thm:row4}). The results of this section remain conditional on the
-specialisation property~(F2).
+Frobenius structure $\Phi$ of the two-parameter family. Everything here assumes some part of Hypothesis~\ref{hyp:F}.
+
+The section has four parts. Section~\ref{sec:goodred} proves that the K3 fibres at the two CM points have good
+reduction outside an explicit finite set of primes; this part is unconditional. Section~\ref{sec:firstproof} uses it to
+give a second proof of Theorem~B, through $\Phi$ and the K3 fibre, assuming Hypothesis~\ref{hyp:F}. Comparing $\Phi$ along
+the curve with the elliptic Frobenius structure of Section~\ref{sec:ell}, Section~\ref{sec:MUM} shows that the constants
+of $\Phi$ at the point of maximal unipotent monodromy vanish. Finally, Section~\ref{sec:row4} shows that the first row of
+$\Phi$ is explicit modulo $p^2$, which proves the polynomiality~(F3) from the specialisation property~(F2).
 
 
 
@@ -2071,7 +2073,7 @@ for the other point; this is why the point-count formula of Section~\ref{sec:num
 decide whether $X_{P_0}$ has good reduction at these primes, because Theorem~B treats them by direct computation.
 \end{remark}
 
-\subsection{A first proof of Theorem~B, through the four-dimensional Frobenius matrix}
+\subsection{Theorem~B through the four-dimensional Frobenius matrix}\label{sec:firstproof}
 
 \begin{proof}[Proof of Theorem~B assuming Hypothesis~\ref{hyp:F}]
 Fix $t_0$ and a prime $p\notin S'_{t_0}$; then $p\nmid 2c_1$ (indeed $c_1=35/26$, resp.\ $221=13\cdot17$), and
@@ -2116,7 +2118,9 @@ The proof under Hypothesis~\ref{hyp:F} never uses the second character $\leg{1+4
 only through Theorem~A, which holds at every point of the curve.
 \end{remark}
 
-\subsection{The Frobenius constants along the curve}
+\subsection{The constants at the point of maximal unipotent monodromy}\label{sec:MUM}
+The proof of Theorem~B in Section~\ref{sec:firstproof} does not need the constants $\Lambda_{01},\Lambda_{02}$ of
+Proposition~\ref{prop:Lambda}, but they govern the shape of the first row of $\Phi$. Here we show that they vanish.
 
 \begin{remark}[the constants $\Lambda_{01},\Lambda_{02}$]\label{rem:constants}
 By Proposition~\ref{prop:L01L02}, $\Lambda_{01}=\Lambda_{02}$, so there is a single constant, and by
@@ -2129,7 +2133,7 @@ equals $1$. The complex counterpart is known exactly: along the level-$26$ curve
 Hauptmodul, $t\exp(\cA/F)|_{\text{curve}}=X^{-1}(t)=t+4t^3+4t^4+42t^5+92t^6+634t^7+\cdots$ (Section~\ref{sec:hilbert}),
 so $Y_1=2\pi i\tau\,F$ on the curve with no additive constant. Conceptually, the limit at the point of maximal
 unipotent monodromy should be a mixed Tate motive over $\Z$, and $\operatorname{Ext}^1(\Q(0),\Q(1))=\Z^\times\otimes\Q=0$
-there. The constant enters Theorem~B only through (F3), by Proposition~\ref{prop:F3}.
+there. It enters the proof of Theorem~B in Section~\ref{sec:firstproof} only through (F3), by Proposition~\ref{prop:F3}.
 \end{remark}
 
 \begin{proposition}[a criterion for $\Lambda_{01}$ along the curve]\label{prop:L01red}
@@ -2174,8 +2178,9 @@ its numerator is divisible by $p$, so $k\alpha\equiv R/p\pmod p$ is rational, an
 
 \begin{theorem}[the MUM constant vanishes]\label{thm:L01zero}
 Let $p\ge5$, $p\ne13$, and assume (F2) at $p$. Then $\Lambda_{01}=\Lambda_{02}=0$. Assuming only (F2$_C$), the
-constant matrix $\Lambda_C$ of the Frobenius structure of $\mathcal V_3$ along $C$ is a scalar multiple of
-$\operatorname{diag}(1,p,p^2)$ in the cycle basis $(Z,ZL,ZL^2)$.
+constant matrix $\Lambda_C$ of the Frobenius structure of $\mathcal V_3$ along $C$ is $\lambda\operatorname{diag}(1,p,p^2)$ in the
+cycle basis $(Z,ZL,ZL^2)$, with $\lambda=\pm1$. If moreover the family has good reduction at some point
+$P\in\mathcal U$ with $T_0(P)$ a unit, and $\omega$ is integral there, then $\lambda=1$.
 \end{theorem}
 
 \begin{proof}
@@ -2187,7 +2192,7 @@ $L=\log X^{-1}(t)$. We compare $\Phi_C$ with the elliptic Frobenius structure of
 Let $\Phi'$ be the Frobenius structure of Lemma~\ref{lem:Ecusp}; its constant matrix at the cusp is
 $\operatorname{diag}(1,p,p^2)$.
 
-\emph{Step 3: uniqueness.} $\Phi_C$ and $\Phi'$ are Frobenius structures, for the same lift, on the module $\mathcal V_3$
+Now $\Phi_C$ and $\Phi'$ are Frobenius structures, for the same lift, on the module $\mathcal V_3$
 pulled back to $C'$. They are defined on the complement of finitely many residue discs. The operator $L$ is irreducible
 over $\overline{\Q}(t)$: its monodromy is Zariski dense (proof of Proposition~\ref{prop:hodge}), and irreducibility is
 preserved by passing to the finite cover $C'$, since the monodromy of a finite-index subgroup is still Zariski dense.
@@ -2196,12 +2201,18 @@ theorem~\cite{DworkUniq} (see also~\cite[Introduction]{Crew}), a Frobenius struc
 a scalar, so $\Phi_C=\lambda\Phi'$ for a constant $\lambda$. Therefore
 $\Lambda_C=\lambda\operatorname{diag}(1,p,p^2)$, and $a=0$.
 
-Finally, Lemma~\ref{lem:Ecusp} shows that the residue disc of the cusp is not removed for $p\ge5$, $p\ne13$, and
-Dwork's theorem needs only irreducibility, regular singularities and rational exponents, which do not depend on $p$.
+Lemma~\ref{lem:Ecusp} shows that the residue disc of the cusp is not removed for $p\ge5$, $p\ne13$, and Dwork's
+theorem needs only irreducibility, regular singularities and rational exponents, which do not depend on $p$.
+
+Both $\Phi_C$ and $\Phi'$ multiply the cup product by $p^2$, so $\lambda^2=1$. For the sign, take $P$ as in the statement.
+By Theorem~\ref{thm:curveC} and the identity principle (proof of Proposition~\ref{prop:curveB}), the first row of $\Phi'$
+is congruent to $(T_0,0,0)$ modulo $p$ on $\mathcal U$. So the $\omega$-coordinate of $\omega\,\Phi_C(P)T_P$ is congruent
+to $\lambda T_0(P)$ modulo $p$. By~(F2$_C$) and~\cite[XXII]{SGA7}, it is also congruent to the Hasse--Witt invariant of
+the fibre, which is $F_p(P)=T_0(P)$. Hence $\lambda\equiv1\pmod p$, and $\lambda=1$.
 \end{proof}
 
 \begin{remark}
-The argument uses only standard facts beyond (F2): the explicit model $E_{\mathsf h}$ of Lemma~\ref{lem:Eh}, Katz's
+Beyond (F2), the argument uses only standard facts: the explicit model $E_{\mathsf h}$ of Lemma~\ref{lem:Eh}, Katz's
 description of Frobenius on the Tate curve, and Dwork's theorem that a Frobenius structure on an irreducible
 differential equation is unique up to a constant. The exact vanishing of the complex constant in
 Remark~\ref{rem:hilbertF1}, i.e.\ $L=\log X^{-1}(t)$ with no additive term, is what makes the Tate parameter equal to
@@ -2225,12 +2236,13 @@ $562,744,742,729$ with $1500$ terms.
 These are finite checks of (i) and (ii), and they agree with Theorem~\ref{thm:L01zero}.
 \end{remark}
 
-\subsection{The four-dimensional first row}
+\subsection{The four-dimensional first row}\label{sec:row4}
 The method of Theorem~\ref{thm:curveC} also determines the first row of the four-dimensional Frobenius matrix, and so
 proves (F3). Work in the $\theta$-frame $(\omega,\theta_z\omega,\theta_x\omega,\theta_z^2\omega)$ with the lift
 $(x,z)\mapsto(x^p,z^p)$. Assume the analogue (F2$_4$) of (F2$_C$): $\Phi$ is an overconvergent Frobenius structure in this
 algebraic frame, with bounded $p$-denominators, that specialises to the Frobenius of the fibres and is compatible with
-the cup product. No integrality of the frame is assumed. Put $L_z=\log q_z=y_1/y_0$, $L_x=\log q_x=y_2/y_0$,
+the cup product; and the family has good reduction, with $\omega$ integral, at some point $P\in\mathcal U$ of the curve with
+$T_0(P)$ a unit. No integrality of the frame is assumed. Put $L_z=\log q_z=y_1/y_0$, $L_x=\log q_x=y_2/y_0$,
 $\Delta_k=pL_k-L_k^\sigma=\log(q_k^p/q_k^\sigma)$, and $q(u,v)=3u^2+7uv+3v^2$.
 
 \begin{theorem}[the first row modulo $p^2$]\label{thm:row4}
@@ -2258,8 +2270,7 @@ $N_xy_3=\frac72y_1+3y_2$ exactly, and the column relations give $\Lambda_{12}=0$
 $\Lambda_{13}=p(3\Lambda_{01}+\frac72\Lambda_{02})$ and $\Lambda_{23}=p(\frac72\Lambda_{01}+3\Lambda_{02})$. By
 Proposition~\ref{prop:L01L02} and Theorem~\ref{thm:L01zero}, $\Lambda_{01}=\Lambda_{02}=\Lambda_C(0,1)=0$, so
 $\Lambda_{13}=\Lambda_{23}=0$. The $(3,3)$ entry of $\Lambda^{\mathsf T}J_0\Lambda=p^2J_0$ now reads
-$2p^2\Lambda_{03}(J_0)_{03}=0$, so $\Lambda_{03}=0$. Finally $\Lambda_{00}=\Lambda_C(0,0)=1$ by the sign argument in
-the proof of Proposition~\ref{prop:curveB}. So on $\mathcal A_\rho$ the first row of $\Phi$ is the unique row $\phi$ with
+$2p^2\Lambda_{03}(J_0)_{03}=0$, so $\Lambda_{03}=0$. Finally $\Lambda_{00}=\Lambda_C(0,0)=1$ by the last part of Theorem~\ref{thm:L01zero}, whose hypotheses are part of (F2$_4$). So on $\mathcal A_\rho$ the first row of $\Phi$ is the unique row $\phi$ with
 \[
 \phi\,u_0^\sigma=y_0,\qquad\phi\,u_1^\sigma=py_1,\qquad\phi\,u_2^\sigma=py_2,\qquad\phi\,u_3^\sigma=p^2y_3 .
 \]

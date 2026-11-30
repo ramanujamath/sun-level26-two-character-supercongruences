@@ -31,15 +31,15 @@
 \contentsline {section}{\tocsection {}{8}{Proof of Theorem B}}{30}{section.8}%
 \contentsline {section}{\tocsection {}{9}{The four-dimensional Frobenius structure}}{33}{section.9}%
 \contentsline {subsection}{\tocsubsection {}{9.1}{Good reduction of the CM fibres}}{33}{subsection.9.1}%
-\contentsline {subsection}{\tocsubsection {}{9.2}{A first proof of Theorem\nonbreakingspace B, through the four-dimensional Frobenius matrix}}{35}{subsection.9.2}%
-\contentsline {subsection}{\tocsubsection {}{9.3}{The Frobenius constants along the curve}}{36}{subsection.9.3}%
+\contentsline {subsection}{\tocsubsection {}{9.2}{Theorem\nonbreakingspace B through the four-dimensional Frobenius matrix}}{35}{subsection.9.2}%
+\contentsline {subsection}{\tocsubsection {}{9.3}{The constants at the point of maximal unipotent monodromy}}{36}{subsection.9.3}%
 \contentsline {subsection}{\tocsubsection {}{9.4}{The four-dimensional first row}}{38}{subsection.9.4}%
 \contentsline {section}{\tocsection {}{10}{The point $t=-1$}}{39}{section.10}%
 \contentsline {section}{\tocsection {}{11}{Numerical evidence and further structure}}{40}{section.11}%
 \contentsline {subsection}{\tocsubsection {}{11.1}{Seven points}}{40}{subsection.11.1}%
-\contentsline {subsection}{\tocsubsection {}{11.2}{The K3 family}}{40}{subsection.11.2}%
+\contentsline {subsection}{\tocsubsection {}{11.2}{The K3 family}}{41}{subsection.11.2}%
 \contentsline {subsection}{\tocsubsection {}{11.3}{The two-parameter Picard--Fuchs system and $\mathbb {Q}(\sqrt {13})$}}{41}{subsection.11.3}%
 \contentsline {subsection}{\tocsubsection {}{11.4}{The CM character and $X_0(26)$}}{42}{subsection.11.4}%
 \contentsline {subsection}{\tocsubsection {}{11.5}{Fixed-$x$ Frobenius matrices}}{42}{subsection.11.5}%
 \contentsline {subsection}{\tocsubsection {}{}{Verification}}{42}{section*.3}%
-\contentsline {section}{\tocsection {}{}{References}}{42}{section*.4}%
+\contentsline {section}{\tocsection {}{}{References}}{43}{section*.4}%
